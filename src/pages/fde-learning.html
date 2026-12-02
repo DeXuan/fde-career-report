@@ -138,6 +138,45 @@
   .qprog-legend b{color:var(--ink2);font-family:var(--mono)}
   .qprog-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
   .lg-m{background:#1f7a4d}.lg-w{background:var(--pri)}.lg-d{background:#b8861f}.lg-n{background:#d6d0c8}
+  .qprog-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+  .qact{font-family:var(--sans);font-size:11px;padding:5px 11px;border-radius:6px;border:1px solid var(--line2);background:#fff;color:var(--ink2);cursor:pointer;transition:.16s}
+  .qact:hover{border-color:var(--pri);color:var(--pri);background:var(--pri-l)}
+  .qact:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+  .qact-msg{font-size:10.5px;color:var(--ok);font-family:var(--mono);min-height:14px}
+  .mock-open{background:#fff;border-color:var(--pri);color:var(--pri);font-weight:600}
+  .mock{position:fixed;inset:0;z-index:10000;background:rgba(18,17,26,.6);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:8vh 16px 16px;overflow:auto}
+  .mock[hidden]{display:none}
+  .mock-panel{width:100%;max-width:620px;background:var(--card);border-radius:14px;box-shadow:0 24px 80px rgba(18,17,26,.35);overflow:hidden}
+  .mock-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .mock-title{font-size:13.5px;font-weight:700}
+  .mock-close{font-family:var(--mono);font-size:10px;color:var(--muted2);background:#f4f1ee;border:1px solid var(--line);border-radius:5px;padding:4px 8px;cursor:pointer}
+  .mock-close:hover{color:var(--pri);border-color:var(--pri-b)}
+  .mock-body{padding:18px 20px 22px}
+  .mock-desc{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:14px}
+  .mock-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:12px;color:var(--ink2)}
+  .mock-row > span{min-width:64px;color:var(--muted);font-size:11.5px}
+  .mock-opt{font-size:11.5px;padding:5px 12px;border-radius:6px;border:1px solid var(--line2);background:#fff;color:var(--muted);cursor:pointer}
+  .mock-opt.on{background:var(--pri);border-color:var(--pri);color:#fff}
+  .mock-start{width:100%;margin-top:6px;padding:11px;border-radius:9px;border:none;background:var(--pri);color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+  .mock-start:hover{background:var(--pri2)}
+  .mock-meta{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:8px}
+  .mock-timer{font-size:13px;font-weight:700;color:var(--pri)}
+  .mock-timer.warn{color:var(--bad)}
+  .mock-bar{height:5px;background:#eeece6;border-radius:99px;overflow:hidden;margin-bottom:16px}
+  .mock-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--pri2));transition:width .25s}
+  .mock-q{font-size:15px;font-weight:700;line-height:1.6;margin-bottom:8px}
+  .mock-tags{font-size:11px;color:var(--muted2);margin-bottom:18px;font-family:var(--mono)}
+  .mock-acts{display:flex;gap:8px;flex-wrap:wrap}
+  .mock-btn{flex:1;min-width:90px;padding:10px 12px;border-radius:8px;border:1px solid var(--line2);background:#fff;color:var(--ink2);font-size:12.5px;font-weight:600;cursor:pointer}
+  .mock-btn:hover{border-color:var(--pri);color:var(--pri)}
+  .mock-btn.ok{background:var(--ok-l);border-color:var(--ok-b);color:#155c39}
+  .mock-btn.no{background:var(--pri-l);border-color:var(--pri-b);color:#4d3577}
+  .mock-hint{margin-top:12px;font-size:10.5px;color:var(--muted2);font-family:var(--mono)}
+  .mock-score{font-family:var(--serif);font-size:40px;font-weight:700;line-height:1.1;text-align:center;color:var(--pri)}
+  .mock-grade{text-align:center;font-size:13px;font-weight:700;margin:4px 0 14px}
+  .mock-missed{border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin-bottom:14px;max-height:180px;overflow:auto}
+  .mock-missed h5{font-size:11px;color:var(--bad);margin-bottom:6px}
+  .mock-missed li{font-size:11.5px;color:var(--muted);line-height:1.7;margin-left:16px}
   .q-fups{margin-top:10px;padding:10px 13px;background:var(--pri-l);border-radius:8px;font-size:11.5px;color:#4d3577;line-height:1.8}
   .q-fups b{display:block;font-size:10px;font-family:var(--mono);letter-spacing:.08em;margin-bottom:4px;opacity:.75}
   .q-fups li{margin-left:16px;margin-top:2px}
@@ -370,6 +409,7 @@
       </div>
       <div class="qactions">
         <input id="qSearch" class="qsearch" type="search" placeholder="搜索题目或答案关键词…" aria-label="搜索题目">
+        <button id="qMock" class="fl mock-open" title="模拟面试：抽题计时自评">模拟面试</button>
         <button id="qRandom" class="fl" title="随机抽一道题">随机抽一题</button>
       </div>
     </div>
@@ -393,11 +433,28 @@
         <span><i class="lg-d"></i>今日到期 <b id="lgD">0</b></span>
         <span><i class="lg-n"></i>未学 <b id="lgN">0</b></span>
       </div>
+      <div class="qprog-acts">
+        <button class="qact" id="qExport" title="把掌握状态导出为 JSON 备份">导出进度</button>
+        <button class="qact" id="qImport" title="从 JSON 备份恢复掌握状态">导入进度</button>
+        <button class="qact" id="qReview" title="把今日待复习导出为日历文件（.ics）">导出复习清单</button>
+        <span class="qact-msg" id="qActMsg" role="status" aria-live="polite"></span>
+        <input type="file" id="qImportFile" accept="application/json,.json" hidden>
+      </div>
     </div>
 
     <div class="qstats" id="qStats"></div>
 
     <div id="qList"></div>
+
+    <div class="mock" id="mock" role="dialog" aria-modal="true" aria-label="模拟面试" hidden>
+      <div class="mock-panel">
+        <div class="mock-head">
+          <span class="mock-title" id="mockTitle">模拟面试</span>
+          <button class="mock-close" id="mockClose" type="button" aria-label="关闭模拟面试">Esc</button>
+        </div>
+        <div class="mock-body" id="mockBody"></div>
+      </div>
+    </div>
 
     <div class="note rv">
       <b>使用建议</b>　不要背答案。每道题先自己讲 60 秒，再对照框架补缺口：讲不顺的点 <b>★ 不熟</b>，讲顺的点 <b>✓ 已掌握</b>；第二天打开页面先看「<b>今日待复习</b>」，只刷到期的题。真正拉开差距的是你能不能说清<b>「当时为什么这么选」</b>。
@@ -884,6 +941,335 @@
 
   renderQ();
   paintStats();
+
+  /* ---------- 进度导出 / 导入 / 复习清单 ---------- */
+  var qActMsg = document.getElementById("qActMsg");
+
+  function setMsg(text, ok){
+    if (!qActMsg) return;
+    qActMsg.textContent = text || "";
+    qActMsg.style.color = ok === false ? "var(--bad)" : "var(--ok)";
+    if (text) setTimeout(function(){ if (qActMsg.textContent === text) qActMsg.textContent = ""; }, 3200);
+  }
+
+  function downloadFile(name, text, mime){
+    var blob = new Blob([text], { type: mime || "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 200);
+  }
+
+  function plain(s){
+    return String(s || "")
+      .replace(/<pre[\s\S]*?<\/pre>/g, " [代码] ")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
+      .replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+      .replace(/\s+/g, " ").trim();
+  }
+
+  function clip(s, n){
+    var t = plain(s);
+    return t.length > n ? t.slice(0, n) + "…" : t;
+  }
+
+  var exportProgress = function(){
+    var payload = {
+      v: 1,
+      app: "fde-career-report",
+      exportedAt: new Date().toISOString(),
+      total: DATA.questions.length,
+      state: qstate
+    };
+    downloadFile("fde-progress-" + todayStr() + ".json",
+                 JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+    setMsg("已导出 " + Object.keys(qstate).length + " 条记录");
+  };
+
+  var importProgress = function(file){
+    var reader = new FileReader();
+    reader.onload = function(){
+      var data;
+      try { data = JSON.parse(String(reader.result)); } catch (e) { setMsg("导入失败：不是合法 JSON", false); return; }
+      var st = data && data.state;
+      if (!st || typeof st !== "object"){ setMsg("导入失败：缺少 state 字段", false); return; }
+      var ok = 0, bad = 0, next = {};
+      Object.keys(st).forEach(function(k){
+        var v = st[k];
+        if (!v || typeof v.s !== "number" || v.s < 0 || v.s > 2){ bad++; return; }
+        next[k] = {
+          s: v.s,
+          box: typeof v.box === "number" ? Math.max(0, Math.min(5, v.box)) : 1,
+          due: typeof v.due === "string" ? v.due : ""
+        };
+        ok++;
+      });
+      if (!ok){ setMsg("导入失败：没有有效记录", false); return; }
+      qstate = next;
+      saveState();
+      renderQ();
+      paintStats();
+      setMsg("已导入 " + ok + " 条" + (bad ? "（跳过 " + bad + " 条异常）" : ""));
+    };
+    reader.onerror = function(){ setMsg("读取文件失败", false); };
+    reader.readAsText(file, "utf-8");
+  };
+
+  function icsEscape(s){
+    return String(s || "")
+      .replace(/\\/g, "\\\\")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,")
+      .replace(/\r?\n/g, "\\n");
+  }
+
+  function icsDate(ymd){
+    return String(ymd || todayStr()).replace(/-/g, "");
+  }
+
+  var exportReview = function(){
+    var due = [];
+    DATA.questions.forEach(function(q){ if (dueOf(q.__idx)) due.push(q); });
+    if (!due.length){ setMsg("今日没有待复习的题", false); return; }
+
+    var stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    var lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//FDE Career Report//Review//CN",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH"
+    ];
+    due.forEach(function(q){
+      var d = dueOf(q.__idx) || todayStr();
+      lines.push("BEGIN:VEVENT");
+      lines.push("UID:q-" + q.__idx + "-" + icsDate(d) + "@fde-career-report");
+      lines.push("DTSTAMP:" + stamp);
+      lines.push("DTSTART;VALUE=DATE:" + icsDate(d));
+      lines.push("DTEND;VALUE=DATE:" + icsDate(d));
+      lines.push("SUMMARY:" + icsEscape("FDE 复习｜" + clip(q.q, 40)));
+      lines.push("DESCRIPTION:" + icsEscape((CAT_NAME[q.cat] || "") + " · " + clip(q.k, 60)));
+      lines.push("CATEGORIES:FDE");
+      lines.push("END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+
+    downloadFile("fde-review-" + todayStr() + ".ics", lines.join("\r\n"), "text/calendar;charset=utf-8");
+    setMsg("已导出 " + due.length + " 条复习提醒");
+  };
+
+  var qExportBtn = document.getElementById("qExport");
+  var qImportBtn = document.getElementById("qImport");
+  var qImportFile = document.getElementById("qImportFile");
+  var qReviewBtn = document.getElementById("qReview");
+
+  if (qExportBtn) qExportBtn.addEventListener("click", exportProgress);
+  if (qImportBtn) qImportBtn.addEventListener("click", function(){ qImportFile.click(); });
+  if (qImportFile) qImportFile.addEventListener("change", function(){
+    if (this.files && this.files[0]) importProgress(this.files[0]);
+    this.value = "";
+  });
+  if (qReviewBtn) qReviewBtn.addEventListener("click", exportReview);
+
+  /* ---------- 模拟面试 ---------- */
+  var mockEl = document.getElementById("mock");
+  var mockBody = document.getElementById("mockBody");
+  var mockTitle = document.getElementById("mockTitle");
+  var mockCfg = { n: 10, sec: 60, scope: "all" };
+  var mockRun = null;
+
+  function shuffle(a){
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function openMock(){
+    mockEl.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (window.__fdeToc) window.__fdeToc.pause();
+    renderMockSetup();
+  }
+
+  function closeMock(){
+    stopTimer();
+    mockRun = null;
+    mockEl.hidden = true;
+    document.body.style.overflow = "";
+    if (window.__fdeToc) window.__fdeToc.resume();
+  }
+
+  function stopTimer(){
+    if (mockRun && mockRun.timer){ clearInterval(mockRun.timer); mockRun.timer = null; }
+  }
+
+  function renderMockSetup(){
+    mockTitle.textContent = "模拟面试";
+    mockBody.innerHTML =
+      '<p class="mock-desc">随机抽题，逐题限时自述。结束后按「会 / 不会」计入掌握状态，不会的题自动进入复习队列。</p>' +
+      '<div class="mock-row"><span>题数</span>' +
+        '<button class="mock-opt" data-n="5">5</button>' +
+        '<button class="mock-opt on" data-n="10">10</button>' +
+        '<button class="mock-opt" data-n="15">15</button></div>' +
+      '<div class="mock-row"><span>每题时长</span>' +
+        '<button class="mock-opt" data-sec="30">30s</button>' +
+        '<button class="mock-opt on" data-sec="60">60s</button>' +
+        '<button class="mock-opt" data-sec="90">90s</button>' +
+        '<button class="mock-opt" data-sec="0">不限</button></div>' +
+      '<div class="mock-row"><span>抽题范围</span>' +
+        '<button class="mock-opt on" data-scope="all">全部 ' + DATA.questions.length + ' 题</button>' +
+        '<button class="mock-opt" data-scope="unmastered">仅未掌握</button></div>' +
+      '<button class="mock-start" id="mockStart">开始模拟面试</button>';
+
+    mockBody.querySelectorAll(".mock-opt").forEach(function(b){
+      b.addEventListener("click", function(){
+        var group = b.parentElement;
+        group.querySelectorAll(".mock-opt").forEach(function(x){ x.classList.remove("on"); });
+        b.classList.add("on");
+        if (b.dataset.n) mockCfg.n = Number(b.dataset.n);
+        if (b.dataset.sec !== undefined) mockCfg.sec = Number(b.dataset.sec);
+        if (b.dataset.scope) mockCfg.scope = b.dataset.scope;
+      });
+    });
+    document.getElementById("mockStart").addEventListener("click", startMock);
+  }
+
+  function startMock(){
+    var pool = DATA.questions.filter(function(q){
+      return mockCfg.scope === "all" || stOf(q.__idx) !== 2;
+    });
+    if (pool.length < 3){ pool = DATA.questions.slice(); }
+    var picked = shuffle(pool.slice()).slice(0, Math.min(mockCfg.n, pool.length));
+
+    mockRun = { items: picked, i: 0, results: [], timer: null, remain: 0 };
+    renderMockQuestion();
+  }
+
+  function renderMockQuestion(){
+    var r = mockRun;
+    if (r.i >= r.items.length){ renderMockResult(); return; }
+    var q = r.items[r.i];
+    var total = r.items.length;
+    mockTitle.textContent = "模拟面试 · 第 " + (r.i + 1) + " / " + total + " 题";
+    mockBody.innerHTML =
+      '<div class="mock-meta"><span>进度 ' + (r.i + 1) + ' / ' + total + '</span>' +
+      '<span class="mock-timer" id="mockTimer">' + (mockCfg.sec ? mockCfg.sec + 's' : '不限时') + '</span></div>' +
+      '<div class="mock-bar"><i id="mockBarFill" style="width:' + ((r.i / total) * 100) + '%"></i></div>' +
+      '<div class="mock-q">' + plain(q.q) + '</div>' +
+      '<div class="mock-tags">' + (CAT_NAME[q.cat] || "") + ' · ' + q.d + ' · ' + (q.k || "") + '</div>' +
+      '<div class="mock-acts">' +
+        '<button class="mock-btn ok" id="mockYes">会 ✓</button>' +
+        '<button class="mock-btn no" id="mockNo">不会 ★</button>' +
+        '<button class="mock-btn" id="mockSkip">跳过</button>' +
+      '</div>' +
+      '<div class="mock-hint">快捷键：1 会 · 2 不会 · 3 跳过 · Esc 退出</div>';
+
+    document.getElementById("mockYes").addEventListener("click", function(){ answer(true); });
+    document.getElementById("mockNo").addEventListener("click", function(){ answer(false); });
+    document.getElementById("mockSkip").addEventListener("click", function(){ answer(null); });
+
+    stopTimer();
+    if (mockCfg.sec > 0){
+      r.remain = mockCfg.sec;
+      r.timer = setInterval(function(){
+        r.remain--;
+        var el = document.getElementById("mockTimer");
+        if (!el) return;
+        el.textContent = r.remain + "s";
+        el.classList.toggle("warn", r.remain <= 10);
+        if (r.remain <= 0){ stopTimer(); answer(false); }
+      }, 1000);
+    }
+  }
+
+  function answer(ok){
+    if (!mockRun) return;
+    stopTimer();
+    var q = mockRun.items[mockRun.i];
+    mockRun.results.push({ idx: q.__idx, ok: ok });
+    mockRun.i++;
+    renderMockQuestion();
+  }
+
+  function gradeOf(pct){
+    if (pct >= 0.9) return "优秀：可以直接上真实面试";
+    if (pct >= 0.7) return "良好：重点补追问题";
+    if (pct >= 0.5) return "及格：把不会的题过一遍";
+    return "需加强：建议先按周计划系统复习";
+  }
+
+  function renderMockResult(){
+    var r = mockRun;
+    var total = r.results.length;
+    var okN = r.results.filter(function(x){ return x.ok === true; }).length;
+    var missN = r.results.filter(function(x){ return x.ok === false; }).length;
+    var skipN = total - okN - missN;
+    var pct = total ? okN / total : 0;
+
+    mockTitle.textContent = "模拟面试 · 结果";
+    var missed = r.results.filter(function(x){ return x.ok === false; })
+      .map(function(x){ return DATA.questions[x.idx]; });
+
+    mockBody.innerHTML =
+      '<div class="mock-score">' + okN + ' / ' + total + '</div>' +
+      '<div class="mock-grade">' + gradeOf(pct) + '</div>' +
+      '<p class="mock-desc">会 ' + okN + ' 题 · 不会 ' + missN + ' 题' + (skipN ? ' · 跳过 ' + skipN + ' 题' : '') +
+      '。点击下方按钮可把结果写回掌握状态。</p>' +
+      (missed.length
+        ? '<div class="mock-missed"><h5>需要复习 ' + missed.length + ' 题</h5><ul>' +
+          missed.map(function(q){ return '<li>' + plain(q.q).slice(0, 60) + '</li>'; }).join("") +
+          '</ul></div>'
+        : '') +
+      '<div class="mock-acts">' +
+        '<button class="mock-btn ok" id="mockApply">应用结果到题库</button>' +
+        '<button class="mock-btn" id="mockAgain">再来一轮</button>' +
+      '</div>';
+
+    document.getElementById("mockApply").addEventListener("click", applyMock);
+    document.getElementById("mockAgain").addEventListener("click", function(){
+      mockRun = null; renderMockSetup();
+    });
+  }
+
+  function applyMock(){
+    var r = mockRun;
+    if (!r) return;
+    r.results.forEach(function(x){
+      if (x.ok === true){
+        qstate[x.idx] = { s: 2, box: 1, due: plusDays(INTERVALS[0]) };
+      } else if (x.ok === false){
+        qstate[x.idx] = { s: 1, box: 1, due: todayStr() };
+      }
+    });
+    saveState();
+    renderQ();
+    paintStats();
+    setMsg("已写入 " + r.results.length + " 条结果");
+    closeMock();
+  }
+
+  (function bindMock(){
+    var openBtn = document.getElementById("qMock");
+    var closeBtn = document.getElementById("mockClose");
+    if (openBtn) openBtn.addEventListener("click", openMock);
+    if (closeBtn) closeBtn.addEventListener("click", closeMock);
+    if (mockEl) mockEl.addEventListener("click", function(e){ if (e.target === mockEl) closeMock(); });
+
+    document.addEventListener("keydown", function(e){
+      if (!mockEl || mockEl.hidden) return;
+      if (e.key === "Escape"){ closeMock(); return; }
+      if (e.key === "1"){ var y = document.getElementById("mockYes"); if (y) y.click(); }
+      if (e.key === "2"){ var n = document.getElementById("mockNo"); if (n) n.click(); }
+      if (e.key === "3"){ var s2 = document.getElementById("mockSkip"); if (s2) s2.click(); }
+    });
+  })();
+
 
   /* 深链：从搜索结果跳转到具体题目 */
   function openFromHash(){

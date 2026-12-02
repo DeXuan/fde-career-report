@@ -435,6 +435,9 @@ def run_page(browser, runner, name):
         if name == "fde-learning.html":
             run_learning_checks(page, runner)
             run_learning_extra(page, runner)
+            run_loop_checks(page, runner)
+        if name == "index.html":
+            run_toc_checks(page, runner)
 
         def has_search_ui():
             eq(page.locator(".fde-sr-btn").count(), 1, "搜索按钮数量")
@@ -561,6 +564,105 @@ def run_learning_extra(page, runner):
         eq(page.locator(".q-link").count(), NQ, "复制题目链接按钮数量")
 
     runner.check("fde-learning.html 每道题都有复制链接按钮", copy_link_buttons)
+
+
+def run_loop_checks(page, runner):
+    """学习闭环增强：导出/导入、复习清单、模拟面试。"""
+
+    def export_progress():
+        page.evaluate("localStorage.setItem('fde-q-state-v1', JSON.stringify({'0':{s:2,box:1,due:'2099-01-01'},'1':{s:1,box:1,due:'2026-01-01'}}))")
+        page.reload(wait_until="load")
+        page.wait_for_timeout(400)
+        with page.expect_download(timeout=8000) as info:
+            page.click("#qExport")
+        dl = info.value
+        assert dl.suggested_filename.endswith(".json"), f"文件名异常: {dl.suggested_filename}"
+        content = open(dl.path(), encoding="utf-8").read()
+        assert '"state"' in content and '"exportedAt"' in content, "导出内容缺少字段"
+
+    runner.check("fde-learning.html 导出进度为 JSON", export_progress)
+
+    def import_progress():
+        import json as _json, tempfile, os as _os
+        payload = {"v": 1, "state": {"5": {"s": 2, "box": 1, "due": "2099-01-01"},
+                                     "6": {"s": 1, "box": 1, "due": "2026-01-01"}}}
+        fd, path = tempfile.mkstemp(suffix=".json")
+        with _os.fdopen(fd, "w", encoding="utf-8") as f:
+            _json.dump(payload, f, ensure_ascii=False)
+        page.set_input_files("#qImportFile", path)
+        page.wait_for_timeout(500)
+        eq(page.locator("#q-5 .q-st").inner_text().strip(), "✓", "导入后 q-5 状态")
+        eq(page.locator("#q-6 .q-st").inner_text().strip(), "★", "导入后 q-6 状态")
+        _os.unlink(path)
+
+    runner.check("fde-learning.html 导入 JSON 可恢复状态", import_progress)
+
+    def export_review_ics():
+        page.evaluate("localStorage.setItem('fde-q-state-v1', JSON.stringify({'7':{s:1,box:1,due:'2026-01-01'},'8':{s:1,box:1,due:'2026-01-02'}}))")
+        page.reload(wait_until="load")
+        page.wait_for_timeout(400)
+        with page.expect_download(timeout=8000) as info:
+            page.click("#qReview")
+        dl = info.value
+        assert dl.suggested_filename.endswith(".ics"), f"文件名异常: {dl.suggested_filename}"
+        content = open(dl.path(), encoding="utf-8").read()
+        assert "BEGIN:VCALENDAR" in content and "BEGIN:VEVENT" in content, "ICS 结构缺失"
+        assert content.count("BEGIN:VEVENT") >= 2, "事件数量不足"
+
+    runner.check("fde-learning.html 导出复习清单为 ICS", export_review_ics)
+
+    def mock_interview():
+        page.evaluate("localStorage.removeItem('fde-q-state-v1')")
+        page.reload(wait_until="load")
+        page.wait_for_timeout(400)
+        page.click("#qMock")
+        page.wait_for_timeout(150)
+        eq(page.locator("#mock").get_attribute("hidden"), None, "模拟面试应打开")
+        page.click('.mock-opt[data-n="5"]')
+        page.click('.mock-opt[data-sec="0"]')
+        page.click("#mockStart")
+        page.wait_for_timeout(150)
+        assert page.locator(".mock-q").count() == 1, "题目未显示"
+        # 5 题：会、不会、会、不会、会
+        seq = ["#mockYes", "#mockNo", "#mockYes", "#mockNo", "#mockYes"]
+        for sel in seq:
+            page.click(sel)
+            page.wait_for_timeout(80)
+        page.wait_for_timeout(200)
+        score = page.locator(".mock-score").inner_text().strip()
+        eq(score, "3 / 5", "模拟面试得分")
+        assert page.locator("#mockApply").count() == 1, "缺少应用按钮"
+        page.click("#mockApply")
+        page.wait_for_timeout(300)
+        eq(page.locator("#stMastered").inner_text().strip(), "3", "应用后会题数")
+        eq(page.locator("#stWeak").inner_text().strip(), "2", "应用后不会题数")
+        assert page.locator("#mock").is_hidden(), "应用后应关闭"
+
+    runner.check("fde-learning.html 模拟面试计分并写回状态", mock_interview)
+
+
+def run_toc_checks(page, runner):
+    """TOC 锚点同步。"""
+
+    def hash_follows_scroll():
+        page.evaluate("window.scrollTo(0, 0); history.replaceState(null,'',location.pathname)")
+        page.wait_for_timeout(300)
+        page.evaluate("window.scrollTo(0, 2000)")
+        page.wait_for_timeout(500)
+        h = page.evaluate("() => location.hash")
+        assert h and h != "#", f"滚动后 hash 未更新: {h!r}"
+
+    runner.check("index.html 滚动后地址栏同步章节锚点", hash_follows_scroll)
+
+    def hash_changes_on_second_section():
+        page.evaluate("window.scrollTo(0, 4300)")
+        page.wait_for_timeout(500)
+        h = page.evaluate("() => location.hash")
+        assert h and h != "#", f"第二次滚动后 hash 未更新: {h!r}"
+        # 应该是 model 或其后章节
+        assert h in ("#model", "#jobs", "#fit", "#roadmap", "#interview", "#strategy", "#salary", "#profile"), f"锚点异常: {h!r}"
+
+    runner.check("index.html 切换到新章节时锚点跟随", hash_changes_on_second_section)
 
 
 def main():

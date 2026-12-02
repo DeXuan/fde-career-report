@@ -158,13 +158,14 @@ SEARCH_CSS_MARK = '<style id="fde-search-css">'
 A11Y_JS_MARK = "/* 无障碍增强"
 
 
-def inject(html, index_json, search_css, search_js, a11y_js):
+def inject(html, index_json, search_css, search_js, a11y_js, toc_js):
     if "fde-search-css" not in html:
         block = (
             '<style id="fde-search-css">\n' + search_css + "\n</style>\n"
             '<script type="application/json" id="fde-search-index">' + index_json + "</script>\n"
             "<script>/* fde-search */\n" + search_js + "\n</script>\n"
             "<script>/* fde-a11y */\n" + a11y_js + "\n</script>\n"
+            "<script>/* fde-toc */\n" + toc_js + "\n</script>\n"
         )
         html = html.replace("</body>", block + "</body>")
     return html
@@ -299,6 +300,7 @@ def main():
     search_css = read(os.path.join(PARTIALS, "search.css"))
     search_js = read(os.path.join(PARTIALS, "search.js"))
     a11y_js = read(os.path.join(PARTIALS, "a11y.js"))
+    toc_js = read(os.path.join(PARTIALS, "toc.js"))
 
     raw_pages = {}
     for name in PAGE_FILES:
@@ -317,7 +319,7 @@ def main():
         if "@@JOBS_SHANGHAI@@" in html:
             html = html.replace("@@JOBS_SHANGHAI@@", jobs_json)
         html = inject_seo(html, name)
-        html = inject(html, index_json, search_css, search_js, a11y_js)
+        html = inject(html, index_json, search_css, search_js, a11y_js, toc_js)
         out_pages[name] = html
         write(os.path.join(out_dir, name), html)
 
