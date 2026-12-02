@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-theme-mode="light">
+<head>
+<meta charset="UTF-8">
+<script>/* FDE 报告固定浅色主题，避免站点 v2darkfix 改写配色 */(function(){try{var d=document.documentElement;d.setAttribute("data-theme","light");d.setAttribute("data-theme-mode","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FDE 岗位市场分析与转岗路线 · 郑州 / 北京 / 上海 / 深圳</title>
+<style>
+  :root{
+    --ink:#0d1620;
+    --ink-2:#16232f;
+    --ink-3:#22323f;
+    --paper:#f5f4f0;
+    --paper-2:#fffefb;
+    --line:#e3dfd6;
+    --line-2:#d3cec2;
+    --muted:#6d7681;
+    --muted-2:#8b939c;
+    --teal:#0e6e68;
+    --teal-2:#128a82;
+    --teal-l:#dbeeeb;
+    --amber:#b3721c;
+    --amber-l:#f8ead2;
+    --red:#a4402b;
+    --red-l:#f5e0da;
+    --blue:#2a5b8f;
+    --blue-l:#e0eaf4;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(13,22,32,.04),0 8px 28px rgba(13,22,32,.05);
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
+    --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--teal);color:#fff}
+
+  /* ---------- scroll progress ---------- */
+  #progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--teal),var(--teal-2));z-index:120;transition:width .1s linear}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(245,244,240,.86);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s,box-shadow .3s;
+  }
+  nav.scrolled{border-bottom-color:var(--line);box-shadow:0 4px 24px rgba(13,22,32,.05)}
+  .nav-inner{max-width:1180px;margin:0 auto;padding:0 28px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:20px;min-width:0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;font-size:14px;white-space:nowrap;flex-shrink:0}
+  .brand-mark{width:22px;height:22px;border-radius:5px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:0}
+  .nav-links{display:flex;gap:2px;overflow:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;justify-content:flex-end}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{
+    font-size:13px;color:var(--muted);text-decoration:none;padding:6px 11px;border-radius:7px;white-space:nowrap;transition:.2s;
+  }
+  .nav-links a:hover{color:var(--ink);background:rgba(13,22,32,.05)}
+  .nav-links a.active{color:var(--teal);background:var(--teal-l);font-weight:600}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* ---------- hero ---------- */
+  header{
+    background:
+      radial-gradient(900px 420px at 78% -10%, rgba(14,110,104,.30), transparent 62%),
+      radial-gradient(700px 360px at 8% 110%, rgba(42,91,143,.22), transparent 60%),
+      var(--ink);
+    color:#eef2f4;padding:156px 0 56px;position:relative;overflow:hidden;
+  }
+  header::before{
+    content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(circle at 50% 30%,#000 20%,transparent 78%);
+    -webkit-mask-image:radial-gradient(circle at 50% 30%,#000 20%,transparent 78%);
+  }
+  .hero-inner{position:relative;z-index:1}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:#8fd3cc;border:1px solid rgba(143,211,204,.3);
+    background:rgba(143,211,204,.07);padding:6px 13px;border-radius:999px;margin-bottom:26px;
+  }
+  .eyebrow .dot{width:5px;height:5px;border-radius:50%;background:#8fd3cc;animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  h1{
+    font-family:var(--serif);font-weight:700;font-size:clamp(34px,5.2vw,60px);line-height:1.14;letter-spacing:-.01em;margin-bottom:20px;
+  }
+  h1 em{font-style:normal;color:#8fd3cc}
+  .hero-sub{max-width:720px;color:#a9b6c1;font-size:16px;line-height:1.85}
+  .hero-sub strong{color:#e6edf1;font-weight:600}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .chip{
+    font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:#b9c6d0;
+    border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:5px 12px;background:rgba(255,255,255,.03);
+  }
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:12px;overflow:hidden;margin-top:52px}
+  .stat{background:rgba(10,20,28,.55);padding:22px 20px;backdrop-filter:blur(4px)}
+  .stat-num{font-family:var(--serif);font-size:clamp(26px,3.2vw,36px);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:#fff}
+  .stat-num small{font-family:var(--sans);font-size:13px;font-weight:500;color:#8fd3cc;margin-left:3px}
+  .stat-lbl{font-size:12px;color:#93a2ae;margin-top:8px;letter-spacing:.03em}
+
+  /* ---------- section ---------- */
+  section{padding:78px 0;scroll-margin-top:98px}
+  section:nth-of-type(even){background:var(--paper-2)}
+  .sec-head{display:flex;align-items:flex-start;gap:20px;margin-bottom:42px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+  .sec-num{
+    font-family:var(--mono);font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.08em;
+    padding-top:8px;min-width:34px;
+  }
+  .sec-title{font-family:var(--serif);font-size:clamp(25px,3.2vw,34px);font-weight:700;line-height:1.25;letter-spacing:-.01em}
+  .sec-desc{color:var(--muted);font-size:14px;margin-top:8px;max-width:760px}
+  .sec-tag{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted-2);text-transform:uppercase;padding-top:10px;white-space:nowrap}
+
+  /* ---------- 报告系列导航条 ---------- */
+  .series-bar{
+    position:fixed;top:60px;left:0;right:0;z-index:99;
+    background:rgba(13,22,32,.94);color:#8b9aa6;
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    font-size:11.5px;
+  }
+  .series-inner{max-width:1180px;margin:0 auto;padding:0 28px;height:38px;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}
+  .series-inner::-webkit-scrollbar{display:none}
+  .series-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#5d6b78;white-space:nowrap;flex-shrink:0}
+  .series-step{
+    display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#8b9aa6;
+    padding:5px 11px;border-radius:6px;white-space:nowrap;transition:.2s;flex-shrink:0;
+  }
+  .series-step:hover{background:rgba(255,255,255,.08);color:#e6edf1}
+  .series-step.on{background:rgba(143,211,204,.16);color:#8fd3cc;font-weight:600}
+  .series-num{
+    font-family:var(--mono);font-size:9px;width:16px;height:16px;border-radius:4px;
+    background:rgba(255,255,255,.1);display:grid;place-items:center;font-weight:700;
+  }
+  .series-step.on .series-num{background:#8fd3cc;color:#0d1620}
+  .series-arrow{color:#3d4a56;font-size:10px;flex-shrink:0}
+  .series-tag{
+    margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.1em;
+    color:#5d6b78;white-space:nowrap;padding-left:14px;flex-shrink:0;
+  }
+
+  .card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .card-pad{padding:26px 28px}
+
+  /* ---------- key findings ---------- */
+  .findings{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .finding{padding:26px 26px 28px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+  .finding:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(13,22,32,.09)}
+  .finding::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--teal)}
+  .finding:nth-child(2)::before{background:var(--amber)}
+  .finding:nth-child(3)::before{background:var(--blue)}
+  .finding-k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted-2);text-transform:uppercase;margin-bottom:14px}
+  .finding h3{font-size:17px;font-weight:700;line-height:1.45;margin-bottom:10px}
+  .finding p{font-size:13.5px;color:var(--muted);line-height:1.8}
+  .finding p b{color:var(--ink);font-weight:600}
+
+  /* ---------- city cards ---------- */
+  .cities{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .city{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .city-head{padding:22px 22px 18px;border-bottom:1px solid var(--line);position:relative}
+  .city-rank{position:absolute;top:16px;right:18px;font-family:var(--serif);font-size:34px;font-weight:700;color:var(--line-2);line-height:1}
+  .city-name{font-family:var(--serif);font-size:23px;font-weight:700;letter-spacing:.02em}
+  .city-count{font-family:var(--mono);font-size:11px;color:var(--teal);margin-top:6px;letter-spacing:.05em}
+  .city-body{padding:18px 22px 22px;flex:1;display:flex;flex-direction:column;gap:14px}
+  .city-salary{font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+  .city-salary span{font-family:var(--sans);font-size:11px;color:var(--muted);font-weight:400;margin-left:4px}
+  .city-row{font-size:12.5px;color:var(--muted);line-height:1.75}
+  .city-row b{display:block;font-size:10px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-bottom:3px;font-weight:600}
+  .city-note{font-size:12.5px;color:var(--ink-2);background:rgba(14,110,104,.055);border-left:2px solid var(--teal);padding:7px 0 7px 11px;line-height:1.7;border-radius:0 4px 4px 0}
+  .city:nth-child(4) .city-note{background:rgba(179,114,28,.06);border-left-color:var(--amber)}
+
+  /* ---------- salary chart ---------- */
+  .salary-layout{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:start}
+  .chart-box{padding:28px 30px 24px}
+  .chart-title{font-size:14px;font-weight:700;margin-bottom:4px}
+  .chart-note{font-size:11.5px;color:var(--muted-2);margin-bottom:26px}
+  .range-row{display:grid;grid-template-columns:52px 1fr 84px;align-items:center;gap:14px;margin-bottom:19px}
+  .range-city{font-size:13px;font-weight:600;color:var(--ink-2)}
+  .range-track{position:relative;height:26px;background:linear-gradient(90deg,var(--paper));border-radius:4px;border:1px solid #ece9e1}
+  .range-track::after{
+    content:"";position:absolute;inset:0;border-radius:4px;
+    background-image:linear-gradient(90deg,transparent 24.8%,#e9e5db 25%,transparent 25.2%,transparent 49.8%,#e9e5db 50%,transparent 50.2%,transparent 74.8%,#e9e5db 75%,transparent 75.2%);
+  }
+  .range-bar{position:absolute;top:5px;bottom:5px;border-radius:3px;background:linear-gradient(90deg,var(--teal) 0%,var(--teal-2) 100%);opacity:.85}
+  .range-core{position:absolute;top:0;bottom:0;background:var(--ink);border-radius:3px;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+  .range-val{font-family:var(--mono);font-size:12px;color:var(--ink);text-align:right;font-weight:600}
+  .axis{display:grid;grid-template-columns:52px 1fr 84px;gap:14px;margin-top:6px}
+  .axis-inner{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--muted-2);border-top:1px solid var(--line);padding-top:6px}
+  .legend{display:flex;gap:20px;margin-top:22px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+  .legend i{display:inline-block;width:22px;height:7px;border-radius:2px;margin-right:6px;vertical-align:middle}
+  .legend .l1{background:linear-gradient(90deg,var(--teal),var(--teal-2));opacity:.85}
+  .legend .l2{background:var(--ink)}
+
+  .benefit-list{display:flex;flex-direction:column;gap:0}
+  .benefit{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+  .benefit:last-child{border-bottom:none;padding-bottom:0}
+  .benefit:first-child{padding-top:0}
+  .b-icon{width:30px;height:30px;border-radius:8px;background:var(--teal-l);color:var(--teal);display:grid;place-items:center;font-size:13px;flex-shrink:0;font-weight:700;font-family:var(--mono)}
+  .benefit h4{font-size:13px;font-weight:700;margin-bottom:2px}
+  .benefit p{font-size:12px;color:var(--muted);line-height:1.7}
+
+  .warn{margin-top:20px;border:1px solid #eadfc8;background:#fdf8ee;border-radius:10px;padding:16px 18px}
+  .warn strong{display:block;font-size:12px;color:var(--amber);letter-spacing:.05em;margin-bottom:6px}
+  .warn p{font-size:12.5px;color:#7a643f;line-height:1.75}
+
+  /* ---------- experience ---------- */
+  .two-col{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+  .exp-row{display:grid;grid-template-columns:86px 1fr 54px;align-items:center;gap:14px;margin-bottom:13px}
+  .exp-lbl{font-size:12.5px;color:var(--ink-2);text-align:right}
+  .exp-track{height:22px;background:#f0eee8;border-radius:4px;overflow:hidden;position:relative}
+  .exp-bar{height:100%;border-radius:4px;background:var(--teal);opacity:.82;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+  .exp-row.hot .exp-bar{background:var(--amber)}
+  .exp-row.hot .exp-lbl{font-weight:700;color:var(--ink)}
+  .exp-val{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right}
+  .exp-val b{color:var(--ink);font-size:12.5px}
+
+  .fact{padding:16px 0;border-bottom:1px dashed var(--line)}
+  .fact:first-child{padding-top:0}
+  .fact:last-child{border-bottom:none;padding-bottom:0}
+  .fact-k{font-family:var(--mono);font-size:10px;letter-spacing:.13em;color:var(--muted-2);text-transform:uppercase;margin-bottom:5px}
+  .fact-v{font-size:13px;line-height:1.8;color:var(--ink-2)}
+  .fact-v b{color:var(--teal);font-weight:700}
+
+  /* ---------- capability model ---------- */
+  .model-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:start}
+  .cap{padding:18px 0;border-bottom:1px solid var(--line)}
+  .cap:first-child{padding-top:0}
+  .cap:last-child{border-bottom:none;padding-bottom:0}
+  .cap-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+  .cap-idx{font-family:var(--mono);font-size:10px;color:#fff;background:var(--ink);width:19px;height:19px;border-radius:5px;display:grid;place-items:center;flex-shrink:0;font-weight:600}
+  .cap h4{font-size:14.5px;font-weight:700}
+  .cap-pct{margin-left:auto;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--teal)}
+  .cap-bar{height:5px;background:#eeece6;border-radius:99px;overflow:hidden;margin-bottom:9px}
+  .cap-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-2));border-radius:99px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+  .cap-q{font-size:12px;color:var(--muted);line-height:1.75;padding-left:29px}
+  .cap-q em{color:var(--ink-2);font-style:normal;background:rgba(179,114,28,.09);padding:0 3px;border-radius:2px}
+
+  .stack-row{display:grid;grid-template-columns:112px 1fr 40px;gap:10px;align-items:center;margin-bottom:11px}
+  .stack-name{font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stack-track{height:7px;background:#eeece6;border-radius:99px;overflow:hidden}
+  .stack-fill{height:100%;background:var(--blue);border-radius:99px;opacity:.78;width:0;transition:width 1.05s cubic-bezier(.2,.8,.2,1)}
+  .stack-val{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:right}
+
+  .day-split{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:8px 0 10px;font-size:10.5px;color:#fff;font-weight:600}
+  .day-split div{display:grid;place-items:center;white-space:nowrap;overflow:hidden}
+  .day-1{background:var(--teal)}
+  .day-2{background:var(--ink-2)}
+  .day-3{background:var(--amber)}
+  .day-4{background:var(--muted)}
+  .day-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11px;color:var(--muted)}
+  .day-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+
+  /* ---------- jobs table ---------- */
+  .filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+  .filter{
+    font-family:var(--sans);font-size:12.5px;padding:7px 16px;border-radius:99px;border:1px solid var(--line-2);
+    background:transparent;color:var(--muted);cursor:pointer;transition:.18s;font-weight:500;
+  }
+  .filter:hover{border-color:var(--ink);color:var(--ink)}
+  .filter.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:900px}
+  thead th{
+    text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted-2);font-weight:600;padding:14px 16px;border-bottom:1px solid var(--line);background:#faf9f6;white-space:nowrap;
+  }
+  tbody td{padding:13px 16px;border-bottom:1px solid #f0eee8;vertical-align:top;line-height:1.6}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr{transition:background .15s}
+  tbody tr:hover{background:#fbfaf7}
+  .t-city{font-weight:700;color:var(--ink);white-space:nowrap}
+  .t-company{font-weight:600;color:var(--ink-2)}
+  .t-title{color:var(--ink);max-width:230px}
+  .t-salary{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap}
+  .t-salary.none{color:var(--muted-2);font-weight:400}
+  .t-exp{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+  .t-kw{color:var(--muted);font-size:11.5px;max-width:250px}
+  .src{display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;letter-spacing:.04em;white-space:nowrap}
+  .src-boss{background:var(--blue-l);color:var(--blue)}
+  .src-lp{background:var(--amber-l);color:var(--amber)}
+  .table-foot{padding:12px 16px;font-size:11px;color:var(--muted-2);border-top:1px solid var(--line);background:#faf9f6}
+
+  /* ---------- fit ---------- */
+  .fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  .radar-wrap{display:grid;place-items:center;padding:10px 0 0}
+  .radar-legend{display:flex;gap:22px;justify-content:center;font-size:11.5px;color:var(--muted);margin-top:6px}
+  .radar-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  .gap{padding:17px 0;border-bottom:1px dashed var(--line)}
+  .gap:first-child{padding-top:0}
+  .gap:last-child{border-bottom:none;padding-bottom:0}
+  .gap-head{display:flex;align-items:center;gap:9px;margin-bottom:5px}
+  .gap-pri{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:4px;letter-spacing:.06em;white-space:nowrap}
+  .p0{background:var(--red-l);color:var(--red)}
+  .p1{background:var(--amber-l);color:var(--amber)}
+  .p2{background:var(--blue-l);color:var(--blue)}
+  .gap h4{font-size:13.5px;font-weight:700}
+  .gap p{font-size:12.5px;color:var(--muted);line-height:1.8}
+  .gap p b{color:var(--ink);font-weight:600}
+  .reposition{margin-top:20px;border:1px solid var(--teal-l);background:rgba(14,110,104,.045);border-radius:12px;padding:18px 20px}
+  .reposition strong{display:block;font-size:12px;letter-spacing:.06em;color:var(--teal);margin-bottom:7px}
+  .reposition p{font-size:12.5px;color:var(--ink-2);line-height:1.85}
+
+  /* ---------- roadmap ---------- */
+  .roadmap-progress{display:flex;align-items:center;gap:16px;padding:16px 20px;margin-bottom:26px;border-radius:12px;background:var(--ink);color:#fff}
+  .rp-label{font-size:12.5px;color:#a9b6c1;white-space:nowrap}
+  .rp-track{flex:1;height:6px;background:rgba(255,255,255,.16);border-radius:99px;overflow:hidden}
+  .rp-fill{height:100%;width:0;background:linear-gradient(90deg,#8fd3cc,#128a82);border-radius:99px;transition:width .35s ease}
+  .rp-num{font-family:var(--mono);font-size:12px;color:#8fd3cc;white-space:nowrap;font-weight:600}
+
+  .phase{display:grid;grid-template-columns:88px 1fr;gap:0;position:relative}
+  .phase-rail{position:relative;padding-top:2px}
+  .phase-rail::before{content:"";position:absolute;left:17px;top:26px;bottom:-8px;width:1px;background:var(--line-2)}
+  .phase:last-child .phase-rail::before{display:none}
+  .phase-dot{
+    width:35px;height:35px;border-radius:50%;background:var(--paper-2);border:1.5px solid var(--teal);
+    color:var(--teal);display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;
+    position:relative;z-index:1;margin-left:0;transition:.3s;
+  }
+  .phase.done .phase-dot{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .phase-body{padding:0 0 38px 20px}
+  .phase-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .phase-head h3{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.01em}
+  .phase-week{font-family:var(--mono);font-size:10.5px;color:var(--teal);background:var(--teal-l);padding:3px 8px;border-radius:4px;letter-spacing:.04em}
+  .phase-star{font-family:var(--mono);font-size:10px;color:var(--amber);letter-spacing:.1em}
+  .phase-goal{font-size:13px;color:var(--ink-2);margin-bottom:12px;line-height:1.8}
+  .phase-goal b{color:var(--teal)}
+  .task{display:flex;align-items:flex-start;gap:9px;padding:5px 0;cursor:pointer;user-select:none}
+  .task input{position:absolute;opacity:0;pointer-events:none}
+  .box{
+    width:15px;height:15px;border:1.5px solid var(--line-2);border-radius:4px;flex-shrink:0;margin-top:5px;
+    display:grid;place-items:center;transition:.18s;background:#fff;
+  }
+  .box::after{content:"";width:7px;height:4px;border-left:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(-45deg) scale(.5);opacity:0;transition:.18s;margin-top:-2px}
+  .task input:checked + .box{background:var(--teal);border-color:var(--teal)}
+  .task input:checked + .box::after{opacity:1;transform:rotate(-45deg) scale(1)}
+  .task span.txt{font-size:12.5px;color:var(--ink-2);line-height:1.75;transition:.18s}
+  .task input:checked ~ span.txt{color:var(--muted-2);text-decoration:line-through}
+  .accept{
+    margin-top:13px;border-left:2px solid var(--amber);background:rgba(179,114,28,.055);
+    padding:10px 14px;border-radius:0 6px 6px 0;font-size:12px;color:#6d5731;line-height:1.75;
+  }
+  .accept b{color:var(--amber);letter-spacing:.04em}
+
+  /* ---------- interview ---------- */
+  .q-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .q-card{padding:22px 24px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+  .q-card:hover{border-color:var(--line-2);box-shadow:0 10px 30px rgba(13,22,32,.07)}
+  .q-top{display:flex;gap:12px;align-items:flex-start}
+  .q-no{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--line-2);line-height:1;flex-shrink:0}
+  .q-q{font-size:13.5px;font-weight:700;line-height:1.6;color:var(--ink)}
+  .q-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .q-card.open .q-body{max-height:420px}
+  .q-inner{padding-top:14px;margin-left:36px;border-top:1px dashed var(--line);margin-top:12px}
+  .q-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;margin-bottom:6px}
+  .q-inner p{font-size:12.5px;color:var(--muted);line-height:1.85}
+  .q-inner p b{color:var(--ink-2)}
+
+  .rewrite{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .rewrite th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);padding:13px 18px;text-align:left;background:#faf9f6;border-bottom:1px solid var(--line);font-weight:600}
+  .rewrite td{padding:15px 18px;border-bottom:1px solid #f0eee8;line-height:1.75;vertical-align:top}
+  .rewrite tr:last-child td{border-bottom:none}
+  .rewrite td:first-child{width:40%;color:var(--muted)}
+  .rewrite td:last-child{width:60%;color:var(--ink);background:rgba(14,110,104,.028)}
+  mark{background:rgba(14,110,104,.14);color:var(--teal);padding:0 2px;border-radius:2px;font-weight:600}
+
+  /* ---------- strategy ---------- */
+  .strategy{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:22px}
+  .strat{padding:24px 24px 26px;position:relative}
+  .strat .lvl{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;padding:3px 9px;border-radius:4px;display:inline-block;margin-bottom:14px;font-weight:600}
+  .strat.primary .lvl{background:var(--teal);color:#fff}
+  .strat.second .lvl{background:var(--amber-l);color:var(--amber)}
+  .strat.third .lvl{background:var(--blue-l);color:var(--blue)}
+  .strat h3{font-family:var(--serif);font-size:19px;font-weight:700;margin-bottom:8px;line-height:1.35}
+  .strat .sal{font-family:var(--mono);font-size:13px;color:var(--teal);font-weight:700;margin-bottom:10px}
+  .strat p{font-size:12.5px;color:var(--muted);line-height:1.85}
+  .strat p b{color:var(--ink-2)}
+
+  .risk{display:grid;grid-template-columns:repeat(2,1fr);gap:0 26px}
+  .risk-item{display:flex;gap:11px;padding:14px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+  .risk-item:nth-last-child(-n+2){border-bottom:none}
+  .risk-i{width:20px;height:20px;border-radius:5px;background:var(--red-l);color:var(--red);display:grid;place-items:center;font-family:var(--mono);font-size:10px;font-weight:700;flex-shrink:0;margin-top:2px}
+  .risk-item h4{font-size:12.5px;font-weight:700;margin-bottom:2px}
+  .risk-item p{font-size:11.5px;color:var(--muted);line-height:1.7}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#93a2ae;padding:52px 0 44px;font-size:12px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+  footer h5{color:#e6edf1;font-size:12px;letter-spacing:.08em;margin-bottom:10px;font-weight:600}
+  footer p{line-height:1.9}
+  footer a{color:#8fd3cc;text-decoration:none}
+  .foot-bottom{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:#6e7c88}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  :focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1000px){
+    .cities{grid-template-columns:repeat(2,1fr)}
+    .findings{grid-template-columns:1fr 1fr}
+    .salary-layout,.two-col,.model-grid,.fit-grid{grid-template-columns:1fr}
+    .strategy{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:720px){
+    .wrap{padding:0 18px}
+    .nav-inner{padding:0 18px;height:54px}
+    .nav-links{justify-content:flex-start}
+    .nav-links a{padding:5px 8px;font-size:12px}
+    header{padding:96px 0 40px}
+    section{padding:54px 0}
+    .sec-head{flex-wrap:wrap;gap:10px;margin-bottom:28px}
+    .sec-tag{display:none}
+    .cities,.findings,.q-grid,.risk{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat{padding:16px}
+    .range-row{grid-template-columns:46px 1fr 66px;gap:8px}
+    .axis{grid-template-columns:46px 1fr 66px;gap:8px}
+    .range-city{font-size:12px;white-space:nowrap}
+    .phase{grid-template-columns:56px 1fr}
+    .phase-body{padding-left:12px}
+    .q-card{padding:18px}
+    .rewrite td,.rewrite th{padding:11px 12px}
+    .foot-grid{grid-template-columns:1fr}
+  }
+  @media print{
+    nav,#progress{display:none}
+    header{background:var(--ink) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section{page-break-inside:avoid}
+    .reveal{opacity:1;transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+
+  /* 隐藏 AI 晨报站点自动注入的悬浮目录（本报告自带系列导航与章节结构，避免遮挡） */
+  .v2-toc{display:none!important}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="brand-mark">FDE</span> 岗位市场分析</div>
+    <div class="nav-links">
+      <a href="#overview">概览</a>
+      <a href="#cities">城市与薪资</a>
+      <a href="#profile">年限学历</a>
+      <a href="#model">能力模型</a>
+      <a href="#jobs">岗位样本</a>
+      <a href="#fit">匹配诊断</a>
+      <a href="#roadmap">学习路线</a>
+      <a href="#interview">面试与简历</a>
+      <a href="#strategy">投递策略</a>
+    </div>
+  </div>
+</nav>
+
+<!-- 报告系列导航 -->
+<div class="series-bar">
+  <div class="series-inner">
+    <span class="series-label">REPORT SERIES</span>
+    <a href="index.html" class="series-step on"><span class="series-num">01</span>四城全景报告</a>
+    <span class="series-arrow">→</span>
+    <a href="shanghai-fde.html" class="series-step"><span class="series-num">02</span>上海岗位深度地图</a>
+    <span class="series-arrow">→</span>
+    <a href="shanghai-fde-match.html" class="series-step"><span class="series-num">03</span>岗位匹配度诊断</a>
+    <span class="series-arrow">→</span>
+    <a href="fde-learning.html" class="series-step"><span class="series-num">04</span>题库与学习资源</a>
+    <span class="series-tag">主篇 · 全景 · 数据更新 <b id="data-updated" style="color:#8fd3cc;font-weight:600">2026-12-01</b><span style="color:#5d6b78"> · 每周一刷新</span></span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap hero-inner">
+    <div class="eyebrow"><span class="dot"></span>Forward Deployed Engineer · 2026.12</div>
+    <h1>FDE 岗位市场分析<br>与<em>转岗路线图</em></h1>
+    <p class="hero-sub">
+      基于 <strong>BOSS 直聘</strong>与<strong>猎聘</strong>实时抓取的郑州、北京、上海、深圳四城在招岗位，
+      拆解 FDE 的<strong>要求结构、经验年限、薪资福利</strong>，并结合你的全栈 / 华为云交付 / 系统集成 / 大数据背景，
+      给出可执行的<strong>90 天学习与投递方案</strong>。
+    </p>
+    <div class="hero-meta">
+      <span class="chip">数据采样 2026-12-01</span>
+      <span class="chip">BOSS 检索 39 个 FDE 岗位</span>
+      <span class="chip">猎聘 30 条薪资</span>
+      <span class="chip">深度阅读 20+ 份 JD</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">100<small>k/月</small></div><div class="stat-lbl">样本中最高月薪（北京 · 首席 FDE）</div></div>
+      <div class="stat"><div class="stat-num">69<small>%</small></div><div class="stat-lbl">岗位要求 3–10 年经验</div></div>
+      <div class="stat"><div class="stat-num">83<small>%</small></div><div class="stat-lbl">要求 Agent / RAG 工程化能力</div></div>
+      <div class="stat"><div class="stat-num">13–16<small>薪</small></div><div class="stat-lbl">主流薪酬结构，非纯 12 薪</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 00 报告系列导览 ============ -->
+<section id="series" style="padding:52px 0 40px;background:var(--paper-2);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:26px;border-bottom:none;padding-bottom:0">
+      <div class="sec-num">00</div>
+      <div>
+        <h2 class="sec-title">这是三篇相互关联的报告</h2>
+        <p class="sec-desc">本页是<b>主篇</b>，覆盖郑州 / 北京 / 上海 / 深圳四城的全景对比与通用转岗路线。上海作为你的主攻城市，另有两篇专题做深度展开。</p>
+      </div>
+      <div class="sec-tag">How to Read</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+      <a href="index.html" class="card" style="text-decoration:none;color:inherit;padding:24px 26px;position:relative;overflow:hidden;transition:.25s" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 14px 40px rgba(13,22,32,.09)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--teal)"></div>
+        <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--teal);margin-bottom:10px">PART 01 · 当前页</div>
+        <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;line-height:1.45">四城全景报告</h3>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.8">郑州 / 北京 / 上海 / 深圳四城对比。能力模型五层结构、经验学历门槛、90 天学习路线、面试题库与简历改造。</p>
+        <div style="margin-top:14px;font-size:11px;color:var(--muted-2);font-family:var(--mono)">39 个岗位样本 · 30 条薪资</div>
+      </a>
+
+      <a href="shanghai-fde.html" class="card" style="text-decoration:none;color:inherit;padding:24px 26px;position:relative;overflow:hidden;transition:.25s" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 14px 40px rgba(13,22,32,.09)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--coral,#c2543d)"></div>
+        <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#c2543d;margin-bottom:10px">PART 02 · 上海专题</div>
+        <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;line-height:1.45">上海岗位深度地图</h3>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.8">上海专项重抓：40 条带薪资岗位、四类雇主地图、37 个在招岗位清单、四份 JD 逐条拆解（含反例）。</p>
+        <div style="margin-top:14px;font-size:11px;color:var(--muted-2);font-family:var(--mono)">中位 37.5k · 8 家投递顺序</div>
+      </a>
+
+      <a href="shanghai-fde-match.html" class="card" style="text-decoration:none;color:inherit;padding:24px 26px;position:relative;overflow:hidden;transition:.25s" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 14px 40px rgba(13,22,32,.09)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#1668a8"></div>
+        <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#1668a8;margin-bottom:10px">PART 03 · 上海专题</div>
+        <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;line-height:1.45">岗位匹配度诊断</h3>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.8">把 16 份上海 JD 拆成 80+ 条需求，逐条对照你的七项能力，<b>并按 10 年经验校准</b>，算出匹配度与缺口。</p>
+        <div style="margin-top:14px;font-size:11px;color:var(--muted-2);font-family:var(--mono)">本科 · 2016 毕业 · 10 年经验</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 概览 ============ -->
+<section id="overview">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">01</div>
+      <div>
+        <h2 class="sec-title">三个核心结论</h2>
+        <p class="sec-desc">先看结论，再看数据。这三条决定了你要不要投、投哪里、补什么。</p>
+      </div>
+      <div class="sec-tag">Executive Summary</div>
+    </div>
+    <div class="findings">
+      <div class="card finding reveal">
+        <div class="finding-k">Market / 市场</div>
+        <h3>FDE 已经从"概念岗"进入规模招聘</h3>
+        <p>四城共检索到 <b>39 个以 FDE 直接命名的在招岗位</b>，另有大量"AI 交付工程师""前沿部署工程师""AI 解决方案专家"同义岗。雇主覆盖 <b>腾讯、美团、商汤、云从、TCL、中科曙光、蜜雪冰城</b>等，不再是少数 AI 原生公司的专利。</p>
+      </div>
+      <div class="card finding reveal">
+        <div class="finding-k">Salary / 薪资</div>
+        <h3>薪资两段式，年包比月薪更重要</h3>
+        <p>3–5 年主力段 <b>20–40k</b>，5–10 年 <b>30–60k</b>，负责人 / 首席 <b>50–100k</b>。样本中约<b>六成带 13–16 薪</b>，同样的月薪，年包可能差 3–4 个月。比较 offer 必须折算成年包。</p>
+      </div>
+      <div class="card finding reveal">
+        <div class="finding-k">Requirement / 要求</div>
+        <h3>能力要求高度统一，几乎是同一份 JD</h3>
+        <p>无论大厂还是创业公司，要求都收敛到四件事：<b>业务诊断与需求翻译、Agent / RAG 工程化、私有化部署、评测与效果运营</b>。这意味着准备一套能力模型可以通投，不需要为每家公司重新准备。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 城市与薪资 ============ -->
+<section id="cities">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">02</div>
+      <div>
+        <h2 class="sec-title">四城地图：岗位量、薪资与雇主</h2>
+        <p class="sec-desc">同一岗位名称，在不同城市的定价、岗位密度和业务场景差异很大。选城市本质上是在选"行业场景"。</p>
+      </div>
+      <div class="sec-tag">City Landscape</div>
+    </div>
+
+    <div class="cities">
+      <div class="card city reveal">
+        <div class="city-head">
+          <div class="city-rank">01</div>
+          <div class="city-name">北京</div>
+          <div class="city-count">BOSS 在招 10 个</div>
+        </div>
+        <div class="city-body">
+          <div class="city-salary">20–100k<span>/月</span></div>
+          <div class="city-row"><b>典型雇主</b>美团、神策、途游、聚宽、合思、贝壳、康龙化成</div>
+          <div class="city-row"><b>岗位特征</b>两极分化：AI 原生创业公司的高薪专家岗 + 大厂"AI Coding 提效"方向</div>
+          <div class="city-note">上限最高但竞争最激烈，适合作为第二阶段目标。</div>
+        </div>
+      </div>
+
+      <div class="card city reveal">
+        <div class="city-head">
+          <div class="city-rank">02</div>
+          <div class="city-name">上海</div>
+          <div class="city-count">BOSS 在招 15 个</div>
+        </div>
+        <div class="city-body">
+          <div class="city-salary">15–70k<span>/月</span></div>
+          <div class="city-row"><b>典型雇主</b>商汤、云从、Grab、益海嘉里、科大讯飞、新东方</div>
+          <div class="city-row"><b>岗位特征</b>AI 公司最密集，覆盖 CV / 大模型 / 机器人 / Agent Skill 交付</div>
+          <div class="city-note">与"私有化 AI 落地"背景最匹配，首选主攻城市。</div>
+        </div>
+      </div>
+
+      <div class="card city reveal">
+        <div class="city-head">
+          <div class="city-rank">03</div>
+          <div class="city-name">深圳</div>
+          <div class="city-count">BOSS 在招 12 个</div>
+          <div class="city-row"><b>典型雇主</b>腾讯、TCL、道通、易佰网络、快牛智营、极光通讯</div>
+          <div class="city-row"><b>岗位特征</b>智能硬件 + 跨境电商 + 大厂，偏"业务落地 + Agent 开发"</div>
+          <div class="city-note">常规薪资最高，且 50–80k·16 薪样本出现在这里。</div>
+        </div>
+      </div>
+
+      <div class="card city reveal">
+        <div class="city-head">
+          <div class="city-rank">04</div>
+          <div class="city-name">郑州</div>
+          <div class="city-count">BOSS 在招 2 个</div>
+        </div>
+        <div class="city-body">
+          <div class="city-salary">20–60k<span>/月</span></div>
+          <div class="city-row"><b>典型雇主</b>中科曙光（3 个同系列）、蜜雪冰城</div>
+          <div class="city-row"><b>岗位特征</b>国产算力 / 私有化 AI / 供应链场景，岗位少但单价不低</div>
+          <div class="city-note">与华为云交付背景高度对口，可作为稳妥保底。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 薪资与福利 ============ -->
+<section id="salary">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">03</div>
+      <div>
+        <h2 class="sec-title">薪资结构与福利待遇</h2>
+        <p class="sec-desc">浮动区间为猎聘公开挂牌的月薪范围；深色段为该城市出现频次最高的"主力区间"。</p>
+      </div>
+      <div class="sec-tag">Compensation</div>
+    </div>
+
+    <div class="salary-layout">
+      <div class="card chart-box reveal">
+        <div class="chart-title">四城月薪区间对比</div>
+        <div class="chart-note">单位：千元 / 月（税前）· 样本 n=30</div>
+
+        <div class="range-row">
+          <div class="range-city">北京</div>
+          <div class="range-track"><div class="range-bar" style="left:20%;width:80%"><div class="range-core" style="left:12.5%;width:25%"></div></div></div>
+          <div class="range-val">20–100k</div>
+        </div>
+        <div class="range-row">
+          <div class="range-city">上海</div>
+          <div class="range-track"><div class="range-bar" style="left:15%;width:55%"><div class="range-core" style="left:18.2%;width:27.3%"></div></div></div>
+          <div class="range-val">15–70k</div>
+        </div>
+        <div class="range-row">
+          <div class="range-city">深圳</div>
+          <div class="range-track"><div class="range-bar" style="left:25%;width:55%"><div class="range-core" style="left:9.1%;width:36.4%"></div></div></div>
+          <div class="range-val">25–80k</div>
+        </div>
+        <div class="range-row">
+          <div class="range-city">郑州</div>
+          <div class="range-track"><div class="range-bar" style="left:20%;width:40%"><div class="range-core" style="left:12.5%;width:62.5%"></div></div></div>
+          <div class="range-val">20–60k</div>
+        </div>
+
+        <div class="axis">
+          <div></div>
+          <div class="axis-inner"><span>0</span><span>25</span><span>50</span><span>75</span><span>100k</span></div>
+          <div></div>
+        </div>
+
+        <div class="legend">
+          <span><i class="l1"></i>完整挂牌区间</span>
+          <span><i class="l2"></i>主力区间（高频出现）</span>
+        </div>
+
+        <div style="margin-top:26px;padding-top:20px;border-top:1px solid var(--line)">
+          <div class="chart-title" style="margin-bottom:14px">分年限参考（跨城市综合）</div>
+          <div class="range-row" style="margin-bottom:14px">
+            <div class="range-city" style="font-weight:500">3–5 年</div>
+            <div class="range-track" style="height:20px"><div class="range-bar" style="left:20%;width:25%;top:4px;bottom:4px"></div></div>
+            <div class="range-val" style="font-weight:500">20–45k</div>
+          </div>
+          <div class="range-row" style="margin-bottom:14px">
+            <div class="range-city" style="font-weight:500">5–10 年</div>
+            <div class="range-track" style="height:20px"><div class="range-bar" style="left:28%;width:47%;top:4px;bottom:4px"></div></div>
+            <div class="range-val" style="font-weight:500">28–75k</div>
+          </div>
+          <div class="range-row" style="margin-bottom:0">
+            <div class="range-city" style="font-weight:500">负责人/首席</div>
+            <div class="range-track" style="height:20px"><div class="range-bar" style="left:38%;width:62%;top:4px;bottom:4px;background:linear-gradient(90deg,var(--amber),#d59a45)"></div></div>
+            <div class="range-val" style="font-weight:500">38–100k</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-pad reveal">
+        <div class="chart-title" style="margin-bottom:18px">福利与待遇结构</div>
+        <div class="benefit-list">
+          <div class="benefit">
+            <div class="b-icon">薪</div>
+            <div><h4>多薪结构普遍</h4><p>样本中 13 / 14 / 15 / 16 薪均出现，约六成岗位带年终多薪；部分含项目奖金、交付奖金。</p></div>
+          </div>
+          <div class="benefit">
+            <div class="b-icon">保</div>
+            <div><h4>法定 + 补充保障</h4><p>五险一金为标准配置，中科曙光样本另含补充医疗保险、定期体检、带薪年假。</p></div>
+          </div>
+          <div class="benefit">
+            <div class="b-icon">差</div>
+            <div><h4>差旅补贴是重点</h4><p>交通补助、通讯补贴、出差补贴、加班补助高频出现——FDE 本身就要长期在客户现场。</p></div>
+          </div>
+          <div class="benefit">
+            <div class="b-icon">食</div>
+            <div><h4>生活类福利</h4><p>免费班车、包吃、节日福利、员工旅游、全勤奖（制造业与国企类雇主更常见）。</p></div>
+          </div>
+          <div class="benefit">
+            <div class="b-icon">地</div>
+            <div><h4>多地 base / 弹性</h4><p>部分岗位支持"多地 base + 出差"，个别明确"大陆无需坐班"（如孚典智能）。</p></div>
+          </div>
+        </div>
+        <div class="warn">
+          <strong>谈薪提醒</strong>
+          <p>把「月薪 × 薪数 + 项目奖金」折算成年包再比较；务必问清<b>出差频率、补贴标准、调休政策、项目奖是否写进合同</b>。FDE 的隐性成本主要在差旅与驻场时长，相同月薪的实际体验可能差别很大。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 年限与学历 ============ -->
+<section id="profile">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">04</div>
+      <div>
+        <h2 class="sec-title">经验年限与学历门槛</h2>
+        <p class="sec-desc">基于 BOSS 直聘 39 个 FDE 在招岗位的经验标注统计。结论很明确：FDE 不是应届岗位。</p>
+      </div>
+      <div class="sec-tag">Experience Profile</div>
+    </div>
+
+    <div class="two-col">
+      <div class="card card-pad reveal">
+        <div class="chart-title">经验年限分布</div>
+        <div class="chart-note" style="margin-bottom:24px">样本 n=39 · 标注为岗位发布要求</div>
+
+        <div class="exp-row">
+          <div class="exp-lbl">实习 / 兼职</div>
+          <div class="exp-track"><div class="exp-bar" data-w="10" style="width:0"></div></div>
+          <div class="exp-val"><b>4</b> · 10%</div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-lbl">1 年以内</div>
+          <div class="exp-track"><div class="exp-bar" data-w="2" style="width:0"></div></div>
+          <div class="exp-val"><b>1</b> · 2%</div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-lbl">1–3 年</div>
+          <div class="exp-track"><div class="exp-bar" data-w="10" style="width:0"></div></div>
+          <div class="exp-val"><b>4</b> · 10%</div>
+        </div>
+        <div class="exp-row hot">
+          <div class="exp-lbl">3–5 年</div>
+          <div class="exp-track"><div class="exp-bar" data-w="77" style="width:0"></div></div>
+          <div class="exp-val"><b>12</b> · 31%</div>
+        </div>
+        <div class="exp-row hot">
+          <div class="exp-lbl">5–10 年</div>
+          <div class="exp-track"><div class="exp-bar" data-w="100" style="width:0"></div></div>
+          <div class="exp-val"><b>15</b> · 38%</div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-lbl">10 年以上</div>
+          <div class="exp-track"><div class="exp-bar" data-w="5" style="width:0"></div></div>
+          <div class="exp-val"><b>2</b> · 5%</div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-lbl">经验不限</div>
+          <div class="exp-track"><div class="exp-bar" data-w="2" style="width:0"></div></div>
+          <div class="exp-val"><b>1</b> · 2%</div>
+        </div>
+
+        <div class="accept" style="margin-top:22px">
+          <b>关键判断</b>：3–5 年占 31%、5–10 年占 38%，合计约 69%。这意味着 <b>3 年经验是安全线，5 年以上是主流</b>。你若有 5 年以上交付经验，正落在最大需求区间。
+        </div>
+      </div>
+
+      <div class="card card-pad reveal">
+        <div class="chart-title" style="margin-bottom:16px">学历与其他门槛</div>
+        <div class="fact">
+          <div class="fact-k">学历</div>
+          <div class="fact-v">以<b>本科为主（约 85%）</b>，硕士约 10%，大专极少。个别岗位（益海嘉里、长江存储）要求硕士。</div>
+        </div>
+        <div class="fact">
+          <div class="fact-k">院校偏好</div>
+          <div class="fact-v">腾讯明确"<b>985 / 211 优先</b>"，聚宽写"顶尖海内外名校优先"，但均标注"特别优秀者可放宽"。<b>不是硬门槛</b>。</div>
+        </div>
+        <div class="fact">
+          <div class="fact-k">专业</div>
+          <div class="fact-v">计算机 / 软件工程 / 数学 / 物理等工程类专业为主；聚宽等少数岗位写明"专业不限"，<b>看产品 sense 与工程能力</b>。</div>
+        </div>
+        <div class="fact">
+          <div class="fact-k">真正的硬门槛</div>
+          <div class="fact-v">不是学历，而是<b>能否独立写代码</b>（美团："大量地写代码、调 Prompt、改编排"；商汤要求 Go / C++ 与 K8s）和<b>是否有完整交付案例</b>。</div>
+        </div>
+        <div class="fact">
+          <div class="fact-k">出差</div>
+          <div class="fact-v">几乎所有 FDE 岗位都隐含<b>高频出差 / 驻场</b>，部分写明"需出差香港""需出差"。这是岗位属性，不是个别公司的问题。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 能力模型 ============ -->
+<section id="model">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">05</div>
+      <div>
+        <h2 class="sec-title">FDE 能力模型：五层结构</h2>
+        <p class="sec-desc">把 20+ 份 JD 的要求归并后，所有岗位都能落到这五层。括号内为该能力在样本 JD 中的出现比例。</p>
+      </div>
+      <div class="sec-tag">Capability Model</div>
+    </div>
+
+    <div class="model-grid">
+      <div class="card card-pad reveal">
+        <div class="cap">
+          <div class="cap-top"><span class="cap-idx">1</span><h4>业务诊断与需求翻译</h4><span class="cap-pct">100%</span></div>
+          <div class="cap-bar"><div class="cap-fill" data-w="100"></div></div>
+          <div class="cap-q">把模糊需求拆成可落地的方案与验收指标。<em>"判断哪些环节适合交给 Agent、哪些留给人工"</em>（美团）—— 这是咨询顾问的判断力，不是技术选型。</div>
+        </div>
+        <div class="cap">
+          <div class="cap-top"><span class="cap-idx">2</span><h4>Agent / RAG 工程化</h4><span class="cap-pct">83%</span></div>
+          <div class="cap-bar"><div class="cap-fill" data-w="83"></div></div>
+          <div class="cap-q">关键词高度集中：LLM、RAG、Skill、MCP、工具调用、多 Agent 编排、Prompt 调优。<em>"大量地写代码、调 Prompt、改编排，而不是只出方案"</em>（美团）。</div>
+        </div>
+        <div class="cap">
+          <div class="cap-top"><span class="cap-idx">3</span><h4>客户对接与项目管理</h4><span class="cap-pct">67%</span></div>
+          <div class="cap-bar"><div class="cap-fill" data-w="67"></div></div>
+          <div class="cap-q">售前方案演示、客户高层对接、验收回款。思迈特、合思、高顿、微钉的 JD 里，FDE 本质是"技术型交付负责人"。</div>
+        </div>
+        <div class="cap">
+          <div class="cap-top"><span class="cap-idx">4</span><h4>私有化部署与运行保障</h4><span class="cap-pct">50%</span></div>
+          <div class="cap-bar"><div class="cap-fill" data-w="50"></div></div>
+          <div class="cap-q">Linux、Docker / K8s、模型服务、监控、性能与安全适配，常在<b>客户内网 / 信创环境</b>。<em>"熟练使用 K8s 进行现场部署"</em>（商汤）。</div>
+        </div>
+        <div class="cap">
+          <div class="cap-top"><span class="cap-idx">5</span><h4>评测体系与效果运营</h4><span class="cap-pct">42%</span></div>
+          <div class="cap-bar"><div class="cap-fill" data-w="42"></div></div>
+          <div class="cap-q">建立评测集与打分标准，跟踪采纳率、任务成功率、人工干预率。<em>"用数据驱动持续迭代，向客户证明价值"</em>（美团）—— 也是验收的依据。</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card card-pad reveal" style="margin-bottom:18px">
+          <div class="chart-title" style="margin-bottom:4px">技术栈出现频次</div>
+          <div class="chart-note" style="margin-bottom:20px">同一样本 JD 内提及比例</div>
+          <div class="stack-row"><div class="stack-name">Python</div><div class="stack-track"><div class="stack-fill" data-w="95"></div></div><div class="stack-val">95%</div></div>
+          <div class="stack-row"><div class="stack-name">LLM / RAG / Agent</div><div class="stack-track"><div class="stack-fill" data-w="83"></div></div><div class="stack-val">83%</div></div>
+          <div class="stack-row"><div class="stack-name">Docker / K8s / Linux</div><div class="stack-track"><div class="stack-fill" data-w="50"></div></div><div class="stack-val">50%</div></div>
+          <div class="stack-row"><div class="stack-name">SQL / 数据处理</div><div class="stack-track"><div class="stack-fill" data-w="50"></div></div><div class="stack-val">50%</div></div>
+          <div class="stack-row"><div class="stack-name">Java / Go / C++</div><div class="stack-track"><div class="stack-fill" data-w="35"></div></div><div class="stack-val">35%</div></div>
+          <div class="stack-row" style="margin-bottom:0"><div class="stack-name">全栈（前后端）</div><div class="stack-track"><div class="stack-fill" data-w="30"></div></div><div class="stack-val">30%</div></div>
+        </div>
+
+        <div class="card card-pad reveal">
+          <div class="chart-title" style="margin-bottom:4px">FDE 的时间去哪了</div>
+          <div class="chart-note" style="margin-bottom:6px">综合 JD 归纳，非官方统计</div>
+          <div class="day-split">
+            <div class="day-1" style="flex:35">35%</div>
+            <div class="day-2" style="flex:30">30%</div>
+            <div class="day-3" style="flex:20">20%</div>
+            <div class="day-4" style="flex:15">15%</div>
+          </div>
+          <div class="day-legend">
+            <span><i style="background:var(--teal)"></i>现场与业务诊断</span>
+            <span><i style="background:var(--ink-2)"></i>编码与调试</span>
+            <span><i style="background:var(--amber)"></i>方案与汇报</span>
+            <span><i style="background:var(--muted)"></i>差旅</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 岗位样本 ============ -->
+<section id="jobs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">06</div>
+      <div>
+        <h2 class="sec-title">在招岗位样本</h2>
+        <p class="sec-desc">从抓取结果中挑选的代表性岗位。BOSS 未登录状态下隐藏薪资，标注"未公开"；薪资数据来自猎聘公开挂牌。</p>
+      </div>
+      <div class="sec-tag">Job Samples</div>
+    </div>
+
+    <div class="filters reveal">
+      <button class="filter on" data-city="all">全部 31</button>
+      <button class="filter" data-city="北京">北京</button>
+      <button class="filter" data-city="上海">上海</button>
+      <button class="filter" data-city="深圳">深圳</button>
+      <button class="filter" data-city="郑州">郑州</button>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>城市</th><th>公司</th><th>岗位</th><th>年薪/月薪</th><th>经验</th><th>学历</th><th>关键词</th><th>来源</th>
+          </tr>
+        </thead>
+        <tbody id="jobBody"></tbody>
+      </table>
+      <div class="table-foot">
+        注：BOSS 直聘未登录状态下薪资字段被隐藏，标注"未公开"的岗位实际薪资需沟通确认；猎聘挂牌为区间值，非 offer 实价。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 匹配诊断 ============ -->
+<section id="fit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">07</div>
+      <div>
+        <h2 class="sec-title">你的匹配诊断</h2>
+        <p class="sec-desc">把岗位要求拆成 8 个维度，对照你的现有背景。差距集中在三处，且都可补。</p>
+      </div>
+      <div class="sec-tag">Gap Analysis</div>
+    </div>
+
+    <div class="fit-grid">
+      <div class="card card-pad reveal">
+        <div class="chart-title" style="margin-bottom:2px">能力雷达：岗位要求 vs 你的现状</div>
+        <div class="chart-note">0–100 分，基于 JD 权重与你的背景自评</div>
+        <div class="radar-wrap"><svg id="radar" width="100%" viewBox="0 0 460 430" role="img" aria-label="能力雷达图"></svg></div>
+        <div class="radar-legend">
+          <span><i style="background:rgba(42,91,143,.75)"></i>FDE 岗位要求</span>
+          <span><i style="background:rgba(14,110,104,.8)"></i>你的现状</span>
+        </div>
+      </div>
+
+      <div class="card card-pad reveal">
+        <div class="chart-title" style="margin-bottom:16px">三项必须补的差距</div>
+        <div class="gap">
+          <div class="gap-head"><span class="gap-pri p0">P0 · 最高优先</span><h4>RAG / Agent 工程化</h4></div>
+          <p>83% 岗位要求，且明确要求<b>能写代码而非只出方案</b>。这是目前最大拦路虎，预计需要 <b>6–8 周</b>系统投入。</p>
+        </div>
+        <div class="gap">
+          <div class="gap-head"><span class="gap-pri p1">P1 · 高优先</span><h4>大模型推理部署</h4></div>
+          <p>50% 岗位要求，但你的华为云 / K8s 底子让补这块的成本<b>远低于纯应用背景的人</b>。预计 <b>2–3 周</b>。</p>
+        </div>
+        <div class="gap">
+          <div class="gap-head"><span class="gap-pri p1">P1 · 高优先</span><h4>评测体系与效果量化</h4></div>
+          <p>42% 岗位要求，也是面试最能体现"交付思维"的差异化亮点。预计 <b>2 周</b>，投入产出比最高。</p>
+        </div>
+
+        <div class="reposition">
+          <strong>重新定位：MES / ERP 不是短板，是加分项</strong>
+          <p>你把它列为短板，但从 JD 看恰恰相反：熵基律动岗位标签直接写 <b>ERP / SAP / PLM / WMS / CRM</b>；思迈特要求"数据对接、系统调试"；蜜雪冰城要求打通"采购、计划、补货、调拨、仓储、运输、工厂"全链路。你不需要成为 MES 专家，只需补到能对话：<b>物料、BOM、工单、库存、凭证</b>五个数据模型，2–3 天即可。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 学习路线 ============ -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">08</div>
+      <div>
+        <h2 class="sec-title">90 天学习路线</h2>
+        <p class="sec-desc">按 JD 出现频次排序，不做平均用力。每一项都有可验收的交付物——不能只"学完"，要能讲出来。勾选进度会自动保存在本地。</p>
+      </div>
+      <div class="sec-tag">12-Week Roadmap</div>
+    </div>
+
+    <div class="roadmap-progress reveal">
+      <span class="rp-label">完成进度</span>
+      <div class="rp-track"><div class="rp-fill" id="rpFill"></div></div>
+      <span class="rp-num" id="rpNum">0 / 27</span>
+    </div>
+
+    <div class="card card-pad reveal">
+      <div class="phase" data-phase="p1">
+        <div class="phase-rail"><div class="phase-dot">01</div></div>
+        <div class="phase-body">
+          <div class="phase-head"><h3>RAG 工程化</h3><span class="phase-week">WEEK 1–4</span><span class="phase-star">★★★★★</span></div>
+          <p class="phase-goal">目标：能<b>独立交付一个可用的企业知识库</b>，而不是跑通一个 Demo。</p>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">文档解析：PDF（含扫描件 OCR）、Word、Excel、跨页表格合并</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">切分策略：按语义与标题层级切分，拒绝固定长度硬切</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">混合检索：BM25 + 向量；embedding 选型 bge-m3 / Qwen3-Embedding</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">向量库：Milvus / pgvector / Qdrant（三选一即可）</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">重排：bge-reranker，通常能提升 15–25% 准确率</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">生成：引用溯源、多轮问题改写、拒答机制</span></label>
+          <div class="accept"><b>验收标准</b>　500 页知识库，回答带引用来源，召回率 ≥85%，并能说清"为什么这样切分、召回低时怎么排查"。</div>
+        </div>
+      </div>
+
+      <div class="phase" data-phase="p2">
+        <div class="phase-rail"><div class="phase-dot">02</div></div>
+        <div class="phase-body">
+          <div class="phase-head"><h3>Agent 工程化</h3><span class="phase-week">WEEK 4–6</span><span class="phase-star">★★★★★</span></div>
+          <p class="phase-goal">目标：能设计并实现<b>可上线的多工具 Agent</b>，而不是只会调 API。</p>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">Function Calling 与 MCP 协议（JD 高频关键词）</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">ReAct / Plan-and-Execute 两种范式与适用边界</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">LangGraph 多 Agent 编排（生产首选，比 LangChain Chain 更合适）</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">记忆管理、工具开发、失败重试与降级设计</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">Prompt 工程：结构化输出、约束、Few-shot</span></label>
+          <div class="accept"><b>验收标准</b>　做一个三工具 Agent（检索 / 查询 / 写库），任务成功率 ≥80%，能讲清编排与降级设计。</div>
+        </div>
+      </div>
+
+      <div class="phase" data-phase="p3">
+        <div class="phase-rail"><div class="phase-dot">03</div></div>
+        <div class="phase-body">
+          <div class="phase-head"><h3>推理部署与私有化</h3><span class="phase-week">WEEK 6–8</span><span class="phase-star">★★★★</span></div>
+          <p class="phase-goal">目标：能在<b>客户内网独立部署一套推理服务</b>并出具压测报告——这是你的主场。</p>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">推理引擎：vLLM（首选）/ SGLang</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">量化：AWQ / GPTQ / FP8，理解精度损失与显存收益的权衡</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">KV Cache、max_num_seqs、张量并行、显存估算公式</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">压测：并发数 vs 吞吐 vs P95 时延曲线</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">国产化：昇腾 910B + CANN / MindIE、华为云 ModelArts、麒麟 OS、达梦 / 人大金仓</span></label>
+          <div class="accept"><b>验收标准</b>　24G 单卡部署 7B 模型，输出"最大并发 / P95 时延 / 每秒 Token 数 / 显存占用"四组数据，并解释每个参数的调优逻辑。</div>
+        </div>
+      </div>
+
+      <div class="phase" data-phase="p4">
+        <div class="phase-rail"><div class="phase-dot">04</div></div>
+        <div class="phase-body">
+          <div class="phase-head"><h3>评测体系与效果运营</h3><span class="phase-week">WEEK 9–10</span><span class="phase-star">★★★★</span></div>
+          <p class="phase-goal">目标：能把"效果不错"翻译成<b>"任务成功率 87%，比 POC 阶段提升 22 个百分点"</b>。</p>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">评测集构建：真实客户问题采样 + 边界 case 覆盖</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">RAG 评测：RAGAS（忠实度 / 答案相关性 / 上下文召回率）</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">Agent 评测：任务成功率、工具调用准确率、人工干预率</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">LLM-as-Judge：位置偏见与评分标准设计</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">Badcase 归因四象限：模型 / 数据 / 系统 / 业务规则</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">线上监控：Prometheus + Grafana + Token 成本核算</span></label>
+          <div class="accept"><b>验收标准</b>　给你的 RAG 项目建 100 条评测集，跑出基线分数，做一轮优化并量化提升幅度。</div>
+        </div>
+      </div>
+
+      <div class="phase" data-phase="p5">
+        <div class="phase-rail"><div class="phase-dot">05</div></div>
+        <div class="phase-body">
+          <div class="phase-head"><h3>交付方法论与简历重构</h3><span class="phase-week">WEEK 11–12</span><span class="phase-star">★★★</span></div>
+          <p class="phase-goal">目标：形成一套<b>可复用的 FDE 交付 SOP</b>，并把经历改写成 FDE 语言。</p>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">现场诊断 → 2 周原型 → 上线运营，三阶段方法</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">POC 标准动作：需求规格书、架构图、验收标准、Demo 脚本</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">排障方法论：日志分层、链路追踪、四象限归因</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">交付文档：项目复盘、客户培训材料、FAQ 库</span></label>
+          <label class="task"><input type="checkbox"><span class="box"></span><span class="txt">简历三改：场景痛点 → 方案架构 → 技术栈 → 量化结果</span></label>
+          <div class="accept"><b>验收标准</b>　一份完整的《FDE 项目交付 SOP》+ 一份按 FDE 语言重写的简历。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 面试与简历 ============ -->
+<section id="interview">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">09</div>
+      <div>
+        <h2 class="sec-title">面试题库与简历改造</h2>
+        <p class="sec-desc">FDE 面试几乎不考八股，考的是"你交付过什么、踩过什么坑、怎么解决的"。点击题目展开答题框架。</p>
+      </div>
+      <div class="sec-tag">Interview Prep</div>
+    </div>
+
+    <div class="q-grid" style="margin-bottom:34px">
+      <div class="card q-card reveal">
+        <div class="q-top"><div class="q-no">01</div><div class="q-q">客户数据不能出内网，你怎么设计 RAG 方案？</div></div>
+        <div class="q-body"><div class="q-inner"><div class="q-tag">考点 · 私有化 + 部署 + 安全</div><p><b>答题框架</b>：网络隔离（内网部署全套组件）→ 模型本地化（开源模型 + vLLM）→ 数据分域与权限（按部门 / 角色隔离知识库）→ 审计与脱敏 → 离线更新机制。要主动提<b>信创适配</b>，这是加分句。</p></div></div>
+      </div>
+
+      <div class="card q-card reveal">
+        <div class="q-top"><div class="q-no">02</div><div class="q-q">RAG 召回率只有 60%，你怎么排查？</div></div>
+        <div class="q-body"><div class="q-inner"><div class="q-tag">考点 · 工程深度</div><p><b>答题框架</b>：按链路五层定位——解析（表格 / 扫描件是否丢失）→ 切分（语义完整性）→ 检索（向量 vs 关键词，混合检索）→ 重排（是否启用 reranker）→ 生成（上下文是否被截断）。<b>每层给出可观测指标</b>，体现你不是靠猜。</p></div></div>
+      </div>
+
+      <div class="card q-card reveal">
+        <div class="q-top"><div class="q-no">03</div><div class="q-q">Agent 任务成功率怎么量化？客户说效果不好，你怎么归因？</div></div>
+        <div class="q-body"><div class="q-inner"><div class="q-tag">考点 · 评测体系</div><p><b>答题框架</b>：先定义指标（任务成功率 / 工具调用准确率 / 人工干预率）→ 建评测集 → 分层归因（问题理解错 / 工具选错 / 参数错 / 数据缺失）→ 输出改进项与优先级。<b>关键是给出一套可复用的评测 SOP</b>，而不是个案分析。</p></div></div>
+      </div>
+
+      <div class="card q-card reveal">
+        <div class="q-top"><div class="q-no">04</div><div class="q-q">给你两周做 POC，你怎么安排？</div></div>
+        <div class="q-body"><div class="q-inner"><div class="q-tag">考点 · 交付节奏</div><p><b>答题框架</b>：D1–2 现场调研与场景收敛（只做一个最痛的点）→ D3–5 数据接入与原型 → D6–9 效果调优与评测 → D10–12 客户试用与反馈 → D13–14 验收汇报。<b>强调"第二周就要有可演示的东西"</b>，这是 FDE 与研发的区别。</p></div></div>
+      </div>
+
+      <div class="card q-card reveal" style="grid-column:1/-1">
+        <div class="q-top"><div class="q-no">05</div><div class="q-q">客户业务部门和技术部门意见不一致，你怎么办？</div></div>
+        <div class="q-body"><div class="q-inner"><div class="q-tag">考点 · FDE 的协调能力</div><p><b>答题框架</b>：先把分歧<b>翻译成可验证的问题</b>——不做立场之争，做一个小规模对照实验或数据验证；再对齐"谁的 KPI 受影响"；最后给出折中方案（分阶段上线 / 灰度）。核心表达：<b>FDE 不是传话筒，是把分歧变成可决策选项的人。</b></p></div></div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="chart-title" style="margin-bottom:6px">简历改造：同一段经历，两种写法</div>
+      <div class="chart-note" style="margin-bottom:16px">核心公式：场景痛点 → 方案架构 → 技术栈 → 量化结果</div>
+      <table class="rewrite">
+        <thead><tr><th>原来的写法（通用工程师语言）</th><th>FDE 版本（交付价值语言）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>负责华为云项目交付</td>
+            <td>主导 <mark>3 个制造业客户私有化 AI 平台交付</mark>，完成 K8s 集群部署、模型服务上线与信创环境适配，交付周期从 8 周压缩至 5 周</td>
+          </tr>
+          <tr>
+            <td>负责系统集成</td>
+            <td>打通客户 <mark>ERP / MES 与 AI 平台的数据链路</mark>，设计 12 个 API 集成点，实现工单数据实时同步，日均处理 5 万条</td>
+          </tr>
+          <tr>
+            <td>使用大数据组件</td>
+            <td>搭建客户数据底座，<mark>统一 8 个业务系统的指标口径</mark>，为 RAG 知识库提供结构化数据支撑</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="accept" style="margin-top:16px">
+        <b>关键词对齐</b>　私有化部署、RAG 知识库、Agent 编排、MCP、PoC 验证、异构系统集成、信创适配、交付验收、评测体系——HR 和 ATS 都在扫这些词。
+      </div>
+    </div>
+
+    <a href="fde-learning.html" class="card" style="display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit;padding:20px 24px;margin-top:18px;border-color:#dacdec;background:#faf7fe;transition:.2s" onmouseover="this.style.boxShadow='0 10px 30px rgba(111,78,161,.10)'" onmouseout="this.style.boxShadow=''">
+      <div style="width:38px;height:38px;border-radius:9px;background:#6f4ea1;color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;flex-shrink:0">04</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13.5px;font-weight:700;color:#4d3577;margin-bottom:3px">配套题库与学习资源已单独成篇</div>
+        <div style="font-size:12px;color:#6b6676;line-height:1.7">35 道 FDE 面试题（含答题框架）、18 道笔试题、官方文档与课程索引、书单论文、认证路径与 6 周复习计划。</div>
+      </div>
+      <div style="font-family:var(--mono);font-size:16px;color:#6f4ea1;flex-shrink:0">&rarr;</div>
+    </a>
+  </div>
+</section>
+
+<!-- ============ 10 投递策略 ============ -->
+<section id="strategy">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">10</div>
+      <div>
+        <h2 class="sec-title">投递策略与风险提示</h2>
+        <p class="sec-desc">按"匹配度 × 薪资 × 岗位密度"排序，分三档投递，不要一次全铺开。</p>
+      </div>
+      <div class="sec-tag">Go-To-Market</div>
+    </div>
+
+    <div class="strategy">
+      <div class="card strat primary reveal">
+        <span class="lvl">主攻 · 第一优先</span>
+        <h3>上海 / 深圳的 AI 公司 FDE</h3>
+        <div class="sal">30–60k · 13–16 薪</div>
+        <p>上海看<b>商汤、云从、Grab、益海嘉里</b>——要求恰好是"CV / 大模型 + 现场交付"；深圳看<b>腾讯、TCL、道通、易佰</b>——Agent 开发 + 业务落地，薪资上限最高（50–80k·16 薪）。你的云交付背景能直接对话。</p>
+      </div>
+      <div class="card strat second reveal">
+        <span class="lvl">保底 · 高匹配</span>
+        <h3>郑州中科曙光</h3>
+        <div class="sal">25–50k · 3 个同系列岗位</div>
+        <p>三个岗位（FDE / 行业应用 / 组件与评测）JD 几乎是为"私有化 AI 交付"量身写的：LLM、RAG、MCP、K8s、混合云。你的华为云背景匹配度最高。<b>缺点</b>：郑州 FDE 总量太少，跳槽选择面窄。</p>
+      </div>
+      <div class="card strat third reveal">
+        <span class="lvl">第二阶段 · 12–18 个月后</span>
+        <h3>北京高薪专家岗</h3>
+        <div class="sal">50–100k · 天花板最高</div>
+        <p>岗位最多但竞争最激烈，且大量是 AI 原生创业公司（聚宽、神策、途游），对 Agent 工程化深度要求更高。建议先在上海 / 深圳积累 <b>1–2 个完整 FDE 项目</b>再北上。</p>
+      </div>
+    </div>
+
+    <div class="card card-pad reveal">
+      <div class="chart-title" style="margin-bottom:16px">需要提前知道的六个风险</div>
+      <div class="risk">
+        <div class="risk-item"><div class="risk-i">1</div><div><h4>岗位名称泛化</h4><p>不少"FDE"实际是售前、实施或项目经理，编码量很低。面试时一定要问"这个岗位每周写多少代码、交付物是什么"。</p></div></div>
+        <div class="risk-item"><div class="risk-i">2</div><div><h4>出差强度被低估</h4><p>FDE 天然驻场，部分岗位明确"需出差香港""长期在客户现场"。家庭与生活安排要提前评估。</p></div></div>
+        <div class="risk-item"><div class="risk-i">3</div><div><h4>郑州岗位供给太少</h4><p>FDE 关键词下仅 2 个直接命名的在招岗位，且集中在 1–2 家公司。不建议把郑州作为唯一选择。</p></div></div>
+        <div class="risk-item"><div class="risk-i">4</div><div><h4>"能写代码"要求高于预期</h4><p>美团、途游、商汤都明确要求独立编码。只会出方案、不愿写代码的人不适合这个岗位。</p></div></div>
+        <div class="risk-item"><div class="risk-i">5</div><div><h4>薪资区间水分</h4><p>猎聘挂牌区间常为"上限诱饵"，实际 offer 多在中位。用年包谈判，别被最高值锚定。</p></div></div>
+        <div class="risk-item"><div class="risk-i">6</div><div><h4>评测能力被忽视</h4><p>42% 岗位要求，但多数候选人没有准备。这恰恰是你能低成本建立差异化的地方。</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h5>FDE 岗位市场分析报告</h5>
+        <p>面向具备全栈、云计算交付、系统集成与大数据背景的转岗者，拆解郑州 / 北京 / 上海 / 深圳四城 FDE 岗位的要求、年限与薪资，并给出 90 天可执行路线。</p>
+      </div>
+      <div>
+        <h5>数据来源</h5>
+        <p>BOSS 直聘（39 个 FDE 在招岗位）<br>猎聘（30 条公开薪资）<br>采样日期：2026-12-01</p>
+      </div>
+      <div>
+        <h5>口径说明</h5>
+        <p>BOSS 未登录状态下薪资隐藏，故薪资数据取自猎聘挂牌；区间为税前月薪，非 offer 实价。样本有限，结论供职业规划参考。</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>FDE MARKET REPORT / 2026.12</span>
+      <span>单文件 HTML · 无需联网 · 可直接分享</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------------- 岗位样本数据 ---------------- */
+const JOBS = [
+  {city:"北京",company:"聚宽投资",title:"FDE / Forward Deployed Engineer",salary:"未公开",exp:"1–3年",edu:"本科",kw:"AI 产品落地 · 需求翻译 · 0-1 开发",src:"boss"},
+  {city:"北京",company:"美团",title:"CatPaw FDE 工程师 - Agent 开发",salary:"未公开",exp:"3–5年",edu:"本科",kw:"Skills / Subagent · 评测体系 · POC 到生产",src:"boss"},
+  {city:"北京",company:"神策数据",title:"AI 交付 FDE",salary:"未公开",exp:"3–5年",edu:"本科",kw:"数字员工 · 知识库 · 企微/钉钉接入",src:"boss"},
+  {city:"北京",company:"途游游戏",title:"AI 业务开发工程师（FDE）",salary:"未公开",exp:"5–10年",edu:"本科",kw:"业务诊断 · Agent · 自动化工作流",src:"boss"},
+  {city:"北京",company:"思迈特软件",title:"FDE 行业交付专家",salary:"未公开",exp:"5–10年",edu:"本科",kw:"AI+BI · 数据中台 · 金融/央国企交付",src:"boss"},
+  {city:"北京",company:"合思",title:"AI 财务咨询顾问 / FDE",salary:"未公开",exp:"3–5年",edu:"本科",kw:"售前 · 费控 · 方案演示",src:"boss"},
+  {city:"北京",company:"某北京大型人工智能公司",title:"首席 FDE（数据治理负责人）",salary:"70–100k·16薪",exp:"经验不限",edu:"本科",kw:"数据治理 · 首席专家岗",src:"lp"},
+  {city:"北京",company:"某北京大型计算机软件公司",title:"FDE 培训业务负责人",salary:"50–80k",exp:"5–10年",edu:"硕士",kw:"培训体系 · 生态合作",src:"lp"},
+  {city:"北京",company:"某北京大型互联网公司",title:"伙伴 FDE 培训设计与教研专家",salary:"20–40k·16薪",exp:"1–3年",edu:"本科",kw:"课程设计 · 生态运营",src:"lp"},
+
+  {city:"上海",company:"商汤科技",title:"FDE 前线交付工程师（CV 视觉 / 大模型）",salary:"未公开",exp:"5–10年",edu:"本科",kw:"Go/C++ · K8s · 算法调优",src:"boss"},
+  {city:"上海",company:"云从科技",title:"FDE 前沿部署工程师",salary:"未公开",exp:"3–5年",edu:"本科",kw:"Agent Skill · P3–P7 · 技能包交付",src:"boss"},
+  {city:"上海",company:"Grab",title:"高级前沿部署工程师 FDE",salary:"未公开",exp:"3–5年",edu:"本科",kw:"机器人落地 · 现场部署 · 具身智能",src:"boss"},
+  {city:"上海",company:"益海嘉里",title:"FDE（AI 解决方案专家）",salary:"未公开",exp:"1年以内",edu:"硕士",kw:"Agent · 多模态 · 工具调用",src:"boss"},
+  {city:"上海",company:"高顿教育",title:"AI FDE 售前专家（财经 AI 方向）",salary:"未公开",exp:"5–10年",edu:"本科",kw:"售前 · 财经场景 · 方案设计",src:"boss"},
+  {city:"上海",company:"长江存储",title:"AI 应用开发工程师（资深 FDE）",salary:"25–55k·15薪",exp:"5年以上",edu:"硕士",kw:"半导体 · AI 应用 · 资深岗",src:"lp"},
+  {city:"上海",company:"某上海大型人工智能公司",title:"FDE 专家（AI 交付工程师）",salary:"30–40k·16薪",exp:"经验不限",edu:"本科",kw:"AI 交付 · 前沿部署",src:"lp"},
+  {city:"上海",company:"埃林哲",title:"公司级 FDE 负责人",salary:"40–70k",exp:"10年以上",edu:"本科",kw:"团队负责人 · 交付体系",src:"lp"},
+
+  {city:"深圳",company:"腾讯",title:"AI 前线部署工程师（FDE）",salary:"未公开",exp:"3–5年",edu:"本科",kw:"AI Coding · SDD · CI/CD · 全栈",src:"boss"},
+  {city:"深圳",company:"TCL 实业",title:"AI Agent 开发工程师（FDE 方向）",salary:"未公开",exp:"5–10年",edu:"本科",kw:"Agent 平台 · 知识库 · 向量检索",src:"boss"},
+  {city:"深圳",company:"道通科技",title:"解决方案总监（FDE）",salary:"未公开",exp:"10年以上",edu:"本科",kw:"具身智能 · RaaS · 商业模式",src:"boss"},
+  {city:"深圳",company:"易佰网络",title:"AI 业务落地工程师（跨境电商 FDE）",salary:"未公开",exp:"5–10年",edu:"本科",kw:"跨境电商 · 业务落地",src:"boss"},
+  {city:"深圳",company:"孚典智能",title:"FDE（出差香港，大陆无需坐班）",salary:"25–50k",exp:"5年以上",edu:"本科",kw:"香港出差 · 多地办公",src:"lp"},
+  {city:"深圳",company:"某深圳互联网公司",title:"FDE 技术负责人（AI Agent 解决方案）",salary:"40–60k·15薪",exp:"5–10年",edu:"本科",kw:"技术负责人 · Agent 方案",src:"lp"},
+  {city:"深圳",company:"某深圳大型智能硬件公司",title:"AI FDE",salary:"50–80k·16薪",exp:"经验不限",edu:"本科",kw:"智能硬件 · 高薪样本",src:"lp"},
+
+  {city:"郑州",company:"中科曙光",title:"AI Agent 工程师 - FDE（J13889）",salary:"25–50k",exp:"3–5年",edu:"本科",kw:"LLM/RAG/MCP · 私有化 · K8s · 评测",src:"boss"},
+  {city:"郑州",company:"中科曙光",title:"AI Agent 工程师 - 行业应用（J13886）",salary:"25–50k",exp:"3–5年",edu:"本科",kw:"行业应用 · Agent 方案",src:"boss"},
+  {city:"郑州",company:"中科曙光",title:"AI Agent 工程师 - 组件与评测（J13888）",salary:"25–50k",exp:"3–5年",edu:"本科",kw:"组件化 · 评测体系",src:"boss"},
+  {city:"郑州",company:"蜜雪冰城",title:"供应链 AI 前沿交付工程师（FDE）",salary:"未公开",exp:"5–10年",edu:"本科",kw:"供应链 · PoC · RAG · 业务诊断",src:"boss"},
+  {city:"郑州",company:"某郑州大型计算机硬件公司",title:"AI 生产系统前沿部署架构",salary:"25–50k·15薪",exp:"5–10年",edu:"本科",kw:"前沿部署架构 · 多地 base",src:"lp"},
+  {city:"郑州",company:"某郑州大型计算机硬件公司",title:"Token Factory 前沿部署架构",salary:"30–60k·15薪",exp:"5–10年",edu:"本科",kw:"推理平台 · 多地 base",src:"lp"},
+  {city:"郑州",company:"某国内大型人力资源服务公司",title:"高级 FDE",salary:"20–30k",exp:"5年以上",edu:"本科",kw:"综合 FDE 岗",src:"lp"}
+];
+
+/* ---------------- 渲染表格 ---------------- */
+const body = document.getElementById("jobBody");
+function render(city){
+  const rows = city === "all" ? JOBS : JOBS.filter(j => j.city === city);
+  body.innerHTML = rows.map(j => `
+    <tr>
+      <td class="t-city">${j.city}</td>
+      <td class="t-company">${j.company}</td>
+      <td class="t-title">${j.title}</td>
+      <td class="t-salary ${j.salary === "未公开" ? "none" : ""}">${j.salary}</td>
+      <td class="t-exp">${j.exp}</td>
+      <td class="t-exp">${j.edu}</td>
+      <td class="t-kw">${j.kw}</td>
+      <td><span class="src ${j.src === "boss" ? "src-boss" : "src-lp"}">${j.src === "boss" ? "BOSS" : "猎聘"}</span></td>
+    </tr>`).join("");
+}
+render("all");
+
+let activeCity = "all";
+document.querySelectorAll(".filter").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach(b => b.classList.remove("on"));
+    btn.classList.add("on");
+    activeCity = btn.dataset.city;
+    render(activeCity);
+  });
+});
+
+/* ---------------- 雷达图 ---------------- */
+(function drawRadar(){
+  const svg = document.getElementById("radar");
+  const axes = ["需求诊断","私有化部署","系统集成","数据工程","全栈开发","Agent / RAG","模型部署","评测运营"];
+  const req  = [90, 75, 85, 70, 60, 95, 70, 65];
+  const you  = [90, 95, 95, 85, 75, 35, 55, 30];
+  const cx = 230, cy = 208, R = 138, max = 100, n = axes.length;
+  const ang = i => -Math.PI/2 + i * 2 * Math.PI / n;
+  const pt = (v, i) => [cx + Math.cos(ang(i)) * R * v / max, cy + Math.sin(ang(i)) * R * v / max];
+  const poly = arr => arr.map((v,i) => pt(v,i).join(",")).join(" ");
+  let html = "";
+
+  // rings
+  [20,40,60,80,100].forEach(r => {
+    const pts = Array.from({length:n}, (_,i) => pt(r,i).join(",")).join(" ");
+    html += `<polygon points="${pts}" fill="none" stroke="#e6e2d8" stroke-width="1"/>`;
+  });
+  // axis lines + labels
+  axes.forEach((name,i) => {
+    const [x,y] = pt(max,i);
+    html += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e6e2d8" stroke-width="1"/>`;
+    const lx = cx + Math.cos(ang(i)) * (R + 30);
+    const ly = cy + Math.sin(ang(i)) * (R + 30);
+    let anchor = "middle";
+    if (Math.cos(ang(i)) > 0.35) anchor = "start";
+    if (Math.cos(ang(i)) < -0.35) anchor = "end";
+    html += `<text x="${lx}" y="${ly}" text-anchor="${anchor}" dominant-baseline="middle" font-size="11.5" fill="#6d7681" font-family="PingFang SC,Microsoft YaHei,sans-serif">${name}</text>`;
+  });
+  // requirement polygon
+  html += `<polygon points="${poly(req)}" fill="rgba(42,91,143,.10)" stroke="rgba(42,91,143,.75)" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+  // you polygon
+  html += `<polygon points="${poly(you)}" fill="rgba(14,110,104,.16)" stroke="#0e6e68" stroke-width="2"/>`;
+  // dots
+  you.forEach((v,i) => { const [x,y] = pt(v,i); html += `<circle cx="${x}" cy="${y}" r="3.2" fill="#0e6e68"/>`; });
+  req.forEach((v,i) => { const [x,y] = pt(v,i); html += `<circle cx="${x}" cy="${y}" r="2.2" fill="#2a5b8f" opacity=".7"/>`; });
+
+  svg.innerHTML = html;
+})();
+
+/* ---------------- 进度 + 动画 ---------------- */
+const KEY = "fde-roadmap-v1";
+const tasks = [...document.querySelectorAll(".task input")];
+const rpFill = document.getElementById("rpFill");
+const rpNum = document.getElementById("rpNum");
+
+function loadState(){
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e){}
+  tasks.forEach((t,i) => { if (saved[i]) t.checked = true; });
+}
+function updateProgress(){
+  const done = tasks.filter(t => t.checked).length;
+  const pct = tasks.length ? Math.round(done / tasks.length * 100) : 0;
+  rpFill.style.width = pct + "%";
+  rpNum.textContent = done + " / " + tasks.length;
+  document.querySelectorAll(".phase").forEach(p => {
+    const ps = [...p.querySelectorAll(".task input")];
+    p.classList.toggle("done", ps.length > 0 && ps.every(x => x.checked));
+  });
+  try {
+    const obj = {};
+    tasks.forEach((t,i) => { if (t.checked) obj[i] = 1; });
+    localStorage.setItem(KEY, JSON.stringify(obj));
+  } catch(e){}
+}
+loadState();
+updateProgress();
+tasks.forEach(t => t.addEventListener("change", updateProgress));
+
+/* ---------------- 折叠面试题 ---------------- */
+document.querySelectorAll(".q-card").forEach(card => {
+  card.addEventListener("click", () => card.classList.toggle("open"));
+});
+
+/* ---------------- 滚动：进度条 / 导航高亮 / 入场 ---------------- */
+const nav = document.getElementById("nav");
+const progress = document.getElementById("progress");
+const sections = [...document.querySelectorAll("section[id]")];
+const navLinks = [...document.querySelectorAll(".nav-links a")];
+
+function onScroll(){
+  const st = window.scrollY;
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = (h > 0 ? st / h * 100 : 0) + "%";
+  nav.classList.toggle("scrolled", st > 10);
+
+  let current = "";
+  for (const s of sections){
+    if (s.offsetTop - 120 <= st) current = s.id;
+  }
+  navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
+}
+window.addEventListener("scroll", onScroll, { passive:true });
+onScroll();
+
+/* reveal on view */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting){
+      e.target.classList.add("in");
+      // 触发条形动画
+      e.target.querySelectorAll("[data-w]").forEach(el => {
+        el.style.width = el.dataset.w + "%";
+      });
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: .12, rootMargin: "0px 0px -40px 0px" });
+
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// 首屏可见的元素立即显示
+requestAnimationFrame(() => {
+  document.querySelectorAll(".reveal").forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.96) {
+      el.classList.add("in");
+      el.querySelectorAll("[data-w]").forEach(x => x.style.width = x.dataset.w + "%");
+    }
+  });
+});
+</script>
+
+<style id="fde-shield">
+/* 站点主题层（v2-theme-layer.css）会改写 h1-h4 与链接颜色，这里恢复本报告配色 */
+html,body{background:#f6f5f1!important}
+header h1,header h1 em{color:#eef2f4!important}
+header h1 em{color:#8fd3cc!important}
+.hero-sub,.sub{color:#a9b6c1!important}
+.hero-sub b,.sub b{color:#eef2f4!important}
+.stat-num,.hs-n{color:#fff!important}
+.stat-lbl,.hs-l{color:#93a2ae!important}
+.nav-links a,.nl a{color:var(--muted)!important}
+.nav-links a.active{color:var(--teal)!important}
+.nl a.act{color:var(--teal)!important}
+.series-step{color:#8b9aa6!important}
+.series-step.on{color:#8fd3cc!important}
+.series-tag{color:#5d6b78!important}
+footer,footer p,footer h5{color:#8b9aa6!important}
+footer h5{color:#e9eff3!important}
+footer a{color:#8fd3cc!important}
+</style>
+</body>
+</html>
