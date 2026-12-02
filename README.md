@@ -1,5 +1,7 @@
 # FDE 职业研究报告
 
+[![build-and-test](https://github.com/DeXuan/fde-career-report/actions/workflows/ci.yml/badge.svg)](https://github.com/DeXuan/fde-career-report/actions/workflows/ci.yml)
+
 一套可离线打开、可部署上线的静态研究报告，围绕 **FDE（Forward Deployed Engineer，前沿部署工程师）** 岗位，覆盖市场研究、城市专题、个人匹配诊断、面试题库与学习计划。
 
 - **在线地址**：https://恭喜发财888.cn:9006/web/fde/
@@ -31,7 +33,9 @@
 - **匹配度诊断**：16 份 JD 拆成 80+ 条需求，按能力 × 经验加权打分
 - **面试题库 118 道**：10 个分类，含难度标注、答题框架、**面试官追问**
 - **实战题型**：故障排查、客户现场决策、代码审查
-- **笔试题**：10 选择 + 5 简答 + 3 系统设计
+- **笔试题**：10 选择 + 5 简答 + 3 系统设计 + **3 道排序题**
+- **选择题速测**：选项可点击、统一判分、错项红色标注
+- **错题本导出**：不熟与到期题目导出 Markdown（含答题框架与追问），可打印复习
 - **学习资源 64 条**：课程、社区、书籍、工具链、论文
 - **双版本学习计划**：8 周标准版 / 4 周冲刺版，每周带验收物与对应题号
 
@@ -69,10 +73,14 @@ src/                      源码（唯一事实来源）
 │   ├── jobs-shanghai.json 上海岗位数据（38 条）
 │   └── resources-extra.json 扩展资源（64 条）
 ├── partials/
+│   ├── base.css          四页共享样式（系列导航/进度条/入场动画）
 │   ├── search.css        搜索浮层与无障碍样式
 │   ├── search.js         跨页搜索（零依赖）
-│   └── a11y.js           键盘与 ARIA 增强
+│   ├── a11y.js           键盘与 ARIA 增强
+│   └── toc.js            TOC 锚点跟随（轮询实现）
 └── build.py              构建 + 校验
+
+.github/workflows/ci.yml    GitHub Actions：构建 + 97 条测试
 
 deploy/                   构建产物（部署用，勿手改）
 tests/test_pages.py       自动化测试（76 条断言）
@@ -120,20 +128,20 @@ python refresh_fde.py --date-only 2026-12-08
 
 ## 自动化测试
 
-`tests/test_pages.py` 用 Playwright + 内置 HTTP 服务跑 **94 条断言**，覆盖：
+`tests/test_pages.py` 用 Playwright + 内置 HTTP 服务跑 **97 条断言**，覆盖：
 
 | 类别 | 内容 |
 |---|---|
 | 基础 | HTTP 200、title、唯一 h1、无横向溢出、无 JS 报错 |
 | 结构 | 系列导航 4 个链接、日期格式、本地链接全部存在 |
-| 题库 | 题量、分类数、筛选、搜索、三态标记、复习队列、进度看板、导出/导入、模拟面试、深链 |
+| 题库 | 题量、分类数、筛选、搜索、三态标记、复习队列、进度看板、导出/导入、模拟面试、速测、排序题、深链 |
 | 计划 | 8 周 / 4 周切换、任务数、进度独立保存 |
 | 无障碍 | 跳转链接、`role/tabindex/aria-expanded`、键盘 Enter 展开 |
 | 搜索 | 浮层开关、多词 AND、摘要高亮、`?q=` 深链、复制按钮 |
 
 ```bash
 python tests/test_pages.py
-# TOTAL 94 PASS 94 FAIL 0
+# TOTAL 97 PASS 97 FAIL 0
 ```
 
 ---

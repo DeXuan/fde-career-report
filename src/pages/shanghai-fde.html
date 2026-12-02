@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>上海 FDE 岗位深度地图 · 2026.12</title>
 <style>
-  :root{
+  :root{--acc:#f0a894;--acc-ink:#0b1420;--navh:58px;
     --ink:#0b1420;
     --ink2:#1a2836;
     --ink3:#2c3d4d;
@@ -49,23 +49,6 @@
   .wrap{max-width:1200px;margin:0 auto;padding:0 26px}
 
   /* ---------- 报告系列导航条 ---------- */
-  .series-bar{
-    position:fixed;top:58px;left:0;right:0;z-index:89;
-    background:rgba(11,20,32,.94);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    border-bottom:1px solid rgba(255,255,255,.08);
-  }
-  .series-inner{max-width:1200px;margin:0 auto;padding:0 26px;height:38px;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}
-  .series-inner::-webkit-scrollbar{display:none}
-  .series-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#5a6874;white-space:nowrap;flex-shrink:0}
-  .series-step{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#8b9aa6;padding:5px 11px;border-radius:6px;white-space:nowrap;transition:.2s;flex-shrink:0;font-size:11.5px}
-  .series-step:hover{background:rgba(255,255,255,.08);color:#e9eff3}
-  .series-step.on{background:rgba(240,168,148,.16);color:#f0a894;font-weight:600}
-  .series-num{font-family:var(--mono);font-size:9px;width:16px;height:16px;border-radius:4px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-weight:700}
-  .series-step.on .series-num{background:#f0a894;color:#0b1420}
-  .series-arrow{color:#3b4854;font-size:10px;flex-shrink:0}
-  .series-tag{margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:#5a6874;white-space:nowrap;padding-left:14px;flex-shrink:0}
-
   /* hero */
   header{background:linear-gradient(165deg,#0b1420 0%,#132433 55%,#1a3140 100%);color:#e9eff3;padding:150px 0 0;position:relative;overflow:hidden}
   header::after{content:"";position:absolute;right:-120px;top:-120px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(194,84,61,.20),transparent 66%);pointer-events:none}

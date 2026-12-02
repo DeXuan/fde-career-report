@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FDE 岗位市场分析与转岗路线 · 郑州 / 北京 / 上海 / 深圳</title>
 <style>
-  :root{
+  :root{--acc:#8fd3cc;--acc-ink:#0d1620;--navh:60px;
     --ink:#0d1620;
     --ink-2:#16232f;
     --ink-3:#22323f;
@@ -122,33 +122,6 @@
   .sec-tag{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted-2);text-transform:uppercase;padding-top:10px;white-space:nowrap}
 
   /* ---------- 报告系列导航条 ---------- */
-  .series-bar{
-    position:fixed;top:60px;left:0;right:0;z-index:99;
-    background:rgba(13,22,32,.94);color:#8b9aa6;
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    border-bottom:1px solid rgba(255,255,255,.08);
-    font-size:11.5px;
-  }
-  .series-inner{max-width:1180px;margin:0 auto;padding:0 28px;height:38px;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}
-  .series-inner::-webkit-scrollbar{display:none}
-  .series-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#5d6b78;white-space:nowrap;flex-shrink:0}
-  .series-step{
-    display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#8b9aa6;
-    padding:5px 11px;border-radius:6px;white-space:nowrap;transition:.2s;flex-shrink:0;
-  }
-  .series-step:hover{background:rgba(255,255,255,.08);color:#e6edf1}
-  .series-step.on{background:rgba(143,211,204,.16);color:#8fd3cc;font-weight:600}
-  .series-num{
-    font-family:var(--mono);font-size:9px;width:16px;height:16px;border-radius:4px;
-    background:rgba(255,255,255,.1);display:grid;place-items:center;font-weight:700;
-  }
-  .series-step.on .series-num{background:#8fd3cc;color:#0d1620}
-  .series-arrow{color:#3d4a56;font-size:10px;flex-shrink:0}
-  .series-tag{
-    margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.1em;
-    color:#5d6b78;white-space:nowrap;padding-left:14px;flex-shrink:0;
-  }
-
   .card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
   .card-pad{padding:26px 28px}
 

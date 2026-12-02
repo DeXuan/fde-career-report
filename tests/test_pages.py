@@ -611,6 +611,21 @@ def run_loop_checks(page, runner):
 
     runner.check("fde-learning.html 导出复习清单为 ICS", export_review_ics)
 
+    def export_wrongbook_md():
+        page.evaluate("localStorage.setItem('fde-q-state-v1', JSON.stringify({'9':{s:1,box:1,due:'2026-01-01'},'10':{s:2,box:2,due:'2026-01-02'}}))")
+        page.reload(wait_until="load")
+        page.wait_for_timeout(400)
+        with page.expect_download(timeout=8000) as info:
+            page.click("#qWrongbook")
+        dl = info.value
+        assert dl.suggested_filename.endswith(".md"), f"文件名异常: {dl.suggested_filename}"
+        content = open(dl.path(), encoding="utf-8").read()
+        assert "# FDE 错题本" in content, "缺少标题"
+        assert "答题框架" in content, "缺少答题框架"
+        assert content.count("## ") >= 2, "错题条目不足"
+
+    runner.check("fde-learning.html 导出错题本为 Markdown", export_wrongbook_md)
+
     def mock_interview():
         page.evaluate("localStorage.removeItem('fde-q-state-v1')")
         page.reload(wait_until="load")
@@ -639,6 +654,40 @@ def run_loop_checks(page, runner):
         assert page.locator("#mock").is_hidden(), "应用后应关闭"
 
     runner.check("fde-learning.html 模拟面试计分并写回状态", mock_interview)
+
+    def mcq_quiz():
+        page.evaluate("localStorage.removeItem('fde-q-state-v1')")
+        page.reload(wait_until="load")
+        page.wait_for_timeout(400)
+        page.click("#mcqQuizBtn")
+        page.wait_for_timeout(150)
+        eq(page.locator(".opt.clickable").count(), 40, "可点击选项数（10 题 × 4）")
+        page.evaluate("() => document.querySelectorAll('.opt.clickable[data-j=\"0\"]').forEach(o => o.click())")
+        eq(page.locator(".opt.picked").count(), 10, "已选选项数")
+        page.click("#mcqQuizBtn")
+        page.wait_for_timeout(200)
+        msg = page.locator("#mcqMsg").inner_text()
+        assert "得分" in msg and "/ 10" in msg, f"判分文本异常: {msg!r}"
+        eq(page.locator(".opt.right").count(), 10, "正确选项高亮数")
+
+    runner.check("fde-learning.html 选择题速测判分", mcq_quiz)
+
+    def ordering_quiz():
+        eq(page.locator("#orderList .ex-item").count(), 3, "排序题数量")
+        total = page.evaluate("() => document.querySelectorAll('#orderList .order-item').length")
+        assert total >= 12, f"排序项总数: 期望>=12, 实际={total}"
+        # 记录首行文本，下移后应变化
+        before = page.evaluate("() => document.querySelector('#orderList .order-item .order-txt').textContent")
+        page.evaluate("() => { const b=document.querySelector('#orderList .order-item .order-btn[data-dir=\"down\"]'); if(b && !b.disabled) b.click(); }")
+        page.wait_for_timeout(150)
+        after = page.evaluate("() => document.querySelector('#orderList .order-item .order-txt').textContent")
+        assert before != after, "下移后首行未变化"
+        page.evaluate("() => document.querySelector('#orderList .order-check').click()")
+        page.wait_for_timeout(150)
+        eq(page.locator("#orderList .order-why.show").count(), 1, "检查后应显示解析")
+        assert "顺序" in page.locator("#orderList .order-check").first.inner_text(), "检查按钮文案未更新"
+
+    runner.check("fde-learning.html 排序题可调整并判定", ordering_quiz)
 
 
 def run_toc_checks(page, runner):

@@ -158,6 +158,15 @@ SEARCH_CSS_MARK = '<style id="fde-search-css">'
 A11Y_JS_MARK = "/* 无障碍增强"
 
 
+def inject_base(html, base_css):
+    if "fde-base" in html:
+        return html
+    block = '<style id="fde-base">\n' + base_css + "\n</style>"
+    if "<head>" in html:
+        return html.replace("<head>", "<head>" + block, 1)
+    return html
+
+
 def inject(html, index_json, search_css, search_js, a11y_js, toc_js):
     if "fde-search-css" not in html:
         block = (
@@ -301,6 +310,7 @@ def main():
     search_js = read(os.path.join(PARTIALS, "search.js"))
     a11y_js = read(os.path.join(PARTIALS, "a11y.js"))
     toc_js = read(os.path.join(PARTIALS, "toc.js"))
+    base_css = read(os.path.join(PARTIALS, "base.css"))
 
     raw_pages = {}
     for name in PAGE_FILES:
@@ -318,6 +328,7 @@ def main():
             html = html.replace("<!-- @@RESOURCES_EXTRA@@ -->", extra_html)
         if "@@JOBS_SHANGHAI@@" in html:
             html = html.replace("@@JOBS_SHANGHAI@@", jobs_json)
+        html = inject_base(html, base_css)
         html = inject_seo(html, name)
         html = inject(html, index_json, search_css, search_js, a11y_js, toc_js)
         out_pages[name] = html

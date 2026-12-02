@@ -1,0 +1,34 @@
+/* FDE 报告共享基础样式（构建期注入；页面可覆盖）
+ * 含：阅读进度条、报告系列导航条、滚动入场动画
+ */
+#pg{position:fixed;top:0;left:0;height:2px;width:0;background:var(--acc,#6f4ea1);z-index:99;transition:width .1s linear}
+
+.series-bar{
+  position:fixed;top:var(--navh,58px);left:0;right:0;z-index:89;
+  background:rgba(18,17,26,.95);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.series-inner{max-width:1180px;margin:0 auto;padding:0 26px;height:38px;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}
+.series-inner::-webkit-scrollbar{display:none}
+.series-label{font-family:var(--mono,monospace);font-size:9.5px;letter-spacing:.14em;color:#5d5868;white-space:nowrap;flex-shrink:0}
+.series-step{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#9a95a6;padding:5px 11px;border-radius:6px;white-space:nowrap;transition:.2s;flex-shrink:0;font-size:11.5px}
+.series-step:hover{background:rgba(255,255,255,.08);color:#efecf3}
+.series-step.on{background:rgba(255,255,255,.10);background:color-mix(in srgb,var(--acc,#6f4ea1) 22%,transparent);color:var(--acc,#6f4ea1);font-weight:600}
+.series-num{font-family:var(--mono,monospace);font-size:9px;width:16px;height:16px;border-radius:4px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-weight:700}
+.series-step.on .series-num{background:var(--acc,#6f4ea1);color:var(--acc-ink,#12111a)}
+.series-arrow{color:#3f3b47;font-size:10px;flex-shrink:0}
+.series-tag{margin-left:auto;font-family:var(--mono,monospace);font-size:9px;letter-spacing:.1em;color:#5d5868;white-space:nowrap;padding-left:14px;flex-shrink:0}
+.fde-sr-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:6px;white-space:nowrap;font-size:11.5px;font-family:inherit;cursor:pointer;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);color:#c9c4d2;margin-left:6px;flex-shrink:0}
+.fde-sr-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media print{
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}

@@ -1,0 +1,39 @@
+name: build-and-test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Playwright
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Build site
+        run: python src/build.py
+
+      - name: Verify build output
+        run: |
+          test -f deploy/index.html
+          test -f deploy/fde-learning.html
+          grep -q "fde-search-index" deploy/index.html
+          grep -q "data-updated" deploy/index.html
+
+      - name: Run automated tests
+        run: python tests/test_pages.py

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FDE 面试题库与学习资源 · 第 4 篇</title>
 <style>
-  :root{
+  :root{--acc:#c4a8e6;--acc-ink:#12111a;--navh:58px;
     --ink:#12111a;--ink2:#1f1e2b;--ink3:#33313f;
     --paper:#f7f5f2;--card:#fffefb;
     --line:#e6e1db;--line2:#d6d0c8;
@@ -38,18 +38,6 @@
   .wrap{max-width:1200px;margin:0 auto;padding:0 26px}
 
   /* 系列导航 */
-  .series-bar{position:fixed;top:58px;left:0;right:0;z-index:89;background:rgba(18,17,26,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
-  .series-inner{max-width:1200px;margin:0 auto;padding:0 26px;height:38px;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}
-  .series-inner::-webkit-scrollbar{display:none}
-  .series-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#5d5868;white-space:nowrap;flex-shrink:0}
-  .series-step{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#9a95a6;padding:5px 11px;border-radius:6px;white-space:nowrap;transition:.2s;flex-shrink:0;font-size:11.5px}
-  .series-step:hover{background:rgba(255,255,255,.08);color:#efecf3}
-  .series-step.on{background:rgba(196,168,230,.18);color:#c4a8e6;font-weight:600}
-  .series-num{font-family:var(--mono);font-size:9px;width:16px;height:16px;border-radius:4px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-weight:700}
-  .series-step.on .series-num{background:#c4a8e6;color:#12111a}
-  .series-arrow{color:#3f3b47;font-size:10px;flex-shrink:0}
-  .series-tag{margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:#5d5868;white-space:nowrap;padding-left:14px;flex-shrink:0}
-
   header{background:linear-gradient(160deg,#12111a,#221d33 58%,#2e2640);color:#efecf3;padding:150px 0 52px;position:relative;overflow:hidden}
   header::before{content:"";position:absolute;right:-120px;top:-80px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(139,104,189,.26),transparent 68%);pointer-events:none}
   header::after{content:"";position:absolute;left:-80px;bottom:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(31,122,77,.16),transparent 70%);pointer-events:none}
@@ -231,6 +219,21 @@
   .reveal{font-size:11.5px;color:var(--pri);cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:5px}
   .reveal:hover{text-decoration:underline}
   .ans{display:none;margin-top:9px;padding:11px 14px;background:#f8f6f1;border-radius:8px;border-left:2px solid var(--pri);font-size:12px;color:var(--muted);line-height:1.8}
+  .opt.clickable{cursor:pointer;transition:.15s}
+  .opt.clickable:hover{border-color:var(--pri-b);color:var(--pri)}
+  .opt.picked{background:var(--pri-l);border-color:var(--pri);color:#4d3577;font-weight:600}
+  .opt.wrong{background:var(--bad-l);border-color:var(--bad);color:#8a3524}
+  .order-item{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#faf9f6;margin-bottom:6px;font-size:12px;color:var(--ink2)}
+  .order-idx{font-family:var(--mono);font-size:10px;color:var(--muted2);min-width:18px}
+  .order-txt{flex:1;line-height:1.6}
+  .order-btns{display:flex;gap:4px;flex-shrink:0}
+  .order-btn{width:24px;height:24px;border-radius:5px;border:1px solid var(--line2);background:#fff;color:var(--muted);cursor:pointer;font-size:11px;line-height:1}
+  .order-btn:hover{border-color:var(--pri);color:var(--pri)}
+  .order-btn:disabled{opacity:.35;cursor:default;border-color:var(--line2);color:var(--muted2)}
+  .order-item.ok{border-color:var(--ok-b);background:var(--ok-l)}
+  .order-item.no{border-color:var(--bad);background:var(--bad-l)}
+  .order-why{margin-top:8px;font-size:11.5px;color:#6b551f;background:#fdfaf6;border:1px solid #ecdfc9;border-radius:7px;padding:9px 12px;line-height:1.75;display:none}
+  .order-why.show{display:block}
   .ans.show{display:block}
   .ans b{color:var(--ink2)}
 
@@ -437,6 +440,7 @@
         <button class="qact" id="qExport" title="把掌握状态导出为 JSON 备份">导出进度</button>
         <button class="qact" id="qImport" title="从 JSON 备份恢复掌握状态">导入进度</button>
         <button class="qact" id="qReview" title="把今日待复习导出为日历文件（.ics）">导出复习清单</button>
+        <button class="qact" id="qWrongbook" title="把不熟与到期的题导出为 Markdown 错题本">导出错题本</button>
         <span class="qact-msg" id="qActMsg" role="status" aria-live="polite"></span>
         <input type="file" id="qImportFile" accept="application/json,.json" hidden>
       </div>
@@ -472,7 +476,11 @@
     </div>
 
     <div class="card cp rv">
-      <div style="font-size:13px;font-weight:700;margin-bottom:14px;color:var(--pri)">一、单项选择题（10 题）</div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+        <div style="font-size:13px;font-weight:700;color:var(--pri)">一、单项选择题（10 题）</div>
+        <button class="qact" id="mcqQuizBtn" type="button" title="进入答题模式：选项可点击，最后统一判分">开始速测</button>
+        <span class="qact-msg" id="mcqMsg" role="status" aria-live="polite"></span>
+      </div>
       <div class="ex" id="mcqList"></div>
     </div>
 
@@ -482,7 +490,13 @@
     </div>
 
     <div class="card cp rv" style="margin-top:16px">
-      <div style="font-size:13px;font-weight:700;margin-bottom:14px;color:var(--pri)">三、系统设计题（3 题）</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px;color:var(--pri)">三、排序题（3 题）</div>
+      <p style="font-size:11.5px;color:var(--muted2);margin-bottom:14px">用 ↑ / ↓ 调整顺序，点「检查顺序」对照正确答案。考的是流程判断，不是记忆。</p>
+      <div class="ex" id="orderList"></div>
+    </div>
+
+    <div class="card cp rv" style="margin-top:16px">
+      <div style="font-size:13px;font-weight:700;margin-bottom:14px;color:var(--pri)">四、系统设计题（3 题）</div>
       <div class="ex" id="designList"></div>
     </div>
   </div>
@@ -1075,6 +1089,46 @@
   });
   if (qReviewBtn) qReviewBtn.addEventListener("click", exportReview);
 
+  var exportWrongbook = function(){
+    var list = DATA.questions.filter(function(q){
+      return stOf(q.__idx) === 1 || dueOf(q.__idx);
+    });
+    if (!list.length){ setMsg("当前没有需要巩固的题", false); return; }
+
+    var lines = [
+      "# FDE 错题本",
+      "",
+      "> 导出时间：" + todayStr() + " · 共 " + list.length + " 题 · 来源：FDE 职业研究报告",
+      ""
+    ];
+    list.forEach(function(q, i){
+      lines.push("## " + (i + 1) + ". " + plain(q.q));
+      lines.push("");
+      lines.push("- 分类：" + (CAT_NAME[q.cat] || "") + " · 难度：" + q.d);
+      lines.push("- 考点：" + plain(q.k));
+      if (dueOf(q.__idx)) lines.push("- 到期：" + dueOf(q.__idx) + "（今日待复习）");
+      lines.push("");
+      lines.push("**答题框架**");
+      lines.push("");
+      lines.push(plain(q.a));
+      if (q.f && q.f.length){
+        lines.push("");
+        lines.push("**可能追问**");
+        q.f.forEach(function(x){ lines.push("- " + plain(x)); });
+      }
+      lines.push("");
+      lines.push("---");
+      lines.push("");
+    });
+
+    downloadFile("fde-wrongbook-" + todayStr() + ".md",
+                 lines.join("\n"), "text/markdown;charset=utf-8");
+    setMsg("已导出错题本 " + list.length + " 题");
+  };
+
+  var qWrongbookBtn = document.getElementById("qWrongbook");
+  if (qWrongbookBtn) qWrongbookBtn.addEventListener("click", exportWrongbook);
+
   /* ---------- 模拟面试 ---------- */
   var mockEl = document.getElementById("mock");
   var mockBody = document.getElementById("mockBody");
@@ -1379,17 +1433,37 @@
 
   /* ---------- 笔试题渲染 ---------- */
   var mcq = document.getElementById("mcqList");
-  mcq.innerHTML = DATA.mcq.map(function(m, i){
-    var opts = m.o.map(function(t, j){
-      return '<div class="opt" data-i="' + i + '" data-j="' + j + '">' + "ABCD"[j] + '. ' + t + '</div>';
+  var mcqMsg = document.getElementById("mcqMsg");
+  var quizMode = false;
+  var picks = {};
+
+  function renderMcq(){
+    mcq.innerHTML = DATA.mcq.map(function(m, i){
+      var opts = m.o.map(function(t, j){
+        var cls = "opt" + (quizMode ? " clickable" : "");
+        if (quizMode && picks[i] === j) cls += " picked";
+        return '<div class="' + cls + '" data-i="' + i + '" data-j="' + j + '">' + "ABCD"[j] + '. ' + t + '</div>';
+      }).join("");
+      return '<div class="ex-item"><div class="ex-q"><span>Q' + (i+1) + '</span>' + m.q + '</div>' +
+        '<div class="opts">' + opts + '</div>' +
+        '<span class="reveal" data-r="' + i + '">查看答案 →</span>' +
+        '<div class="ans" id="ans-' + i + '"><b>答案：' + "ABCD"[m.r] + '</b>　' + m.a + '</div></div>';
     }).join("");
-    return '<div class="ex-item"><div class="ex-q"><span>Q' + (i+1) + '</span>' + m.q + '</div>' +
-      '<div class="opts">' + opts + '</div>' +
-      '<span class="reveal" data-r="' + i + '">查看答案 →</span>' +
-      '<div class="ans" id="ans-' + i + '"><b>答案：' + "ABCD"[m.r] + '</b>　' + m.a + '</div></div>';
-  }).join("");
+  }
+  renderMcq();
 
   mcq.addEventListener("click", function(e){
+    if (quizMode){
+      var opt = e.target.closest(".opt.clickable");
+      if (opt){
+        var oi = Number(opt.dataset.i), oj = Number(opt.dataset.j);
+        picks[oi] = oj;
+        mcq.querySelectorAll('.opt[data-i="' + oi + '"]').forEach(function(x){
+          x.classList.toggle("picked", Number(x.dataset.j) === oj);
+        });
+        return;
+      }
+    }
     var r = e.target.closest(".reveal");
     if (!r) return;
     var i = r.dataset.r;
@@ -1414,6 +1488,111 @@
   }
   renderShort("shortList", DATA.short, "S");
   renderShort("designList", DATA.design, "D");
+
+  /* 选择题速测 */
+  var mcqQuizBtn = document.getElementById("mcqQuizBtn");
+  if (mcqQuizBtn) mcqQuizBtn.addEventListener("click", function(){
+    if (!quizMode){
+      quizMode = true; picks = {};
+      renderMcq();
+      mcqQuizBtn.textContent = "提交并判分";
+      mcqMsg.textContent = "选择答案后点「提交并判分」";
+      mcqMsg.style.color = "var(--muted2)";
+      return;
+    }
+    var right = 0, answered = 0;
+    DATA.mcq.forEach(function(m, i){
+      if (picks[i] === undefined) return;
+      answered++;
+      if (picks[i] === m.r) right++;
+      var box = document.getElementById("ans-" + i);
+      if (box){
+        box.classList.add("show");
+        var opts = mcq.querySelectorAll('.opt[data-i="' + i + '"]');
+        opts.forEach(function(o){
+          var j = Number(o.dataset.j);
+          o.classList.remove("picked");
+          if (j === m.r) o.classList.add("right");
+          else if (j === picks[i]) o.classList.add("wrong");
+        });
+      }
+    });
+    quizMode = false;
+    mcqQuizBtn.textContent = "重新速测";
+    mcqMsg.style.color = right === answered && answered === DATA.mcq.length ? "var(--ok)" : "var(--warn)";
+    mcqMsg.textContent = "得分 " + right + " / " + DATA.mcq.length + "（已答 " + answered + "）";
+    mcq.querySelectorAll(".reveal").forEach(function(r){ r.textContent = "收起答案 ←"; });
+  });
+
+  /* 排序题 */
+  var orderList = document.getElementById("orderList");
+  var ORDER_DATA = DATA.ordering || [];
+
+  function shuffled(arr){
+    var a = arr.map(function(x, i){ return { t: x, k: i }; });
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function renderOrder(){
+    if (!ORDER_DATA.length | !orderList) return;
+    orderList.innerHTML = ORDER_DATA.map(function(item, qi){
+      var rows = (item.__shuffled || (item.__shuffled = shuffled(item.items))).map(function(o, ri){
+        return '<div class="order-item" data-q="' + qi + '" data-r="' + ri + '">' +
+          '<span class="order-idx">' + (ri + 1) + '</span>' +
+          '<span class="order-txt">' + plain(o.t) + '</span>' +
+          '<span class="order-btns">' +
+            '<button class="order-btn" data-dir="up" ' + (ri === 0 ? "disabled" : "") + ' aria-label="上移">↑</button>' +
+            '<button class="order-btn" data-dir="down" ' + (ri === item.items.length - 1 ? "disabled" : "") + ' aria-label="下移">↓</button>' +
+          '</span></div>';
+      }).join("");
+      return '<div class="ex-item" data-qi="' + qi + '">' +
+        '<div class="ex-q"><span>O' + (qi + 1) + '</span>' + plain(item.q) + '</div>' +
+        '<div class="order-box" id="order-' + qi + '">' + rows + '</div>' +
+        '<button class="qact order-check" data-qi="' + qi + '">检查顺序</button>' +
+        '<div class="order-why" id="why-' + qi + '">' + plain(item.why) + '</div>' +
+        '</div>';
+    }).join("");
+  }
+  renderOrder();
+
+  if (orderList) orderList.addEventListener("click", function(e){
+    var btn = e.target.closest(".order-btn");
+    if (btn){
+      var row = btn.closest(".order-item");
+      var qi = Number(row.dataset.q), ri = Number(row.dataset.r);
+      var arr = ORDER_DATA[qi].__shuffled;
+      var target = btn.dataset.dir === "up" ? ri - 1 : ri + 1;
+      if (target < 0 || target >= arr.length) return;
+      var tmp = arr[ri]; arr[ri] = arr[target]; arr[target] = tmp;
+      // 清掉判定状态
+      var box = document.getElementById("order-" + qi);
+      if (box) box.querySelectorAll(".order-item").forEach(function(x){ x.classList.remove("ok", "no"); });
+      var why = document.getElementById("why-" + qi);
+      if (why) why.classList.remove("show");
+      renderOrder();
+      return;
+    }
+    var chk = e.target.closest(".order-check");
+    if (chk){
+      var q = Number(chk.dataset.qi);
+      var arr2 = ORDER_DATA[q].__shuffled;
+      var allOk = true;
+      arr2.forEach(function(o, i){ if (o.k !== i) allOk = false; });
+      var rows2 = document.querySelectorAll('#order-' + q + ' .order-item');
+      rows2.forEach(function(r2){
+        var ri2 = Number(r2.dataset.r);
+        r2.classList.add(arr2[ri2].k === ri2 ? "ok" : "no");
+      });
+      var w = document.getElementById("why-" + q);
+      if (w) w.classList.add("show");
+      chk.textContent = allOk ? "顺序正确 ✓" : "顺序有误，见解析";
+      return;
+    }
+  });
 
   document.addEventListener("click", function(e){
     var r = e.target.closest('[data-sh]');
