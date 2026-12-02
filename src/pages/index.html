@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light" data-theme-mode="light">
 <head>
 <meta charset="UTF-8">
+<script>/* FDE 报告固定浅色主题，避免站点 v2darkfix 改写配色 */(function(){try{var d=document.documentElement;d.setAttribute("data-theme","light");d.setAttribute("data-theme-mode","light");}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FDE 岗位市场分析与转岗路线 · 郑州 / 北京 / 上海 / 深圳</title>
 <style>
@@ -445,6 +446,9 @@
     html{scroll-behavior:auto}
     .reveal{opacity:1;transform:none}
   }
+
+  /* 隐藏 AI 晨报站点自动注入的悬浮目录（本报告自带系列导航与章节结构，避免遮挡） */
+  .v2-toc{display:none!important}
 </style>
 </head>
 <body>
@@ -471,12 +475,14 @@
 <div class="series-bar">
   <div class="series-inner">
     <span class="series-label">REPORT SERIES</span>
-    <a href="fde-report.html" class="series-step on"><span class="series-num">01</span>四城全景报告</a>
+    <a href="index.html" class="series-step on"><span class="series-num">01</span>四城全景报告</a>
     <span class="series-arrow">→</span>
     <a href="shanghai-fde.html" class="series-step"><span class="series-num">02</span>上海岗位深度地图</a>
     <span class="series-arrow">→</span>
     <a href="shanghai-fde-match.html" class="series-step"><span class="series-num">03</span>岗位匹配度诊断</a>
-    <span class="series-tag">主篇 · 全景</span>
+    <span class="series-arrow">→</span>
+    <a href="fde-learning.html" class="series-step"><span class="series-num">04</span>题库与学习资源</a>
+    <span class="series-tag">主篇 · 全景 · 数据更新 <b id="data-updated" style="color:#8fd3cc;font-weight:600">2026-12-01</b><span style="color:#5d6b78"> · 每周一刷新</span></span>
   </div>
 </div>
 
@@ -519,7 +525,7 @@
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
-      <a href="fde-report.html" class="card" style="text-decoration:none;color:inherit;padding:24px 26px;position:relative;overflow:hidden;transition:.25s" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 14px 40px rgba(13,22,32,.09)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+      <a href="index.html" class="card" style="text-decoration:none;color:inherit;padding:24px 26px;position:relative;overflow:hidden;transition:.25s" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 14px 40px rgba(13,22,32,.09)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
         <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--teal)"></div>
         <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--teal);margin-bottom:10px">PART 01 · 当前页</div>
         <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;line-height:1.45">四城全景报告</h3>
@@ -1147,6 +1153,15 @@
         <b>关键词对齐</b>　私有化部署、RAG 知识库、Agent 编排、MCP、PoC 验证、异构系统集成、信创适配、交付验收、评测体系——HR 和 ATS 都在扫这些词。
       </div>
     </div>
+
+    <a href="fde-learning.html" class="card" style="display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit;padding:20px 24px;margin-top:18px;border-color:#dacdec;background:#faf7fe;transition:.2s" onmouseover="this.style.boxShadow='0 10px 30px rgba(111,78,161,.10)'" onmouseout="this.style.boxShadow=''">
+      <div style="width:38px;height:38px;border-radius:9px;background:#6f4ea1;color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;flex-shrink:0">04</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13.5px;font-weight:700;color:#4d3577;margin-bottom:3px">配套题库与学习资源已单独成篇</div>
+        <div style="font-size:12px;color:#6b6676;line-height:1.7">35 道 FDE 面试题（含答题框架）、18 道笔试题、官方文档与课程索引、书单论文、认证路径与 6 周复习计划。</div>
+      </div>
+      <div style="font-family:var(--mono);font-size:16px;color:#6f4ea1;flex-shrink:0">&rarr;</div>
+    </a>
   </div>
 </section>
 
@@ -1411,5 +1426,25 @@ requestAnimationFrame(() => {
   });
 });
 </script>
+
+<style id="fde-shield">
+/* 站点主题层（v2-theme-layer.css）会改写 h1-h4 与链接颜色，这里恢复本报告配色 */
+html,body{background:#f6f5f1!important}
+header h1,header h1 em{color:#eef2f4!important}
+header h1 em{color:#8fd3cc!important}
+.hero-sub,.sub{color:#a9b6c1!important}
+.hero-sub b,.sub b{color:#eef2f4!important}
+.stat-num,.hs-n{color:#fff!important}
+.stat-lbl,.hs-l{color:#93a2ae!important}
+.nav-links a,.nl a{color:var(--muted)!important}
+.nav-links a.active{color:var(--teal)!important}
+.nl a.act{color:var(--teal)!important}
+.series-step{color:#8b9aa6!important}
+.series-step.on{color:#8fd3cc!important}
+.series-tag{color:#5d6b78!important}
+footer,footer p,footer h5{color:#8b9aa6!important}
+footer h5{color:#e9eff3!important}
+footer a{color:#8fd3cc!important}
+</style>
 </body>
 </html>

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light" data-theme-mode="light">
 <head>
 <meta charset="UTF-8">
+<script>/* FDE 报告固定浅色主题，避免站点 v2darkfix 改写配色 */(function(){try{var d=document.documentElement;d.setAttribute("data-theme","light");d.setAttribute("data-theme-mode","light");}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>上海 FDE 岗位深度地图 · 2026.12</title>
 <style>
@@ -266,6 +267,9 @@
     section{page-break-inside:avoid}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+
+  /* 隐藏 AI 晨报站点自动注入的悬浮目录（本报告自带系列导航与章节结构，避免遮挡） */
+  .v2-toc{display:none!important}
 </style>
 </head>
 <body>
@@ -290,12 +294,14 @@
 <div class="series-bar">
   <div class="series-inner">
     <span class="series-label">REPORT SERIES</span>
-    <a href="fde-report.html" class="series-step"><span class="series-num">01</span>四城全景报告</a>
+    <a href="index.html" class="series-step"><span class="series-num">01</span>四城全景报告</a>
     <span class="series-arrow">→</span>
     <a href="shanghai-fde.html" class="series-step on"><span class="series-num">02</span>上海岗位深度地图</a>
     <span class="series-arrow">→</span>
     <a href="shanghai-fde-match.html" class="series-step"><span class="series-num">03</span>岗位匹配度诊断</a>
-    <span class="series-tag">上海专题 · 上篇</span>
+    <span class="series-arrow">→</span>
+    <a href="fde-learning.html" class="series-step"><span class="series-num">04</span>题库与学习资源</a>
+    <span class="series-tag">上海专题 · 上篇 · 数据更新 <b id="data-updated" style="color:#8fd3cc;font-weight:600">2026-12-09</b><span style="color:#5d6b78"> · 每周一刷新</span></span>
   </div>
 </div>
 
@@ -711,47 +717,7 @@
 </footer>
 
 <script>
-const JOBS = [
-  // fit, company, cat, title, salary, salaryNum, exp, edu, kw, src
-  {f:5,c:"振瀚信息",cat:"行业",t:"FDE 工程师",s:"未公开",n:0,e:"1–3年",d:"本科",k:"需求调研 · RAG/Agent 部署 · 系统集成 · POC",src:"boss"},
-  {f:5,c:"鼎捷数智",cat:"行业",t:"AI 交付专家",s:"未公开",n:0,e:"5–10年",d:"本科",k:"端到端交付 · K8s · MLOps · 向量库 · 全栈",src:"boss"},
-  {f:5,c:"成都精灵云",cat:"外企",t:"FDE（云）",s:"未公开",n:0,e:"10年以上",d:"本科",k:"私有云 · K8s/K3s · IaC · CI/CD · 监控",src:"boss"},
-  {f:5,c:"字节跳动",cat:"大厂",t:"交付架构师（AI 应用方向）· 火山引擎",s:"未公开",n:0,e:"5–10年",d:"本科",k:"国产化适配 · 安全测评 · 智能体架构",src:"boss"},
-  {f:4,c:"科大讯飞",cat:"大厂",t:"AI 交付架构师",s:"未公开",n:0,e:"3–5年",d:"不限",k:"算力/训练/推理/应用全生命周期",src:"boss"},
-  {f:4,c:"某上海大型人工智能公司",cat:"AI公司",t:"FDE 专家（AI 交付工程师）",s:"30–40k·16薪",n:35,e:"经验不限",d:"本科",k:"AI 交付 · 前沿部署",src:"lp"},
-  {f:4,c:"某上海大型人工智能公司",cat:"AI公司",t:"FDE 专家（Agent B端）",s:"30–40k·16薪",n:35,e:"5–10年",d:"本科",k:"Agent · B端交付",src:"lp"},
-  {f:4,c:"孚典智能",cat:"AI公司",t:"FDE 前沿部署工程师（AI 售前解决方案）",s:"25–45k",n:35,e:"5–10年",d:"本科",k:"售前方案 · 前沿部署",src:"lp"},
-  {f:4,c:"孚典智能",cat:"AI公司",t:"FDE",s:"30–50k",n:40,e:"经验不限",d:"本科",k:"综合 FDE · 多岗位在招",src:"lp"},
-  {f:3,c:"商汤科技",cat:"AI公司",t:"FDE 前线交付工程师（CV 视觉 / 大模型）",s:"未公开",n:0,e:"5–10年",d:"本科",k:"Go/C++ · K8s · CV 算法调优",src:"boss"},
-  {f:3,c:"云从科技",cat:"AI公司",t:"FDE 前沿部署工程师",s:"未公开",n:0,e:"3–5年",d:"本科",k:"Agent Skill 开发 · P3–P7",src:"boss"},
-  {f:4,c:"蔚来 NIO",cat:"外企",t:"AI FDE (Forward Deployed Engineer)",s:"60–90k·13薪",n:75,e:"5–8年",d:"本科",k:"车企 AI 落地 · 高薪天花板",src:"lp"},
-  {f:3,c:"Michael Page",cat:"外企",t:"Principal FDE, Physical AI & Robotics",s:"70–90k·14薪",n:80,e:"经验不限",d:"硕士",k:"具身智能 · 机器人 · 英文",src:"lp"},
-  {f:2,c:"某上海制药上市公司",cat:"AI公司",t:"AI Product / FDE",s:"70–100k",n:85,e:"3–5年",d:"本科",k:"制药 · AI 产品",src:"lp"},
-  {f:4,c:"某知名互联网公司",cat:"大厂",t:"前沿部署工程师（FDE）",s:"40–60k·20薪",n:50,e:"5年以上",d:"本科",k:"20 薪 · 大模型",src:"lp"},
-  {f:4,c:"某知名互联网公司",cat:"大厂",t:"前沿部署专家 FDE（AI 大模型）",s:"40–60k·20薪",n:50,e:"5–10年",d:"不限",k:"AI 大模型 · 20 薪",src:"lp"},
-  {f:3,c:"某上海知名公司",cat:"AI公司",t:"Workflow FDE",s:"30–60k·16薪",n:45,e:"3–5年",d:"不限",k:"工作流编排 · Agent",src:"lp"},
-  {f:4,c:"某上海具身智能与机器人公司",cat:"外企",t:"大模型私有化部署 FDE",s:"30–50k·15薪",n:40,e:"经验不限",d:"本科",k:"私有化部署 · 大模型",src:"lp"},
-  {f:3,c:"某知名公司",cat:"外企",t:"FDE 前沿部署工程师",s:"30–50k·15薪",n:40,e:"3–5年",d:"本科",k:"综合 FDE",src:"lp"},
-  {f:3,c:"联蔚数科",cat:"行业",t:"FDE 顾问（可兼职）",s:"30–50k",n:40,e:"5–10年",d:"本科",k:"云计算/大数据 · 可兼职",src:"lp"},
-  {f:2,c:"某上海科技推广服务公司",cat:"行业",t:"资深前场部署岗（Senior FDE）",s:"30–60k",n:45,e:"经验不限",d:"不限",k:"制造业咨询 · 驻场 Agent 经验",src:"lp"},
-  {f:2,c:"某知名公司",cat:"行业",t:"FDE 咨询 / FDE 落地",s:"40–70k",n:55,e:"3–5年",d:"本科",k:"FDE 咨询",src:"lp"},
-  {f:3,c:"埃林哲",cat:"行业",t:"公司级 FDE 负责人",s:"40–70k",n:55,e:"10年以上",d:"本科",k:"团队负责人 · 交付体系",src:"lp"},
-  {f:2,c:"源讯（Atos）",cat:"外企",t:"AI 咨询顾问（FDE）",s:"40–50k",n:45,e:"10年以上",d:"本科",k:"IT 咨询 · 外企",src:"lp"},
-  {f:3,c:"长江存储",cat:"行业",t:"AI 应用开发工程师（资深 FDE）",s:"25–55k·15薪",n:40,e:"5年以上",d:"硕士",k:"半导体 · AI 应用",src:"lp"},
-  {f:2,c:"某上海 IT 服务公司",cat:"行业",t:"AI FDE 前线部署工程师（大模型方向）",s:"30–45k",n:37.5,e:"5–10年",d:"本科",k:"大模型方向",src:"lp"},
-  {f:3,c:"某互联网公司",cat:"大厂",t:"前线部署工程师（FDE / 数据开发 / 英文流利）",s:"30–60k·15薪",n:45,e:"3–5年",d:"本科",k:"数据开发 · 英文流利",src:"lp"},
-  {f:2,c:"某上海大型人工智能公司",cat:"AI公司",t:"FDE 专家（部署工程师）",s:"30–35k·15薪",n:32.5,e:"经验不限",d:"不限",k:"部署专家",src:"lp"},
-  {f:2,c:"某上海大型人工智能公司",cat:"AI公司",t:"FDE 专家",s:"30–35k·16薪",n:32.5,e:"3–5年",d:"本科",k:"综合 FDE",src:"lp"},
-  {f:2,c:"某上海大型人工智能公司",cat:"AI公司",t:"FDE 专家（AI 交付工程师、前沿部署）",s:"25–40k·18薪",n:32.5,e:"5年以上",d:"本科",k:"18 薪",src:"lp"},
-  {f:2,c:"某上海批发/零售公司",cat:"行业",t:"售前 / 交付 - AI FDE（咨询 + 项目交付）",s:"30–40k·14薪",n:35,e:"5–10年",d:"本科",k:"咨询 + 交付",src:"lp"},
-  {f:2,c:"某国内智能硬件公司",cat:"外企",t:"智能体实施工程师（FDE 方向）",s:"30–50k·16薪",n:40,e:"经验不限",d:"本科",k:"智能体实施",src:"lp"},
-  {f:2,c:"腾讯",cat:"大厂",t:"FDE Consultant - 售前解决方案（AI+零售）",s:"20–40k·15薪",n:30,e:"3–5年",d:"本科",k:"售前 · 零售",src:"lp"},
-  {f:2,c:"某上海电子/半导体公司",cat:"行业",t:"FDE 工程师",s:"25–50k",n:37.5,e:"3–5年",d:"大专",k:"半导体",src:"lp"},
-  {f:2,c:"某北京半导体上市公司",cat:"行业",t:"前沿部署工程师（FDE）",s:"27–40k",n:33.5,e:"经验不限",d:"本科",k:"半导体",src:"lp"},
-  {f:1,c:"上海微辰星图",cat:"行业",t:"FDE 前线部署工程师（制造业 AI）",s:"20–30k",n:25,e:"3–5年",d:"本科",k:"制造业 AI",src:"lp"},
-  {f:1,c:"深度智联",cat:"行业",t:"地产 FDE 专家",s:"15–25k",n:20,e:"5–10年",d:"本科",k:"地产 · 资管",src:"lp"},
-  {f:1,c:"三一集团",cat:"行业",t:"AI FDE 工程师",s:"15–35k·14薪",n:25,e:"1–3年",d:"本科",k:"制造业 · 14 薪",src:"lp"}
-];
+const JOBS = @@JOBS_SHANGHAI@@;
 
 const tb = document.getElementById("tb");
 let curFilter = "all", sortKey = null, sortAsc = false;
@@ -858,5 +824,25 @@ requestAnimationFrame(() => {
   });
 });
 </script>
+
+<style id="fde-shield">
+/* 站点主题层（v2-theme-layer.css）会改写 h1-h4 与链接颜色，这里恢复本报告配色 */
+html,body{background:#f7f6f3!important}
+header h1,header h1 em{color:#e9eff3!important}
+header h1 em{color:#f0a894!important}
+.hero-sub,.sub{color:#a4b3bf!important}
+.hero-sub b,.sub b{color:#e9eff3!important}
+.stat-num,.hs-n{color:#fff!important}
+.stat-lbl,.hs-l{color:#93a2ae!important}
+.nav-links a,.nl a{color:var(--muted)!important}
+.nav-links a.active{color:var(--teal)!important}
+.nl a.act{color:#c2543d!important}
+.series-step{color:#8b9aa6!important}
+.series-step.on{color:#f0a894!important}
+.series-tag{color:#5d6b78!important}
+footer,footer p,footer h5{color:#8b9aa6!important}
+footer h5{color:#e9eff3!important}
+footer a{color:#f0a894!important}
+</style>
 </body>
 </html>

@@ -1,0 +1,26 @@
+/* 站内搜索样式 + 无障碍增强（跳转链接、键盘操作、焦点可见） */
+.fde-sr{position:fixed;inset:0;z-index:10000;display:none;background:rgba(12,11,18,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.fde-sr.on{display:block}
+.fde-sr-panel{max-width:640px;margin:12vh auto 0;background:#fffefb;border-radius:14px;box-shadow:0 24px 80px rgba(12,11,18,.35);overflow:hidden;border:1px solid #e6e1db}
+.fde-sr-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #eeeae3}
+.fde-sr-input{flex:1;font:inherit;font-size:14px;padding:9px 4px;border:none;outline:none;background:transparent;color:#12111a}
+.fde-sr-input::placeholder{color:#a09aab}
+.fde-sr-close{font-family:var(--mono,monospace);font-size:10px;color:#8d8898;background:#f4f1ee;border:1px solid #e6e1db;border-radius:5px;padding:4px 8px;cursor:pointer}
+.fde-sr-close:hover{color:#6f4ea1;border-color:#dacdec}
+.fde-sr-list{max-height:56vh;overflow:auto;padding:7px}
+.fde-sr-item{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:8px;text-decoration:none;color:#12111a;border:1px solid transparent}
+.fde-sr-item:hover,.fde-sr-item.on{background:#f6f2fb;border-color:#e6dbf4}
+.fde-sr-c{font-family:var(--mono,monospace);font-size:9px;letter-spacing:.06em;color:#8d8898}
+.fde-sr-t{font-size:13px;line-height:1.6}
+.fde-sr-empty{padding:28px 16px;text-align:center;color:#a09aab;font-size:12.5px}
+.fde-sr-hint{padding:9px 16px;font-size:10.5px;color:#a09aab;border-top:1px solid #eeeae3;background:#fbfaf7;font-family:var(--mono,monospace)}
+.fde-sr-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:6px;white-space:nowrap;font-size:11.5px;font-family:inherit;cursor:pointer;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);color:#c9c4d2;margin-left:6px;flex-shrink:0}
+.fde-sr-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* 跳转到主内容（键盘用户） */
+.fde-skip{position:absolute;left:-9999px;top:0;z-index:10001;background:#6f4ea1;color:#fff;padding:10px 16px;border-radius:0 0 8px 0;font-size:13px;text-decoration:none}
+.fde-skip:focus{left:0}
+
+/* 统一的键盘焦点样式 */
+[data-acc]:focus-visible{outline:2px solid #6f4ea1;outline-offset:2px;border-radius:6px}
+@media print{.fde-sr,.fde-sr-btn,.fde-skip{display:none!important}}

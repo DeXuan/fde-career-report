@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light" data-theme-mode="light">
 <head>
 <meta charset="UTF-8">
+<script>/* FDE 报告固定浅色主题，避免站点 v2darkfix 改写配色 */(function(){try{var d=document.documentElement;d.setAttribute("data-theme","light");d.setAttribute("data-theme-mode","light");}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>上海 FDE 岗位 · 你的匹配度诊断</title>
 <style>
@@ -236,6 +237,9 @@ footer p{line-height:1.9}
   section{page-break-inside:avoid}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+
+  /* 隐藏 AI 晨报站点自动注入的悬浮目录（本报告自带系列导航与章节结构，避免遮挡） */
+  .v2-toc{display:none!important}
 </style>
 </head>
 <body>
@@ -257,12 +261,14 @@ footer p{line-height:1.9}
 <div class="series-bar">
   <div class="series-inner">
     <span class="series-label">REPORT SERIES</span>
-    <a href="fde-report.html" class="series-step"><span class="series-num">01</span>四城全景报告</a>
+    <a href="index.html" class="series-step"><span class="series-num">01</span>四城全景报告</a>
     <span class="series-arrow">→</span>
     <a href="shanghai-fde.html" class="series-step"><span class="series-num">02</span>上海岗位深度地图</a>
     <span class="series-arrow">→</span>
     <a href="shanghai-fde-match.html" class="series-step on"><span class="series-num">03</span>岗位匹配度诊断</a>
-    <span class="series-tag">上海专题 · 下篇</span>
+    <span class="series-arrow">→</span>
+    <a href="fde-learning.html" class="series-step"><span class="series-num">04</span>题库与学习资源</a>
+    <span class="series-tag">上海专题 · 下篇 · 数据更新 <b id="data-updated" style="color:#8fd3cc;font-weight:600">2026-12-09</b><span style="color:#5d6b78"> · 每周一刷新</span></span>
   </div>
 </div>
 
@@ -546,5 +552,25 @@ requestAnimationFrame(function(){
   });
 });
 </script>
+
+<style id="fde-shield">
+/* 站点主题层（v2-theme-layer.css）会改写 h1-h4 与链接颜色，这里恢复本报告配色 */
+html,body{background:#f6f5f1!important}
+header h1,header h1 em{color:#e9eff3!important}
+header h1 em{color:#7fc4f5!important}
+.hero-sub,.sub{color:#a3b2bf!important}
+.hero-sub b,.sub b{color:#e9eff3!important}
+.stat-num,.hs-n{color:#fff!important}
+.stat-lbl,.hs-l{color:#93a2ae!important}
+.nav-links a,.nl a{color:var(--muted)!important}
+.nav-links a.active{color:var(--teal)!important}
+.nl a.act{color:var(--pri)!important}
+.series-step{color:#8b9aa6!important}
+.series-step.on{color:#7fc4f5!important}
+.series-tag{color:#5d6b78!important}
+footer,footer p,footer h5{color:#8b9aa6!important}
+footer h5{color:#e9eff3!important}
+footer a{color:#7fc4f5!important}
+</style>
 </body>
 </html>

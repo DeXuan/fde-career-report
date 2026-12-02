@@ -1,0 +1,393 @@
+{
+  "courses": [
+    {
+      "t": "Stanford CS224N: NLP with Deep Learning",
+      "u": "https://web.stanford.edu/class/cs224n/",
+      "d": "斯坦福 NLP 课，覆盖大模型与检索前沿",
+      "lv": "进阶",
+      "zh": false
+    },
+    {
+      "t": "Full Stack Deep Learning",
+      "u": "https://fullstackdeeplearning.com/course/",
+      "d": "从训练到上线的全栈深度学习工程课",
+      "lv": "进阶",
+      "zh": false
+    },
+    {
+      "t": "Made With ML",
+      "u": "https://madewithml.com/",
+      "d": "MLOps 全流程实战，含部署与监控",
+      "lv": "进阶",
+      "zh": false
+    },
+    {
+      "t": "LLM Course (Maxime Labonne)",
+      "u": "https://github.com/mlabonne/llm-course",
+      "d": "LLM 学习路线图，覆盖微调与 RAG",
+      "lv": "入门",
+      "zh": false
+    },
+    {
+      "t": "LLMs from Scratch",
+      "u": "https://github.com/rasbt/LLMs-from-scratch",
+      "d": "从零手写 GPT，配套逐章代码",
+      "lv": "高阶",
+      "zh": false
+    },
+    {
+      "t": "Neural Networks: Zero to Hero",
+      "u": "https://karpathy.ai/zero-to-hero.html",
+      "d": "Karpathy 从反向传播讲到 GPT",
+      "lv": "进阶",
+      "zh": false
+    },
+    {
+      "t": "Berkeley LLM Agents MOOC",
+      "u": "https://llmagents-learning.org/",
+      "d": "伯克利 LLM Agent 公开课，含视频",
+      "lv": "进阶",
+      "zh": false
+    },
+    {
+      "t": "Anthropic Courses",
+      "u": "https://github.com/anthropics/courses",
+      "d": "Anthropic 官方提示工程与工具调用课",
+      "lv": "入门",
+      "zh": false
+    },
+    {
+      "t": "AI Agents for Beginners",
+      "u": "https://github.com/microsoft/ai-agents-for-beginners",
+      "d": "微软 11 节 AI Agent 入门课",
+      "lv": "入门",
+      "zh": false
+    },
+    {
+      "t": "李宏毅生成式 AI 导论",
+      "u": "https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php",
+      "d": "台大李宏毅生成式 AI 课程，中文授课",
+      "lv": "入门",
+      "zh": true
+    },
+    {
+      "t": "Datawhale llm-universe",
+      "u": "https://github.com/datawhalechina/llm-universe",
+      "d": "动手学大模型应用开发，含 RAG 实战",
+      "lv": "入门",
+      "zh": true
+    },
+    {
+      "t": "Datawhale happy-llm",
+      "u": "https://github.com/datawhalechina/happy-llm",
+      "d": "中文大模型原理与实战教程",
+      "lv": "进阶",
+      "zh": true
+    },
+    {
+      "t": "动手学深度学习",
+      "u": "https://zh.d2l.ai/",
+      "d": "李沐《动手学深度学习》中文书课",
+      "lv": "入门",
+      "zh": true
+    },
+    {
+      "t": "书生大模型实战营",
+      "u": "https://github.com/InternLM/Tutorial",
+      "d": "书生大模型实战营，含部署与微调",
+      "lv": "进阶",
+      "zh": true
+    }
+  ],
+  "communities": [
+    {
+      "t": "V2EX",
+      "u": "https://www.v2ex.com/",
+      "d": "程序员社区，职场与技术选型讨论活跃"
+    },
+    {
+      "t": "掘金",
+      "u": "https://juejin.cn/",
+      "d": "中文技术博客社区，AI 应用实践多"
+    },
+    {
+      "t": "知乎",
+      "u": "https://www.zhihu.com/",
+      "d": "AI 工程与行业话题的长文讨论"
+    },
+    {
+      "t": "InfoQ 中文",
+      "u": "https://www.infoq.cn/",
+      "d": "企业级架构与 AI 工程实践报道"
+    },
+    {
+      "t": "阿里云开发者社区",
+      "u": "https://developer.aliyun.com/",
+      "d": "云上 AI 落地与最佳实践文章"
+    },
+    {
+      "t": "腾讯云开发者社区",
+      "u": "https://cloud.tencent.com/developer",
+      "d": "大模型应用开发与部署实战分享"
+    },
+    {
+      "t": "ModelScope 魔搭社区",
+      "u": "https://modelscope.cn/",
+      "d": "中文模型与数据集社区，含 Notebook"
+    },
+    {
+      "t": "智源社区",
+      "u": "https://hub.baai.ac.cn/",
+      "d": "AI 前沿论文解读与学术动态"
+    }
+  ],
+  "books": [
+    {
+      "t": "AI Engineering: Building Applications with Foundation Models",
+      "a": "Chip Huyen",
+      "d": "系统讲解 RAG、Agent 与评测的工程书"
+    },
+    {
+      "t": "Designing Machine Learning Systems",
+      "a": "Chip Huyen",
+      "d": "ML 系统设计与生产化经典"
+    },
+    {
+      "t": "Build a Large Language Model (From Scratch)",
+      "a": "Sebastian Raschka",
+      "d": "逐行实现 GPT 并做指令微调"
+    },
+    {
+      "t": "Hands-On Large Language Models",
+      "a": "Jay Alammar, Maarten Grootendorst",
+      "d": "图解 LLM 应用与检索增强"
+    },
+    {
+      "t": "LLM Engineer's Handbook",
+      "a": "Paul Iusztin, Maxime Labonne",
+      "d": "从数据到部署的 LLM 项目全流程"
+    },
+    {
+      "t": "大规模语言模型：从理论到实践",
+      "a": "张奇、桂韬、郑锐、黄萱菁",
+      "d": "复旦团队中文大模型教材"
+    },
+    {
+      "t": "大模型应用开发极简入门",
+      "a": "奥利维耶·卡埃朗、玛丽-艾丽斯·布莱特",
+      "d": "面向开发者的 GPT 应用入门"
+    },
+    {
+      "t": "Prompt Engineering for LLMs",
+      "a": "John Berryman, Albert Ziegler",
+      "d": "面向生产的提示工程方法"
+    },
+    {
+      "t": "Machine Learning Engineering",
+      "a": "Andriy Burkov",
+      "d": "ML 工程落地与交付的实战手册"
+    }
+  ],
+  "tools": [
+    {
+      "t": "RAGFlow",
+      "u": "https://github.com/infiniflow/ragflow",
+      "d": "开源 RAG 引擎，内置深度文档解析",
+      "cat": "检索"
+    },
+    {
+      "t": "Qdrant",
+      "u": "https://github.com/qdrant/qdrant",
+      "d": "Rust 向量数据库，支持混合检索过滤",
+      "cat": "检索"
+    },
+    {
+      "t": "pgvector",
+      "u": "https://github.com/pgvector/pgvector",
+      "d": "Postgres 向量扩展，私有化部署省事",
+      "cat": "检索"
+    },
+    {
+      "t": "FlagEmbedding",
+      "u": "https://github.com/FlagOpen/FlagEmbedding",
+      "d": "BGE 系列向量与重排模型官方库",
+      "cat": "检索"
+    },
+    {
+      "t": "MinerU",
+      "u": "https://github.com/opendatalab/MinerU",
+      "d": "PDF 与扫描件高质量解析，中文友好",
+      "cat": "检索"
+    },
+    {
+      "t": "Dify",
+      "u": "https://github.com/langgenius/dify",
+      "d": "可视化 LLM 应用与 Agent 编排平台",
+      "cat": "编排"
+    },
+    {
+      "t": "FastGPT",
+      "u": "https://github.com/labring/FastGPT",
+      "d": "中文知识库问答与工作流编排",
+      "cat": "编排"
+    },
+    {
+      "t": "AutoGen",
+      "u": "https://github.com/microsoft/autogen",
+      "d": "微软多 Agent 对话编排框架",
+      "cat": "编排"
+    },
+    {
+      "t": "Haystack",
+      "u": "https://github.com/deepset-ai/haystack",
+      "d": "deepset 的 RAG 与 Agent 流水线框架",
+      "cat": "编排"
+    },
+    {
+      "t": "promptfoo",
+      "u": "https://github.com/promptfoo/promptfoo",
+      "d": "提示词与 RAG 的自动化评测 CLI",
+      "cat": "评测"
+    },
+    {
+      "t": "DeepEval",
+      "u": "https://github.com/confident-ai/deepeval",
+      "d": "LLM 应用单元测试式评测框架",
+      "cat": "评测"
+    },
+    {
+      "t": "lm-evaluation-harness",
+      "u": "https://github.com/EleutherAI/lm-evaluation-harness",
+      "d": "EleutherAI 标准模型基准评测",
+      "cat": "评测"
+    },
+    {
+      "t": "SGLang",
+      "u": "https://github.com/sgl-project/sglang",
+      "d": "高吞吐结构化生成推理引擎",
+      "cat": "部署"
+    },
+    {
+      "t": "LMDeploy",
+      "u": "https://github.com/InternLM/lmdeploy",
+      "d": "上海 AI Lab 推理部署工具链",
+      "cat": "部署"
+    },
+    {
+      "t": "Ollama",
+      "u": "https://github.com/ollama/ollama",
+      "d": "本地一键跑开源模型，适合演示",
+      "cat": "部署"
+    },
+    {
+      "t": "TensorRT-LLM",
+      "u": "https://github.com/NVIDIA/TensorRT-LLM",
+      "d": "NVIDIA 官方高性能推理加速",
+      "cat": "部署"
+    },
+    {
+      "t": "KServe",
+      "u": "https://github.com/kserve/kserve",
+      "d": "K8s 上的模型推理服务标准",
+      "cat": "部署"
+    },
+    {
+      "t": "Langfuse",
+      "u": "https://github.com/langfuse/langfuse",
+      "d": "开源 LLM 调用链追踪与评估",
+      "cat": "观测"
+    },
+    {
+      "t": "Arize Phoenix",
+      "u": "https://github.com/Arize-ai/phoenix",
+      "d": "开源 LLM 可观测与实验分析",
+      "cat": "观测"
+    }
+  ],
+  "papers": [
+    {
+      "t": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "u": "https://arxiv.org/abs/2004.04906",
+      "d": "双塔稠密检索奠基之作，RAG 召回必读",
+      "y": 2020
+    },
+    {
+      "t": "ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction",
+      "u": "https://arxiv.org/abs/2112.01488",
+      "d": "延迟交互检索，精度与成本平衡方案",
+      "y": 2021
+    },
+    {
+      "t": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "u": "https://arxiv.org/abs/2106.09685",
+      "d": "低秩微调标准方法，私有化首选",
+      "y": 2021
+    },
+    {
+      "t": "QLoRA: Efficient Finetuning of Quantized LLMs",
+      "u": "https://arxiv.org/abs/2305.14314",
+      "d": "4bit 量化微调，单卡可训大模型",
+      "y": 2023
+    },
+    {
+      "t": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "u": "https://arxiv.org/abs/2205.14135",
+      "d": "IO 感知注意力，推理加速基础",
+      "y": 2022
+    },
+    {
+      "t": "SGLang: Efficient Execution of Structured Language Model Programs",
+      "u": "https://arxiv.org/abs/2312.07104",
+      "d": "结构化生成与前缀复用，推理服务关键",
+      "y": 2023
+    },
+    {
+      "t": "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
+      "u": "https://arxiv.org/abs/2310.03714",
+      "d": "用编译思路自动优化提示与流水线",
+      "y": 2023
+    },
+    {
+      "t": "Corrective Retrieval Augmented Generation",
+      "u": "https://arxiv.org/abs/2401.15884",
+      "d": "检索质量自检与纠错，降低幻觉",
+      "y": 2024
+    },
+    {
+      "t": "RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval",
+      "u": "https://arxiv.org/abs/2401.18059",
+      "d": "递归摘要建树，提升长文档问答",
+      "y": 2024
+    },
+    {
+      "t": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+      "u": "https://arxiv.org/abs/2404.16130",
+      "d": "微软 GraphRAG，全局性问题检索",
+      "y": 2024
+    },
+    {
+      "t": "MTEB: Massive Text Embedding Benchmark",
+      "u": "https://arxiv.org/abs/2210.07316",
+      "d": "向量模型选型的统一评测基准",
+      "y": 2022
+    },
+    {
+      "t": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "u": "https://arxiv.org/abs/2306.05685",
+      "d": "LLM 评审可靠性分析与评测方法",
+      "y": 2023
+    },
+    {
+      "t": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "u": "https://arxiv.org/abs/2310.06770",
+      "d": "真实仓库任务基准，Agent 能力标尺",
+      "y": 2023
+    },
+    {
+      "t": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+      "u": "https://arxiv.org/abs/2306.00978",
+      "d": "激活感知量化，私有化显存优化",
+      "y": 2023
+    }
+  ]
+}

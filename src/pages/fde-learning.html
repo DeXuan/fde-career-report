@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-theme-mode="light">
+<head><meta charset="UTF-8">
+<script>/* FDE 报告固定浅色主题，避免站点 v2darkfix 改写配色 */(function(){try{var d=document.documentElement;d.setAttribute("data-theme","light");d.setAttribute("data-theme-mode","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FDE 面试题库与学习资源 · 第 4 篇</title>
+<style>
+  :root{
+    --ink:#12111a;--ink2:#1f1e2b;--ink3:#33313f;
+    --paper:#f7f5f2;--card:#fffefb;
+    --line:#e6e1db;--line2:#d6d0c8;
+    --muted:#6b6676;--muted2:#8d8898;
+    --pri:#6f4ea1;--pri2:#8b68bd;--pri-l:#ede6f6;--pri-b:#dacdec;
+    --ok:#1f7a4d;--ok-l:#dff2e6;--ok-b:#bfe3cd;
+    --warn:#a8761f;--warn-l:#faf0d9;--warn-b:#ecd9ae;
+    --bad:#b0452f;--bad-l:#f8e3dc;
+    --r:13px;--sh:0 1px 2px rgba(18,17,26,.04),0 8px 26px rgba(18,17,26,.05);
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+    --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;overflow-x:hidden}
+  ::selection{background:var(--pri);color:#fff}
+  #pg{position:fixed;top:0;left:0;height:2px;width:0;background:var(--pri);z-index:99;transition:width .1s linear}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:90;background:rgba(247,245,242,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
+  nav.on{border-bottom-color:var(--line);box-shadow:0 4px 18px rgba(18,17,26,.05)}
+  .ni{max-width:1200px;margin:0 auto;padding:0 26px;height:58px;display:flex;align-items:center;gap:18px;min-width:0}
+  .brand{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:700;white-space:nowrap;flex-shrink:0}
+  .bm{width:21px;height:21px;border-radius:5px;background:var(--pri);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:9px;font-weight:700}
+  .nl{display:flex;gap:1px;overflow:auto;scrollbar-width:none;flex:1;justify-content:flex-end;min-width:0}
+  .nl::-webkit-scrollbar{display:none}
+  .nl a{font-size:12.5px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:6px;white-space:nowrap;transition:.2s}
+  .nl a:hover{color:var(--ink);background:rgba(18,17,26,.05)}
+  .nl a.act{color:var(--pri);background:var(--pri-l);font-weight:600}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 26px}
+
+  /* 系列导航 */
+  .series-bar{position:fixed;top:58px;left:0;right:0;z-index:89;background:rgba(18,17,26,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .series-inner{max-width:1200px;margin:0 auto;padding:0 26px;height:38px;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}
+  .series-inner::-webkit-scrollbar{display:none}
+  .series-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#5d5868;white-space:nowrap;flex-shrink:0}
+  .series-step{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#9a95a6;padding:5px 11px;border-radius:6px;white-space:nowrap;transition:.2s;flex-shrink:0;font-size:11.5px}
+  .series-step:hover{background:rgba(255,255,255,.08);color:#efecf3}
+  .series-step.on{background:rgba(196,168,230,.18);color:#c4a8e6;font-weight:600}
+  .series-num{font-family:var(--mono);font-size:9px;width:16px;height:16px;border-radius:4px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-weight:700}
+  .series-step.on .series-num{background:#c4a8e6;color:#12111a}
+  .series-arrow{color:#3f3b47;font-size:10px;flex-shrink:0}
+  .series-tag{margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:#5d5868;white-space:nowrap;padding-left:14px;flex-shrink:0}
+
+  header{background:linear-gradient(160deg,#12111a,#221d33 58%,#2e2640);color:#efecf3;padding:150px 0 52px;position:relative;overflow:hidden}
+  header::before{content:"";position:absolute;right:-120px;top:-80px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(139,104,189,.26),transparent 68%);pointer-events:none}
+  header::after{content:"";position:absolute;left:-80px;bottom:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(31,122,77,.16),transparent 70%);pointer-events:none}
+  .hero{position:relative;z-index:1}
+  .kick{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;color:#c4a8e6;border:1px solid rgba(196,168,230,.28);background:rgba(196,168,230,.07);padding:6px 13px;border-radius:99px;margin-bottom:22px}
+  .kick i{width:5px;height:5px;border-radius:50%;background:#c4a8e6;animation:pul 2.6s infinite}
+  @keyframes pul{0%,100%{opacity:1}50%{opacity:.2}}
+  h1{font-family:var(--serif);font-size:clamp(32px,4.8vw,54px);font-weight:700;line-height:1.15;letter-spacing:-.015em;margin-bottom:18px}
+  h1 em{font-style:normal;color:#c4a8e6}
+  .sub{max-width:740px;font-size:15px;color:#a8a2b4;line-height:1.9}
+  .sub b{color:#efecf3;font-weight:600}
+  .hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .chip{font-size:11.5px;color:#a8a2b4;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);padding:6px 12px;border-radius:7px}
+  .chip b{color:#c4a8e6;font-family:var(--mono)}
+
+  section{padding:70px 0;scroll-margin-top:96px}
+  section:nth-of-type(even){background:var(--card)}
+  .sh{display:flex;align-items:flex-start;gap:18px;margin-bottom:34px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .sn{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--pri);letter-spacing:.08em;padding-top:9px;min-width:30px}
+  h2{font-family:var(--serif);font-size:clamp(24px,3vw,32px);font-weight:700;line-height:1.25;letter-spacing:-.01em}
+  .sd{color:var(--muted);font-size:13.5px;margin-top:7px;max-width:800px}
+  .stag{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted2);text-transform:uppercase;padding-top:11px;white-space:nowrap}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+  .cp{padding:26px 28px}
+
+  /* 题库筛选 */
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+  .fl{font-family:var(--sans);font-size:12px;padding:6px 14px;border-radius:99px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;transition:.16s;font-weight:500}
+  .fl:hover{border-color:var(--ink);color:var(--ink)}
+  .fl.on{background:var(--pri);border-color:var(--pri);color:#fff}
+  .fl b{font-family:var(--mono);font-size:10px;opacity:.7;margin-left:4px}
+
+  /* 题目卡 */
+  .q{border:1px solid var(--line);border-radius:11px;background:var(--card);margin-bottom:10px;overflow:hidden;transition:.2s}
+  .q:hover{border-color:var(--line2)}
+  .q.open{border-color:var(--pri-b);box-shadow:0 8px 24px rgba(111,78,161,.08)}
+  .q-h{display:grid;grid-template-columns:34px 1fr 22px;gap:12px;align-items:start;padding:16px 18px;cursor:pointer}
+  .q-no{font-family:var(--mono);font-size:10px;color:var(--pri);background:var(--pri-l);border-radius:5px;height:20px;display:grid;place-items:center;font-weight:700;margin-top:2px}
+  .q-t{font-size:13.5px;font-weight:600;line-height:1.6;color:var(--ink)}
+  .q-x{font-family:var(--mono);font-size:15px;color:var(--muted2);text-align:center;transition:.3s;line-height:1.2}
+  .q.open .q-x{transform:rotate(45deg);color:var(--pri)}
+  .q-b{max-height:0;overflow:hidden;transition:max-height .38s ease}
+  .q.open .q-b{max-height:700px}
+  .q-in{padding:0 18px 18px 64px}
+  .q-k{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--pri);background:var(--pri-l);padding:2px 7px;border-radius:4px;margin-bottom:8px}
+  .q-a{font-size:12.5px;color:var(--muted);line-height:1.9}
+  .q-a b{color:var(--ink2);font-weight:600}
+  .q-a ol{margin:6px 0 0 18px}
+  .q-a li{margin-bottom:4px}
+
+  /* 题库工具条 */
+  .qtools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .qtools .filters{margin-bottom:0}
+  .qactions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .qsearch{font-family:var(--sans);font-size:12px;padding:7px 13px;border-radius:99px;border:1px solid var(--line2);background:#fff;color:var(--ink);outline:none;width:190px;transition:.18s}
+  .qsearch:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(111,78,161,.10)}
+  .qsearch::placeholder{color:var(--muted2)}
+  .qstats{font-size:11px;color:var(--muted2);font-family:var(--mono);margin-bottom:14px;letter-spacing:.03em}
+  .qstats b{color:var(--pri);font-weight:700}
+
+  /* 难度与标记 */
+  .q-diff{display:inline-block;font-family:var(--mono);font-size:8.5px;padding:2px 6px;border-radius:4px;margin-right:7px;vertical-align:1px;letter-spacing:.04em}
+  .d-basic{background:var(--ok-l);color:#155c39}
+  .d-mid{background:var(--warn-l);color:#7d5817}
+  .d-high{background:var(--bad-l);color:#8a3524}
+  .q-flag{font-size:13px;line-height:1;cursor:pointer;padding:3px 4px;border-radius:5px;color:#cfc9d6;transition:.18s;user-select:none}
+  .q-flag:hover{background:var(--pri-l);color:var(--pri)}
+  .q.is-weak .q-flag{color:var(--pri)}
+  .q.is-weak{border-color:var(--pri-b);background:#fdfbff}
+  .q-fups{margin-top:10px;padding:10px 13px;background:var(--pri-l);border-radius:8px;font-size:11.5px;color:#4d3577;line-height:1.8}
+  .q-fups b{display:block;font-size:10px;font-family:var(--mono);letter-spacing:.08em;margin-bottom:4px;opacity:.75}
+  .q-fups li{margin-left:16px;margin-top:2px}
+  .q-num{color:var(--muted2);font-weight:400;font-family:var(--mono);font-size:10px}
+
+
+  /* 动手项目 */
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .proj{border:1px solid var(--line);border-radius:11px;background:var(--card);padding:18px 20px;transition:.2s}
+  .proj:hover{border-color:var(--pri-b);box-shadow:0 8px 24px rgba(111,78,161,.08)}
+  .proj-h{display:flex;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+  .proj-no{font-family:var(--mono);font-size:9px;font-weight:700;color:#fff;background:var(--pri);padding:2px 6px;border-radius:4px}
+  .proj-h h4{font-size:13.5px;font-weight:700;flex:1;min-width:0}
+  .proj-dur{font-family:var(--mono);font-size:9.5px;color:var(--muted2)}
+  .proj-goal{font-size:11.5px;color:var(--muted);line-height:1.75;margin-bottom:9px}
+  .proj-out{margin:0 0 10px 15px;font-size:11.5px;color:var(--ink2);line-height:1.8}
+  .proj-out li{margin-bottom:2px}
+  .proj-stack{font-family:var(--mono);font-size:9.5px;color:var(--pri);background:var(--pri-l);padding:4px 8px;border-radius:5px;display:inline-block}
+
+  /* 工具链 */
+  .tool-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .tool{border:1px solid var(--line);border-radius:9px;padding:13px 15px;background:#faf9f6}
+  .tool h5{font-size:11.5px;font-weight:700;margin-bottom:7px;color:var(--pri)}
+  .tool-items{display:flex;flex-wrap:wrap;gap:5px}
+  .tool-items span{font-size:10.5px;color:var(--ink2);background:#fff;border:1px solid var(--line);padding:2px 7px;border-radius:4px}
+
+  /* 计划切换 */
+  .ptabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .ptab{font-family:var(--sans);font-size:12.5px;font-weight:600;padding:9px 18px;border-radius:9px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;transition:.18s;display:flex;align-items:center;gap:8px}
+  .ptab span{font-family:var(--mono);font-size:9.5px;font-weight:400;opacity:.7}
+  .ptab:hover{border-color:var(--pri);color:var(--pri)}
+  .ptab.on{background:var(--pri);border-color:var(--pri);color:#fff}
+  .ptab.on span{opacity:.85}
+  .pv{font-size:12px;color:var(--muted);line-height:1.8;padding:12px 16px;background:var(--pri-l);border-radius:9px;margin-bottom:18px}
+  .pv b{color:#4d3577}
+
+  /* 计划周条目补充 */
+  .wk-meta{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-size:11px;color:var(--muted);line-height:1.75}
+  .wk-meta b{color:var(--pri);font-weight:600;margin-right:3px}
+  .wk-out{display:block;margin-bottom:3px}
+  .wk-ref{display:block;color:var(--muted2);font-size:10.5px}
+  .wk-ref b{color:var(--muted)}
+
+  /* 笔试题 */
+  .ex{display:grid;gap:12px}
+  .ex-item{border:1px solid var(--line);border-radius:11px;background:var(--card);padding:18px 20px}
+  .ex-q{font-size:13px;font-weight:600;line-height:1.65;margin-bottom:10px}
+  .ex-q span{font-family:var(--mono);font-size:10px;color:var(--pri);margin-right:7px}
+  .opts{display:grid;gap:6px;margin-bottom:10px}
+  .opt{font-size:12px;color:var(--muted);padding:6px 10px;border-radius:6px;background:#faf9f6;border:1px solid #f0ede7}
+  .opt.right{background:var(--ok-l);border-color:var(--ok-b);color:#155c39;font-weight:600}
+  .reveal{font-size:11.5px;color:var(--pri);cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:5px}
+  .reveal:hover{text-decoration:underline}
+  .ans{display:none;margin-top:9px;padding:11px 14px;background:#f8f6f1;border-radius:8px;border-left:2px solid var(--pri);font-size:12px;color:var(--muted);line-height:1.8}
+  .ans.show{display:block}
+  .ans b{color:var(--ink2)}
+
+  /* 资源卡片 */
+  .res-group{margin-bottom:26px}
+  .res-group h3{font-size:13px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+  .res-group h3 i{width:22px;height:22px;border-radius:6px;background:var(--pri-l);color:var(--pri);display:grid;place-items:center;font-family:var(--mono);font-size:10px;font-style:normal;font-weight:700}
+  .res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .res{display:block;text-decoration:none;color:inherit;padding:14px 16px;border:1px solid var(--line);border-radius:9px;background:var(--card);transition:.2s}
+  .res:hover{border-color:var(--pri-b);box-shadow:0 6px 18px rgba(111,78,161,.09);transform:translateY(-1px)}
+  .res-t{font-size:12.5px;font-weight:600;margin-bottom:3px;display:flex;align-items:center;gap:6px}
+  .res-t::after{content:"↗";font-size:10px;color:var(--muted2)}
+  .res-d{font-size:11px;color:var(--muted);line-height:1.65}
+  .res-u{font-family:var(--mono);font-size:9.5px;color:var(--pri);opacity:.75;margin-top:5px;word-break:break-all}
+
+  /* 书单 */
+  .books{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .book{padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+  .book-t{font-size:13px;font-weight:700;line-height:1.5;margin-bottom:4px}
+  .book-a{font-size:11px;color:var(--muted2);margin-bottom:7px}
+  .book-d{font-size:11.5px;color:var(--muted);line-height:1.75}
+
+  /* 认证 */
+  .cert{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .cert-item{padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:var(--card);position:relative;overflow:hidden}
+  .cert-item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--pri)}
+  .cert-item:nth-child(2)::before{background:#0d7ea8}
+  .cert-item:nth-child(3)::before{background:#1f7a4d}
+  .cert-item:nth-child(4)::before{background:var(--warn)}
+  .cert-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .cert-h h4{font-size:13px;font-weight:700}
+  .cert-tag{font-family:var(--mono);font-size:9px;padding:2px 6px;border-radius:4px;background:var(--pri-l);color:var(--pri)}
+  .cert-d{font-size:11.5px;color:var(--muted);line-height:1.75}
+
+  /* 计划 */
+  .plan{display:grid;gap:0}
+  .wk{display:grid;grid-template-columns:74px 1fr;gap:0}
+  .wk-rail{position:relative;padding-top:3px}
+  .wk-rail::before{content:"";position:absolute;left:15px;top:26px;bottom:-6px;width:1px;background:var(--line2)}
+  .wk:last-child .wk-rail::before{display:none}
+  .wk-dot{width:31px;height:31px;border-radius:50%;background:var(--card);border:1.5px solid var(--pri);color:var(--pri);display:grid;place-items:center;font-family:var(--mono);font-size:10px;font-weight:700;position:relative;z-index:1}
+  .wk.done .wk-dot{background:var(--pri);color:#fff}
+  .wk-body{padding:0 0 26px 14px}
+  .wk-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+  .wk-head h4{font-size:14px;font-weight:700}
+  .wk-tag{font-family:var(--mono);font-size:9.5px;color:var(--pri);background:var(--pri-l);padding:2px 7px;border-radius:4px}
+  .wk-p{font-size:12px;color:var(--muted);line-height:1.75;margin-bottom:8px}
+  .tick{display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer;user-select:none}
+  .tick input{position:absolute;opacity:0;pointer-events:none}
+  .tbox{width:14px;height:14px;border:1.5px solid var(--line2);border-radius:3.5px;flex-shrink:0;margin-top:5px;display:grid;place-items:center;background:#fff;transition:.17s}
+  .tbox::after{content:"";width:6px;height:3.5px;border-left:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(-45deg) scale(.5);opacity:0;transition:.17s;margin-top:-2px}
+  .tick input:checked+.tbox{background:var(--pri);border-color:var(--pri)}
+  .tick input:checked+.tbox::after{opacity:1;transform:rotate(-45deg) scale(1)}
+  .tick .tx{font-size:12px;color:var(--ink2);line-height:1.7;transition:.17s}
+  .tick input:checked~.tx{color:var(--muted2);text-decoration:line-through}
+  .rp{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:22px;border-radius:11px;background:var(--ink);color:#fff}
+  .rp-l{font-size:12px;color:#a8a2b4;white-space:nowrap}
+  .rp-t{flex:1;height:5px;background:rgba(255,255,255,.16);border-radius:99px;overflow:hidden}
+  .rp-f{height:100%;width:0;background:linear-gradient(90deg,#c4a8e6,#6f4ea1);border-radius:99px;transition:width .3s}
+  .rp-n{font-family:var(--mono);font-size:11.5px;color:#c4a8e6;white-space:nowrap;font-weight:600}
+
+  .note{margin-top:18px;padding:14px 18px;border-radius:10px;background:#fdfaf6;border:1px solid #ecdfc9;font-size:12px;color:#6b551f;line-height:1.8}
+  .note b{color:var(--warn)}
+
+  footer{background:var(--ink);color:#8d8898;padding:42px 0 36px;font-size:11.5px}
+  .fg{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px}
+  footer h5{color:#efecf3;font-size:11.5px;letter-spacing:.07em;margin-bottom:9px;font-weight:600}
+  footer p{line-height:1.9}
+  .fb{margin-top:28px;padding-top:17px;border-top:1px solid rgba(255,255,255,.09);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;color:#635d6d}
+
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  :focus-visible{outline:2px solid var(--pri);outline-offset:3px;border-radius:4px}
+
+  /* 站点注入层防护 */
+  .v2-toc{display:none!important}
+
+  @media(max-width:1000px){
+    .res-grid,.books,.cert{grid-template-columns:1fr}
+  }
+  @media(max-width:700px){
+    .wrap{padding:0 16px}
+    .ni{padding:0 16px;height:52px}
+    .nl{justify-content:flex-start}
+    .nl a{font-size:11.5px;padding:5px 7px}
+    header{padding:126px 0 40px}
+    section{padding:50px 0}
+    .sh{flex-wrap:wrap;gap:8px;margin-bottom:24px}
+    .stag{display:none}
+    .q-h{grid-template-columns:26px 1fr 18px;gap:8px;padding:13px 14px}
+    .q-in{padding:0 14px 16px 48px}
+    .wk{grid-template-columns:46px 1fr}
+    .wk-body{padding-left:10px}
+    .fg{grid-template-columns:1fr}
+  }
+  @media print{
+    nav,#pg,.series-bar{display:none}
+    header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .rv{opacity:1;transform:none}
+    .q-b{max-height:none!important}
+    section{page-break-inside:avoid}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="pg"></div>
+
+<nav id="nav"><div class="ni">
+  <div class="brand"><span class="bm">STUDY</span>FDE 题库与学习资源</div>
+  <div class="nl">
+    <a href="#interview">面试题库</a>
+    <a href="#exam">笔试题</a>
+    <a href="#sites">学习网站</a>
+    <a href="#books">书单与论文</a>
+    <a href="#projects">动手项目</a>
+    <a href="#cert">认证路径</a>
+    <a href="#plan">学习计划</a>
+  </div>
+</div></nav>
+
+<!-- 报告系列导航 -->
+<div class="series-bar">
+  <div class="series-inner">
+    <span class="series-label">REPORT SERIES</span>
+    <a href="index.html" class="series-step"><span class="series-num">01</span>四城全景报告</a>
+    <span class="series-arrow">→</span>
+    <a href="shanghai-fde.html" class="series-step"><span class="series-num">02</span>上海岗位深度地图</a>
+    <span class="series-arrow">→</span>
+    <a href="shanghai-fde-match.html" class="series-step"><span class="series-num">03</span>岗位匹配度诊断</a>
+    <span class="series-arrow">→</span>
+    <a href="fde-learning.html" class="series-step on"><span class="series-num">04</span>题库与学习资源</a>
+    <span class="series-tag">实战篇 · 备考 <span style="color:#5d5868"> · 更新 <b id="data-updated" style="color:#c4a8e6;font-weight:600">2026-12-02</b></span></span>
+  </div>
+</div>
+
+<header><div class="wrap hero">
+  <div class="kick"><i></i>INTERVIEW BANK · EXAM · RESOURCES · 2026.12</div>
+  <h1>FDE 面试题库<br>与<em>学习资源地图</em></h1>
+  <p class="sub">
+    前面三篇讲的是<b>市场、岗位和你的匹配度</b>；这一篇解决<b>怎么准备</b>。
+    118 道面试题（含难度、答题框架与面试官追问）、18 道笔试题、按类整理的<b>官方文档与课程</b>、书单论文，以及 8 周 / 4 周双版本学习计划。
+  </p>
+  <div class="hero-meta">
+    <span class="chip">面试题 <b>118</b> 道</span>
+    <span class="chip">笔试题 <b>18</b> 道</span>
+    <span class="chip">资源 <b>20+</b> 个</span>
+    <span class="chip">计划 <b>8+4</b> 周</span>
+  </div>
+</div></header>
+
+<main>
+
+<!-- 01 面试题库 -->
+<section id="interview">
+  <div class="wrap">
+    <div class="sh rv"><div class="sn">01</div>
+      <div><h2>面试题库：118 道，按考点分类</h2>
+      <p class="sd">FDE 面试很少考八股，考的是「你交付过什么、遇到什么坑、怎么解决」。每题标了<b>难度</b>（基础/进阶/高阶），给出<b>考点</b>与<b>答题框架</b>，关键题还列了面试官<b>可能的追问</b>。<b>其中 20 道是实战题</b>——故障排查、现场决策、代码审查，最接近真实面试的临场感。点击 ☆ 可标记不熟，配合搜索与随机抽题做自测。</p></div>
+      <div class="stag">Interview Bank</div>
+    </div>
+
+    <div class="qtools rv">
+      <div class="filters" id="qFilters">
+        <button class="fl on" data-cat="all">全部 <b id="qCount">0</b></button>
+        <button class="fl" data-cat="basics">基础原理</button>
+        <button class="fl" data-cat="rag">RAG 工程</button>
+        <button class="fl" data-cat="agent">Agent / MCP</button>
+        <button class="fl" data-cat="infra">推理部署</button>
+        <button class="fl" data-cat="deliver">私有化交付</button>
+        <button class="fl" data-cat="code">编码数据</button>
+        <button class="fl" data-cat="behavior">行为</button>
+        <button class="fl" data-cat="incident">故障排查</button>
+        <button class="fl" data-cat="scenario">场景判断</button>
+        <button class="fl" data-cat="codereview">代码审查</button>
+      </div>
+      <div class="qactions">
+        <input id="qSearch" class="qsearch" type="search" placeholder="搜索题目或答案关键词…" aria-label="搜索题目">
+        <button id="qWeak" class="fl" title="只看标记为不熟的题">只看不熟</button>
+        <button id="qRandom" class="fl" title="随机抽一道题">随机抽一题</button>
+      </div>
+    </div>
+    <div class="qstats" id="qStats"></div>
+
+    <div id="qList"></div>
+
+    <div class="note rv">
+      <b>使用建议</b>　不要背答案。每道题先自己讲 60 秒，再对照框架补缺口；把讲不顺的那几道单独记下来，面试前一天只看这些。真正拉开差距的是你能不能说清<b>「当时为什么这么选」</b>。
+    </div>
+  </div>
+</section>
+
+<!-- 02 笔试题 -->
+<section id="exam">
+  <div class="wrap">
+    <div class="sh rv"><div class="sn">02</div>
+      <div><h2>笔试题：10 选择 + 5 简答 + 3 设计</h2>
+      <p class="sd">选择题点「查看答案」自查；简答与设计题给的是<b>得分点</b>，不是标准答案——面试官看的是结构，不是背诵。</p></div>
+      <div class="stag">Written Test</div>
+    </div>
+
+    <div class="card cp rv">
+      <div style="font-size:13px;font-weight:700;margin-bottom:14px;color:var(--pri)">一、单项选择题（10 题）</div>
+      <div class="ex" id="mcqList"></div>
+    </div>
+
+    <div class="card cp rv" style="margin-top:16px">
+      <div style="font-size:13px;font-weight:700;margin-bottom:14px;color:var(--pri)">二、简答题（5 题）</div>
+      <div class="ex" id="shortList"></div>
+    </div>
+
+    <div class="card cp rv" style="margin-top:16px">
+      <div style="font-size:13px;font-weight:700;margin-bottom:14px;color:var(--pri)">三、系统设计题（3 题）</div>
+      <div class="ex" id="designList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 学习网站 -->
+<section id="sites">
+  <div class="wrap">
+    <div class="sh rv"><div class="sn">03</div>
+      <div><h2>学习网站：按用途分四组</h2>
+      <p class="sd">只放官方文档和高信噪比的课程/社区。文档类优先读原文，别只看二手教程。</p></div>
+      <div class="stag">Where to Learn</div>
+    </div>
+
+    <div class="card cp rv">
+      <div class="res-group">
+        <h3><i>01</i>官方文档 · 必读</h3>
+        <div class="res-grid">
+          <a class="res" href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener">
+            <div class="res-t">LangGraph 文档</div>
+            <div class="res-d">多 Agent 编排的生产级框架，重点看 StateGraph、Checkpointer、Human-in-the-loop</div>
+            <div class="res-u">langchain-ai.github.io/langgraph</div>
+          </a>
+          <a class="res" href="https://docs.llamaindex.ai/" target="_blank" rel="noopener">
+            <div class="res-t">LlamaIndex 文档</div>
+            <div class="res-d">RAG 全链路最完整的框架文档：解析、切分、索引、检索、重排</div>
+            <div class="res-u">docs.llamaindex.ai</div>
+          </a>
+          <a class="res" href="https://docs.vllm.ai/" target="_blank" rel="noopener">
+            <div class="res-t">vLLM 文档</div>
+            <div class="res-d">推理部署首选引擎，重点看 PagedAttention、量化、张量并行与压测参数</div>
+            <div class="res-u">docs.vllm.ai</div>
+          </a>
+          <a class="res" href="https://docs.ragas.io/" target="_blank" rel="noopener">
+            <div class="res-t">RAGAS 文档</div>
+            <div class="res-d">RAG 评测标准库：忠实度、答案相关性、上下文召回率怎么算</div>
+            <div class="res-u">docs.ragas.io</div>
+          </a>
+          <a class="res" href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">
+            <div class="res-t">MCP 协议规范</div>
+            <div class="res-d">Model Context Protocol，工具接入的事实标准，JD 里出现频率极高</div>
+            <div class="res-u">modelcontextprotocol.io</div>
+          </a>
+          <a class="res" href="https://milvus.io/docs" target="_blank" rel="noopener">
+            <div class="res-t">Milvus 文档</div>
+            <div class="res-d">向量库选型之一，重点看索引类型（HNSW/IVF）与集群部署</div>
+            <div class="res-u">milvus.io/docs</div>
+          </a>
+          <a class="res" href="https://support.huaweicloud.com/modelarts/" target="_blank" rel="noopener">
+            <div class="res-t">华为云 ModelArts</div>
+            <div class="res-d">与你华为云背景衔接：模型训练、推理部署、边缘下发</div>
+            <div class="res-u">support.huaweicloud.com/modelarts</div>
+          </a>
+          <a class="res" href="https://www.hiascend.com/document" target="_blank" rel="noopener">
+            <div class="res-t">昇腾 CANN / MindIE</div>
+            <div class="res-d">信创私有化交付的核心：910B 推理适配、算子、模型迁移</div>
+            <div class="res-u">hiascend.com/document</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="res-group">
+        <h3><i>02</i>课程 · 系统补齐理论</h3>
+        <div class="res-grid">
+          <a class="res" href="https://www.deeplearning.ai/short-courses/" target="_blank" rel="noopener">
+            <div class="res-t">DeepLearning.AI 短课</div>
+            <div class="res-d">吴恩达团队，RAG、Agent、评估、LangChain 都有 1–2 小时的短课</div>
+            <div class="res-u">deeplearning.ai/short-courses</div>
+          </a>
+          <a class="res" href="https://huggingface.co/learn" target="_blank" rel="noopener">
+            <div class="res-t">Hugging Face Learn</div>
+            <div class="res-d">LLM Course / Agents Course，含代码与 Notebook，免费</div>
+            <div class="res-u">huggingface.co/learn</div>
+          </a>
+          <a class="res" href="https://github.com/microsoft/generative-ai-for-beginners" target="_blank" rel="noopener">
+            <div class="res-t">Generative AI for Beginners</div>
+            <div class="res-d">微软 21 课，从 Prompt 到 RAG 再到 Agent，中文版齐全</div>
+            <div class="res-u">github.com/microsoft/generative-ai-for-beginners</div>
+          </a>
+          <a class="res" href="https://github.com/datawhalechina/self-llm" target="_blank" rel="noopener">
+            <div class="res-t">Self-LLM 开源大模型食用指南</div>
+            <div class="res-d">Datawhale，手把手做模型部署、微调、量化，中文最实用</div>
+            <div class="res-u">github.com/datawhalechina/self-llm</div>
+          </a>
+          <a class="res" href="https://github.com/langchain-ai/rag-from-scratch" target="_blank" rel="noopener">
+            <div class="res-t">RAG from Scratch</div>
+            <div class="res-d">LangChain 官方系列，从零实现检索、重排、多跳、评测</div>
+            <div class="res-u">github.com/langchain-ai/rag-from-scratch</div>
+          </a>
+          <a class="res" href="https://github.com/openai/openai-cookbook" target="_blank" rel="noopener">
+            <div class="res-t">OpenAI Cookbook</div>
+            <div class="res-d">工程实践合集：函数调用、结构化输出、评测、成本控制</div>
+            <div class="res-u">github.com/openai/openai-cookbook</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="res-group">
+        <h3><i>03</i>社区与资讯 · 保持信息更新</h3>
+        <div class="res-grid">
+          <a class="res" href="https://www.promptingguide.ai/" target="_blank" rel="noopener">
+            <div class="res-t">Prompt Engineering Guide</div>
+            <div class="res-d">提示工程系统指南，含 Agent、RAG、CoT 等章节，有中文版</div>
+            <div class="res-u">promptingguide.ai</div>
+          </a>
+          <a class="res" href="https://github.com/Hannibal046/Awesome-LLM" target="_blank" rel="noopener">
+            <div class="res-t">Awesome-LLM</div>
+            <div class="res-d">大模型资源总索引：论文、框架、模型、工具一网打尽</div>
+            <div class="res-u">github.com/Hannibal046/Awesome-LLM</div>
+          </a>
+          <a class="res" href="https://www.jiqizhixin.com/" target="_blank" rel="noopener">
+            <div class="res-t">机器之心</div>
+            <div class="res-d">国内 AI 行业资讯与技术解读，适合保持行业敏感度</div>
+            <div class="res-u">jiqizhixin.com</div>
+          </a>
+          <a class="res" href="https://www.qbitai.com/" target="_blank" rel="noopener">
+            <div class="res-t">量子位</div>
+            <div class="res-d">偏产品与落地视角，能看到企业级 AI 项目的真实案例</div>
+            <div class="res-u">qbitai.com</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="res-group" style="margin-bottom:0">
+        <h3><i>04</i>刷题与面试社区</h3>
+        <div class="res-grid">
+          <a class="res" href="https://leetcode.cn/" target="_blank" rel="noopener">
+            <div class="res-t">LeetCode 力扣</div>
+            <div class="res-d">算法手撕：数组、字符串、二叉树、动态规划，中等难度为主</div>
+            <div class="res-u">leetcode.cn</div>
+          </a>
+          <a class="res" href="https://www.nowcoder.com/" target="_blank" rel="noopener">
+            <div class="res-t">牛客网</div>
+            <div class="res-d">国内面经与笔试真题，搜公司名能查到真实面试流程</div>
+            <div class="res-u">nowcoder.com</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 书单与论文 -->
+<section id="books">
+  <div class="wrap">
+    <div class="sh rv"><div class="sn">04</div>
+      <div><h2>书单与论文：只挑真正用得上的</h2>
+      <p class="sd">书用来建立体系，论文用来理解原理。不必读完，但 RAG 那三篇一定要看过。</p></div>
+      <div class="stag">Reading List</div>
+    </div>
+
+    <div class="card cp rv">
+      <div style="font-size:13px;font-weight:700;margin-bottom:14px;color:var(--pri)">四本书</div>
+      <div class="books">
+        <div class="book">
+          <div class="book-t">《大规模语言模型：从理论到实践》</div>
+          <div class="book-a">张奇、桂韬、郑锐、黄萱菁 · 复旦 · 2023</div>
+          <div class="book-d">中文里体系最完整的一本：预训练、微调、RLHF、推理部署都讲到。适合补理论基础。</div>
+        </div>
+        <div class="book">
+          <div class="book-t">AI Engineering</div>
+          <div class="book-a">Chip Huyen · 2025</div>
+          <div class="book-d">讲的是「怎么把基础模型做成产品」：评估、RAG、Agent、推理优化、成本。FDE 视角非常对口。</div>
+        </div>
+        <div class="book">
+          <div class="book-t">Designing Machine Learning Systems</div>
+          <div class="book-a">Chip Huyen · 2022</div>
+          <div class="book-d">ML 系统设计的经典：数据、特征、部署、监控、迭代。做私有化交付必读。</div>
+        </div>
+        <div class="book">
+          <div class="book-t">《大模型应用开发极简入门》</div>
+          <div class="book-a">O'Reilly 中文版</div>
+          <div class="book-d">薄，适合快速建立工程直觉；配合官方文档实操，不要只读。</div>
+        </div>
+      </div>
+
+      <div style="font-size:13px;font-weight:700;margin:24px 0 14px;color:var(--pri)">八篇必看论文（按优先级）</div>
+      <div class="ex">
+        <div class="ex-item">
+          <div class="ex-q"><span>01</span>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</div>
+          <div class="ans show" style="display:block">RAG 的原始论文（Lewis et al., 2020）。理解「检索器 + 生成器」联合训练的原始动机。<a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener" style="color:var(--pri)">arxiv:2005.11401</a></div>
+        </div>
+        <div class="ex-item">
+          <div class="ex-q"><span>02</span>Retrieval-Augmented Generation for Large Language Models: A Survey</div>
+          <div class="ans show" style="display:block">RAG 综述（Gao et al., 2023）。把 Naive / Advanced / Modular RAG 三代讲清楚，面试讲架构时可直接借用。<a href="https://arxiv.org/abs/2312.10997" target="_blank" rel="noopener" style="color:var(--pri)">arxiv:2312.10997</a></div>
+        </div>
+        <div class="ex-item">
+          <div class="ex-q"><span>03</span>ReAct: Synergizing Reasoning and Acting in Language Models</div>
+          <div class="ans show" style="display:block">Agent 的经典范式：Thought → Action → Observation 循环。所有 Agent 框架的底层都绕不开它。<a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener" style="color:var(--pri)">arxiv:2210.03629</a></div>
+        </div>
+        <div class="ex-item">
+          <div class="ex-q"><span>04</span>Lost in the Middle: How Language Models Use Long Contexts</div>
+          <div class="ans show" style="display:block">解释「为什么塞更多上下文反而更差」——长上下文中间位置的信息会被忽略。这是 RAG 需要重排的理论依据。<a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener" style="color:var(--pri)">arxiv:2307.03172</a></div>
+        </div>
+        <div class="ex-item">
+          <div class="ex-q"><span>05</span>Self-RAG: Learning to Retrieve, Generate, and Critique</div>
+          <div class="ans show" style="display:block">让模型自己决定「要不要检索、检索结果可不可信」。适合回答「怎么减少无效检索」。<a href="https://arxiv.org/abs/2310.11511" target="_blank" rel="noopener" style="color:var(--pri)">arxiv:2310.11511</a></div>
+        </div>
+        <div class="ex-item">
+          <div class="ex-q"><span>06</span>Toolformer: Language Models Can Teach Themselves to Use Tools</div>
+          <div class="ans show" style="display:block">工具调用的奠基工作，理解 Function Calling 的来源。<a href="https://arxiv.org/abs/2302.04761" target="_blank" rel="noopener" style="color:var(--pri)">arxiv:2302.04761</a></div>
+        </div>
+        <div class="ex-item">
+          <div class="ex-q"><span>07</span>Chain-of-Thought Prompting Elicits Reasoning in LLMs</div>
+          <div class="ans show" style="display:block">思维链的开山之作，理解为什么复杂任务要先让模型「想一遍」。<a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener" style="color:var(--pri)">arxiv:2201.11903</a></div>
+        </div>
+        <div class="ex-item">
+          <div class="ex-q"><span>08</span>Direct Preference Optimization (DPO)</div>
+          <div class="ans show" style="display:block">理解对齐训练的现代做法。若客户要微调，你需要知道 DPO 与 RLHF 的取舍。<a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener" style="color:var(--pri)">arxiv:2305.18290</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 动手项目 -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sh rv"><div class="sn">05</div>
+      <div><h2>动手项目：六个能拿出去讲的作品</h2>
+      <p class="sd">面试官不看「学过什么」，看「做过什么」。这六个项目按难度递进，每个都有<b>可验收的产出</b>——做完再写进简历，比任何证书都有说服力。</p></div>
+      <div class="stag">Hands-on Projects</div>
+    </div>
+
+    <div class="proj-grid" id="projList"></div>
+
+    <div class="card cp rv" style="margin-top:18px">
+      <div style="font-size:13px;font-weight:700;margin-bottom:14px;color:var(--pri)">本地环境清单：一套能跑通全部项目的工具链</div>
+      <div class="tool-wrap" id="toolList"></div>
+      <div class="note" style="margin-top:14px">
+        <b>建议</b>　先把 P1 和 P3 做完——一个证明你会做 RAG，一个证明你会部署，这两项覆盖了 83% 的 FDE 岗位要求。P4 评测体系是差异化加分项，P5 离线交付是私有化项目的门槛。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 认证 -->
+<section id="cert">
+  <div class="wrap">
+    <div class="sh rv"><div class="sn">06</div>
+      <div><h2>认证路径：哪些值得考</h2>
+      <p class="sd">认证不是必需，但对「跨行业转岗 + 需要背书」的场景有用。以下信息以官方最新考纲为准。</p></div>
+      <div class="stag">Certification</div>
+    </div>
+
+    <div class="cert">
+      <div class="cert-item rv">
+        <div class="cert-h"><h4>华为云 AI 认证</h4><span class="cert-tag">最推荐</span></div>
+        <div class="cert-d">HCIA-AI / HCIE-AI 体系。你有华为云交付背景，这是<b>顺路可拿</b>的背书，且国内政企客户认。重点准备模型部署与行业解决方案部分。</div>
+      </div>
+      <div class="cert-item rv">
+        <div class="cert-h"><h4>阿里云大模型认证</h4><span class="cert-tag">国内认可</span></div>
+        <div class="cert-d">ACP 大模型方向。通义千问生态 + 百炼平台，面试国内 AI 公司时可作为能力佐证。</div>
+      </div>
+      <div class="cert-item rv">
+        <div class="cert-h"><h4>NVIDIA AI 认证</h4><span class="cert-tag">技术向</span></div>
+        <div class="cert-d">NCA / NCP 系列，偏推理优化与 GPU 部署。做推理部署方向能加分，但考试成本较高。</div>
+      </div>
+      <div class="cert-item rv">
+        <div class="cert-h"><h4>AWS ML Specialty</h4><span class="cert-tag">外企/出海</span></div>
+        <div class="cert-d">英文考试，覆盖 ML 全流程。投外企或出海业务岗位时有价值；国内岗位性价比一般。</div>
+      </div>
+    </div>
+
+    <div class="note rv">
+      <b>务实建议</b>　如果时间有限，<b>只考华为云 AI</b>——你的云背景能把它变成「顺路的加分项」，而不是从零开始的新负担。其余认证优先级低于「做出一个能演示的 RAG 项目」。
+    </div>
+  </div>
+</section>
+
+<!-- 06 计划 -->
+<section id="plan">
+  <div class="wrap">
+    <div class="sh rv"><div class="sn">07</div>
+      <div><h2>学习计划：两个版本，按你的时间选</h2>
+      <p class="sd">标准版适合在职、每周 10–12 小时；冲刺版适合脱产或急投，每周 20–24 小时。每周都有<b>验收物</b>，做不出来不要进入下一周。勾选进度按版本分别保存。</p></div>
+      <div class="stag">Study Plan</div>
+    </div>
+
+    <div class="ptabs rv">
+      <button class="ptab on" data-track="std">8 周标准版 <span>每周 10–12 小时</span></button>
+      <button class="ptab" data-track="sprint">4 周冲刺版 <span>每周 20–24 小时</span></button>
+    </div>
+    <div class="pv rv" id="planNote"></div>
+
+    <div class="rp rv"><span class="rp-l">完成进度</span><div class="rp-t"><div class="rp-f" id="rpF"></div></div><span class="rp-n" id="rpN">0 / 0</span></div>
+
+    <div class="card cp rv">
+      <div class="plan" id="planList"></div>
+    </div>
+
+    <div class="note rv">
+      <b>针对你的情况</b>　你有 10 年交付与云背景，<b>W5（推理部署）和 W6（私有化）可以压缩一半时间</b>——K8s、信创、离线交付本来就是你的强项。把省下的时间全部投到 W2（RAG 工程化）和 W3（评测体系），这两块是面试官追问最多、也是你目前最薄弱的地方。
+    </div>
+  </div>
+</section>
+
+<!-- @@RESOURCES_EXTRA@@ -->
+
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><h5>FDE 面试题库与学习资源</h5><p>报告系列第 4 篇。118 道面试题（含实战题型与追问）、18 道笔试题、6 个动手项目、64 条学习资源与双版本学习计划。</p></div>
+    <div><h5>数据与口径</h5><p>题目基于上海 16 份 FDE 岗位 JD 的共性要求归纳；资源链接为官方站点。<br>整理日期：2026-12-02</p></div>
+    <div><h5>说明</h5><p>答案均为答题框架与得分点，非标准答案。认证信息以各厂商官网最新考纲为准。</p></div>
+  </div>
+  <div class="fb"><span>FDE STUDY GUIDE / 2026.12</span><span>单文件 HTML · 零外部依赖</span></div>
+</div></footer>
+
+<script type="application/json" id="fde-study-data">@@LEARNING_DATA@@</script>
+
+<script>
+(function(){
+  var DATA = JSON.parse(document.getElementById("fde-study-data").textContent);
+
+  /* ---------- 面试题渲染 ---------- */
+  var qList = document.getElementById("qList");
+  var qStats = document.getElementById("qStats");
+  var qSearch = document.getElementById("qSearch");
+  var qWeakBtn = document.getElementById("qWeak");
+  var WEAK_KEY = "fde-weak-q-v1";
+  var state = { cat: "all", kw: "", weakOnly: false };
+  var openSet = {};
+
+  DATA.questions.forEach(function(q, i){ q.__id = q.cat + "|" + q.q; q.__idx = i; });
+  document.getElementById("qCount").textContent = DATA.questions.length;
+
+  var weak = {};
+  try {
+    var raw = JSON.parse(localStorage.getItem(WEAK_KEY) || "[]");
+    if (Array.isArray(raw)) raw.forEach(function(id){ weak[id] = 1; });
+  } catch(e){}
+
+  function saveWeak(){
+    try { localStorage.setItem(WEAK_KEY, JSON.stringify(Object.keys(weak))); } catch(e){}
+  }
+
+  var CAT_NAME = { basics:"基础原理", rag:"RAG 工程", agent:"Agent / MCP", infra:"推理部署", deliver:"私有化交付", code:"编码与数据", behavior:"行为与项目", incident:"故障排查", scenario:"场景判断", codereview:"代码审查" };
+  var DIFF_CLS = { "基础":"d-basic", "进阶":"d-mid", "高阶":"d-high" };
+
+  function filtered(){
+    var kw = state.kw.trim().toLowerCase();
+    return DATA.questions.filter(function(q){
+      if (state.cat !== "all" && q.cat !== state.cat) return false;
+      if (state.weakOnly && !weak[q.__id]) return false;
+      if (kw && (q.q + q.a + q.k).toLowerCase().indexOf(kw) < 0) return false;
+      return true;
+    });
+  }
+
+  function renderQ(){
+    var items = filtered();
+    var weakN = Object.keys(weak).length;
+    qStats.innerHTML = "当前显示 <b>" + items.length + "</b> 题 · 题库共 <b>" + DATA.questions.length + "</b> 题 · 已标记不熟 <b>" + weakN + "</b> 题";
+
+    if (!items.length){
+      qList.innerHTML = '<div style="padding:32px;text-align:center;color:var(--muted2);font-size:12.5px;border:1px dashed var(--line2);border-radius:10px">没有匹配的题目，换个关键词或分类试试</div>';
+      return;
+    }
+
+    qList.innerHTML = items.map(function(q, i){
+      var dcls = DIFF_CLS[q.d] || "d-mid";
+      var isWeak = !!weak[q.__id];
+      var isOpen = !!openSet[q.__id];
+      var fup = "";
+      if (q.f && q.f.length){
+        fup = '<div class="q-fups"><b>面试官可能追问</b><ul>' + q.f.map(function(x){ return "<li>" + x + "</li>"; }).join("") + '</ul></div>';
+      }
+      return '<div class="q' + (isOpen ? " open" : "") + (isWeak ? " is-weak" : "") + '" id="q-' + q.__idx + '" data-id="' + encodeURIComponent(q.__id) + '">' +
+        '<div class="q-h"><div class="q-no">' + String(i+1).padStart(2,'0') + '</div>' +
+        '<div class="q-t"><span class="q-diff ' + dcls + '">' + q.d + '</span>' + q.q + '</div>' +
+        '<div style="display:flex;align-items:center;gap:2px"><span class="q-flag" title="标记为不熟">' + (isWeak ? "★" : "☆") + '</span><span class="q-x">+</span></div></div>' +
+        '<div class="q-b"><div class="q-in">' +
+        '<div class="q-k">' + q.k + '　<span class="q-num">' + (CAT_NAME[q.cat] || q.cat) + '</span></div>' +
+        '<div class="q-a">' + q.a + '</div>' + fup +
+        '</div></div></div>';
+    }).join("");
+  }
+  renderQ();
+
+  /* 深链：从搜索结果跳转到具体题目 */
+  function openFromHash(){
+    var m = /^#q-(\d+)$/.exec(location.hash || "");
+    if (!m) return;
+    var idx = Number(m[1]);
+    var q = DATA.questions[idx];
+    if (!q) return;
+    state.cat = "all"; state.kw = ""; state.weakOnly = false;
+    qSearch.value = "";
+    document.querySelectorAll("#qFilters .fl").forEach(function(x){
+      x.classList.toggle("on", x.dataset.cat === "all");
+    });
+    qWeakBtn.classList.remove("on");
+    qWeakBtn.style.background = ""; qWeakBtn.style.color = ""; qWeakBtn.style.borderColor = "";
+    openSet[q.__id] = 1;
+    renderQ();
+    var el = qList.querySelector("#q-" + idx);
+    if (el){
+      el.scrollIntoView({ block: "center" });
+      el.style.boxShadow = "0 0 0 3px rgba(111,78,161,.28)";
+      setTimeout(function(){ el.style.boxShadow = ""; }, 1600);
+    }
+  }
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
+
+  qList.addEventListener("click", function(e){
+    var card = e.target.closest(".q");
+    if (!card) return;
+    if (e.target.closest(".q-flag")){
+      var id = decodeURIComponent(card.dataset.id);
+      if (weak[id]) delete weak[id]; else weak[id] = 1;
+      saveWeak();
+      card.classList.toggle("is-weak");
+      var fl = card.querySelector(".q-flag");
+      fl.textContent = card.classList.contains("is-weak") ? "★" : "☆";
+      if (state.weakOnly) renderQ(); else {
+        qStats.innerHTML = qStats.innerHTML.replace(/已标记不熟 <b>\d+<\/b>/, "已标记不熟 <b>" + Object.keys(weak).length + "</b>");
+      }
+      return;
+    }
+    var h = e.target.closest(".q-h");
+    if (h){
+      var cid = decodeURIComponent(card.dataset.id);
+      if (openSet[cid]) delete openSet[cid]; else openSet[cid] = 1;
+      card.classList.toggle("open");
+    }
+  });
+
+  document.querySelectorAll("#qFilters .fl").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll("#qFilters .fl").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      state.cat = b.dataset.cat;
+      renderQ();
+    });
+  });
+
+  qSearch.addEventListener("input", function(){
+    state.kw = qSearch.value;
+    renderQ();
+  });
+
+  qWeakBtn.addEventListener("click", function(){
+    state.weakOnly = !state.weakOnly;
+    qWeakBtn.classList.toggle("on", state.weakOnly);
+    qWeakBtn.style.background = state.weakOnly ? "var(--pri)" : "";
+    qWeakBtn.style.color = state.weakOnly ? "#fff" : "";
+    qWeakBtn.style.borderColor = state.weakOnly ? "var(--pri)" : "";
+    renderQ();
+  });
+
+  document.getElementById("qRandom").addEventListener("click", function(){
+    var items = filtered();
+    if (!items.length) return;
+    var q = items[Math.floor(Math.random() * items.length)];
+    openSet[q.__id] = 1;
+    renderQ();
+    var el = qList.querySelector('[data-id="' + encodeURIComponent(q.__id) + '"]');
+    if (el){
+      el.scrollIntoView({ block: "center" });
+      el.style.transition = "box-shadow .3s";
+      el.style.boxShadow = "0 0 0 3px rgba(111,78,161,.28)";
+      setTimeout(function(){ el.style.boxShadow = ""; }, 1400);
+    }
+  });
+
+  /* ---------- 笔试题渲染 ---------- */
+  var mcq = document.getElementById("mcqList");
+  mcq.innerHTML = DATA.mcq.map(function(m, i){
+    var opts = m.o.map(function(t, j){
+      return '<div class="opt" data-i="' + i + '" data-j="' + j + '">' + "ABCD"[j] + '. ' + t + '</div>';
+    }).join("");
+    return '<div class="ex-item"><div class="ex-q"><span>Q' + (i+1) + '</span>' + m.q + '</div>' +
+      '<div class="opts">' + opts + '</div>' +
+      '<span class="reveal" data-r="' + i + '">查看答案 →</span>' +
+      '<div class="ans" id="ans-' + i + '"><b>答案：' + "ABCD"[m.r] + '</b>　' + m.a + '</div></div>';
+  }).join("");
+
+  mcq.addEventListener("click", function(e){
+    var r = e.target.closest(".reveal");
+    if (!r) return;
+    var i = r.dataset.r;
+    var box = document.getElementById("ans-" + i);
+    box.classList.toggle("show");
+    if (box.classList.contains("show")){
+      document.querySelectorAll('.opt[data-i="' + i + '"]').forEach(function(o){
+        if (Number(o.dataset.j) === DATA.mcq[Number(i)].r) o.classList.add("right");
+      });
+      r.textContent = "收起答案 ←";
+    } else {
+      r.textContent = "查看答案 →";
+    }
+  });
+
+  function renderShort(id, arr, tag){
+    document.getElementById(id).innerHTML = arr.map(function(s, i){
+      return '<div class="ex-item"><div class="ex-q"><span>' + tag + (i+1) + '</span>' + s.q + '</div>' +
+        '<span class="reveal" data-sh="' + id + '-' + i + '">查看得分点 →</span>' +
+        '<div class="ans" id="' + id + '-' + i + '">' + s.a + '</div></div>';
+    }).join("");
+  }
+  renderShort("shortList", DATA.short, "S");
+  renderShort("designList", DATA.design, "D");
+
+  document.addEventListener("click", function(e){
+    var r = e.target.closest('[data-sh]');
+    if (!r) return;
+    var box = document.getElementById(r.dataset.sh);
+    box.classList.toggle("show");
+    r.textContent = box.classList.contains("show") ? "收起得分点 ←" : "查看得分点 →";
+  });
+
+  /* ---------- 动手项目 ---------- */
+  var projList = document.getElementById("projList");
+  var DIFF2 = { "基础":"d-basic", "进阶":"d-mid", "高阶":"d-high" };
+  projList.innerHTML = DATA.projects.map(function(pj){
+    return '<div class="proj">' +
+      '<div class="proj-h"><span class="proj-no">' + pj.no + '</span><h4>' + pj.t + '</h4>' +
+      '<span class="q-diff ' + (DIFF2[pj.d] || 'd-mid') + '" style="margin:0">' + pj.d + '</span>' +
+      '<span class="proj-dur">' + pj.dur + '</span></div>' +
+      '<p class="proj-goal">' + pj.goal + '</p>' +
+      '<ul class="proj-out">' + pj.out.map(function(o){ return "<li>" + o + "</li>"; }).join("") + '</ul>' +
+      '<span class="proj-stack">' + pj.stack + '</span>' +
+      '</div>';
+  }).join("");
+
+  /* ---------- 工具链 ---------- */
+  document.getElementById("toolList").innerHTML = DATA.toolchain.map(function(t){
+    return '<div class="tool"><h5>' + t.c + '</h5><div class="tool-items">' +
+      t.items.map(function(x){ return "<span>" + x + "</span>"; }).join("") + '</div></div>';
+  }).join("");
+
+  /* ---------- 学习计划（双版本） ---------- */
+  var planList = document.getElementById("planList");
+  var planNote = document.getElementById("planNote");
+  var rpF = document.getElementById("rpF");
+  var rpN = document.getElementById("rpN");
+  var track = "std";
+  var boxes = [];
+  var KEY_BASE = "fde-plan-v2-";
+
+  function planKey(){ return KEY_BASE + track; }
+
+  function loadTrack(){
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(planKey()) || "{}") || {}; } catch(e){}
+    boxes.forEach(function(b, i){ b.checked = !!saved[i]; });
+  }
+
+  function saveTrack(){
+    var o = {};
+    boxes.forEach(function(b, i){ if (b.checked) o[i] = 1; });
+    try { localStorage.setItem(planKey(), JSON.stringify(o)); } catch(e){}
+  }
+
+  function updPlan(){
+    if (!boxes.length) return;
+    var d = boxes.filter(function(b){ return b.checked; }).length;
+    rpF.style.width = (d / boxes.length * 100) + "%";
+    rpN.textContent = d + " / " + boxes.length;
+    document.querySelectorAll(".wk").forEach(function(w){
+      var bs = Array.prototype.slice.call(w.querySelectorAll("input"));
+      w.classList.toggle("done", bs.length > 0 && bs.every(function(b){ return b.checked; }));
+    });
+    saveTrack();
+  }
+
+  function renderPlan(){
+    var P = DATA.plans[track];
+    planNote.innerHTML = "<b>" + P.name + "</b>　" + P.note;
+    planList.innerHTML = P.weeks.map(function(w, i){
+      var ticks = w.t.map(function(t, ti){
+        return '<label class="tick"><input type="checkbox" data-k="' + i + '-' + ti + '"><span class="tbox"></span><span class="tx">' + t + '</span></label>';
+      }).join("");
+      return '<div class="wk"><div class="wk-rail"><div class="wk-dot">' + w.w + '</div></div>' +
+        '<div class="wk-body"><div class="wk-head"><h4>' + w.h + '</h4><span class="wk-tag">' + w.w + '</span></div>' +
+        '<p class="wk-p">' + w.p + '</p>' + ticks +
+        '<div class="wk-meta"><span class="wk-out"><b>验收</b>' + w.out + '</span>' +
+        '<span class="wk-ref"><b>对应题</b>' + w.q + '　<b>资源</b>' + w.res + '</span></div>' +
+        '</div></div>';
+    }).join("");
+    boxes = Array.prototype.slice.call(planList.querySelectorAll("input"));
+    loadTrack();
+    updPlan();
+    boxes.forEach(function(b){ b.addEventListener("change", updPlan); });
+  }
+
+  renderPlan();
+
+  document.querySelectorAll(".ptab").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".ptab").forEach(function(x){ x.classList.remove("on"); });
+      btn.classList.add("on");
+      track = btn.dataset.track;
+      renderPlan();
+    });
+  });
+
+  /* ---------- 滚动与入场 ---------- */
+  var nav = document.getElementById("nav"), pg = document.getElementById("pg");
+  var secs = Array.prototype.slice.call(document.querySelectorAll("section[id]"));
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nl a"));
+  function onScroll(){
+    var st = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
+    pg.style.width = (h > 0 ? st / h * 100 : 0) + "%";
+    nav.classList.toggle("on", st > 8);
+    var cur = "";
+    secs.forEach(function(s){ if (s.offsetTop - 110 <= st) cur = s.id; });
+    links.forEach(function(a){ a.classList.toggle("act", a.getAttribute("href") === "#" + cur); });
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, {threshold:.08, rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+  requestAnimationFrame(function(){
+    document.querySelectorAll(".rv").forEach(function(el){
+      if (el.getBoundingClientRect().top < window.innerHeight * .95) el.classList.add("in");
+    });
+  });
+})();
+</script>
+
+<style id="fde-shield">
+/* 站点主题层（v2-theme-layer.css）会改写 h1-h4 与链接颜色，这里恢复本报告配色 */
+html,body{background:#f7f5f2!important}
+header h1{color:#efecf3!important}
+header h1 em{color:#c4a8e6!important}
+.hero-sub,.sub{color:#a8a2b4!important}
+.hero-sub b,.sub b{color:#efecf3!important}
+.nav-links a,.nl a{color:var(--muted)!important}
+.nl a.act{color:var(--pri)!important}
+.series-step{color:#9a95a6!important}
+.series-step.on{color:#c4a8e6!important}
+.series-tag{color:#5d5868!important}
+footer,footer p{color:#8d8898!important}
+footer h5{color:#efecf3!important}
+footer a{color:#c4a8e6!important}
+</style>
+</body>
+</html>
