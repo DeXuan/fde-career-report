@@ -37,7 +37,10 @@
 
 ### 交互
 - **跨页全局搜索**：`Ctrl/⌘ + K` 唤起，175 条索引，支持键盘上下选择
-- **题目深链**：搜索结果直达 `#q-12` 并自动展开
+- **多词 AND 搜索**：空格分词需同时命中，结果带命中摘要与 `<mark>` 高亮
+- **搜索深链**：`?q=MCP` 打开页面即自动搜索，一键复制搜索链接
+- **题目深链**：搜索结果直达 `#q-12` 并自动展开，每题可复制链接
+- **焦点管理**：弹窗内 Tab 循环、Esc 关闭后焦点还原到触发按钮
 - **标记不熟**：☆ 标记后可用「只看不熟」筛选，本地持久化
 - **随机抽题**：自测用
 - **进度保存**：学习计划勾选按版本分别存入 localStorage
@@ -111,7 +114,7 @@ python refresh_fde.py --date-only 2026-12-08
 
 ## 自动化测试
 
-`tests/test_pages.py` 用 Playwright + 内置 HTTP 服务跑 **76 条断言**，覆盖：
+`tests/test_pages.py` 用 Playwright + 内置 HTTP 服务跑 **85 条断言**，覆盖：
 
 | 类别 | 内容 |
 |---|---|
@@ -120,11 +123,11 @@ python refresh_fde.py --date-only 2026-12-08
 | 题库 | 题量、分类数、筛选、搜索、标记、随机抽题、深链 |
 | 计划 | 8 周 / 4 周切换、任务数、进度独立保存 |
 | 无障碍 | 跳转链接、`role/tabindex/aria-expanded`、键盘 Enter 展开 |
-| 搜索 | 浮层开关、结果数量、结果链接格式 |
+| 搜索 | 浮层开关、多词 AND、摘要高亮、`?q=` 深链、复制按钮 |
 
 ```bash
 python tests/test_pages.py
-# TOTAL 76 PASS 76 FAIL 0
+# TOTAL 85 PASS 85 FAIL 0
 ```
 
 ---
@@ -166,16 +169,19 @@ rsync -av --delete deploy/ root@<host>:/var/www/aihot-v2/fde/
 
 ## 参考的开源项目
 
-本项目的交互与工程实践借鉴了以下项目的思路（详见 `docs/oss-references.md`）：
+完整调研（含星标量级、源码实现细节、优先级与工时评估）见 [`docs/oss-references.md`](docs/oss-references.md)。
 
-| 项目 | 借鉴点 |
-|---|---|
-| **docsify** | 无构建的文档站组织方式、hash 路由式深链 |
-| **Pagefind** | 纯前端静态搜索索引：构建期生成、运行时零依赖查询 |
-| **just-the-docs** | 侧边/顶部导航的层级表达与当前页高亮 |
-| **mkdocs-material** | 内容块的卡片化排版、提示框（admonition）层级 |
-| **fuse.js / minisearch** | 轻量模糊匹配的评分思路（前缀命中 > 包含命中 > 关键词命中） |
-| **WAI-ARIA Authoring Practices** | Accordion 模式的 `role=button` + `aria-expanded` + 键盘约定 |
+| 项目 | 借鉴点 | 本项目落地 |
+|---|---|---|
+| [docsify](https://github.com/docsifyjs/docsify) | 按标题层级切搜索索引 | `build.py` 按 `<section><h2>` 生成章节条目 |
+| [just-the-docs](https://github.com/just-the-docs/just-the-docs) | 多词 AND 查询、结果摘要 | `search.js` 分词全命中 + 命中位置截取上下文 |
+| [mkdocs-material](https://github.com/squidfunk/mkdocs-material) | `?q=` 搜索深链 | 打开页面自动搜索，可复制链接 |
+| [VitePress](https://github.com/vuejs/vitepress) | 搜索弹窗焦点管理 | Tab 循环 + Esc 焦点还原 |
+| [Pagefind](https://github.com/Pagefind/pagefind) | 构建期索引、分类过滤思路 | 构建期内联索引，7 类语义标签 |
+| [A11Y Project](https://github.com/a11yproject/a11yproject.com) | 折叠项进度持久化 | 题目「不熟」标记 + 计划勾选 localStorage |
+| [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/) | Accordion 角色与键盘约定 | `role=button` + `aria-expanded` + Enter/Space |
+
+**未采用**：Pagefind / MiniSearch / Fuse.js 的运行时（索引仅 175 条，线性扫描足够；且会破坏 `file://` 离线能力），详见调研报告第 5 节。
 
 ---
 

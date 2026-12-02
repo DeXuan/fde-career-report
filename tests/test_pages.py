@@ -421,6 +421,37 @@ def run_page(browser, runner, name):
 
         runner.check(f"{name} 跨页搜索可用", search_works)
 
+        def search_multiword_and_snippet():
+            page.locator(".fde-sr-btn").click()
+            page.wait_for_selector(".fde-sr.on", timeout=3000)
+            page.locator(".fde-sr-input").fill("MCP 工具")
+            page.wait_for_timeout(180)
+            n = page.locator(".fde-sr-item").count()
+            assert n > 0, f"多词查询期望有结果, 实际={n}"
+            # 每条结果的标题+摘要里都应同时包含两个词
+            bad = page.evaluate(
+                "() => [...document.querySelectorAll('.fde-sr-item')].filter(a => {"
+                "  const t = (a.textContent || '').toLowerCase();"
+                "  return !(t.includes('mcp') && t.includes('工具'));"
+                "}).length"
+            )
+            eq(bad, 0, "未同时命中两个关键词的结果数")
+            assert page.locator(".fde-sr mark").count() > 0, "期望存在高亮 <mark>"
+            page.locator(".fde-sr-close").click()
+            page.wait_for_timeout(100)
+
+        runner.check(f"{name} 多词 AND 搜索与命中高亮", search_multiword_and_snippet)
+
+        def search_deeplink():
+            page.goto(f"{BASE_URL}/{name}?q=MCP", wait_until="load", timeout=15000)
+            page.wait_for_timeout(500)
+            eq(page.locator(".fde-sr.on").count(), 1, "?q= 未自动打开搜索")
+            val = page.locator(".fde-sr-input").input_value()
+            eq(val, "MCP", "?q= 回填值")
+            eq(page.locator(".fde-sr-copy").count(), 1, "复制搜索链接按钮数量")
+
+        runner.check(f"{name} ?q= 搜索深链与复制按钮", search_deeplink)
+
         def no_js_errors():
             assert not errors, f"期望无 JS 运行时错误, 实际={errors}"
 
@@ -467,6 +498,11 @@ def run_learning_extra(page, runner):
         eq(page.locator("#q-%d" % (NQ - 1)).count(), 1, "末题 id=q-%d 数量" % (NQ - 1))
 
     runner.check("fde-learning.html 题目 id 稳定（q-0..q-87）", card_ids_stable)
+
+    def copy_link_buttons():
+        eq(page.locator(".q-link").count(), NQ, "复制题目链接按钮数量")
+
+    runner.check("fde-learning.html 每道题都有复制链接按钮", copy_link_buttons)
 
 
 def main():

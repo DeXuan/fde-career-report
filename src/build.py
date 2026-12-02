@@ -84,7 +84,7 @@ def build_index(pages_html, learning):
             strip_html(q.get("q", ""))[:48],
             "%s#q-%d" % (LEARN, i),
             "面试题 · " + cat_name.get(q.get("cat"), ""),
-            (q.get("k", "") + " " + strip_html(q.get("a", ""))[:24]).strip(),
+            (q.get("k", "") + " " + strip_html(q.get("a", ""))[:40]).strip(),
         ])
 
     for pj in learning.get("projects", []):

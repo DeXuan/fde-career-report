@@ -116,6 +116,9 @@
   .d-mid{background:var(--warn-l);color:#7d5817}
   .d-high{background:var(--bad-l);color:#8a3524}
   .q-flag{font-size:13px;line-height:1;cursor:pointer;padding:3px 4px;border-radius:5px;color:#cfc9d6;transition:.18s;user-select:none}
+  .q-link{font-size:12px;line-height:1;cursor:pointer;padding:3px 4px;border-radius:5px;color:#cfc9d6;transition:.18s;user-select:none}
+  .q-link:hover{background:var(--pri-l);color:var(--pri)}
+  .q-link:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
   .q-flag:hover{background:var(--pri-l);color:var(--pri)}
   .q.is-weak .q-flag{color:var(--pri)}
   .q.is-weak{border-color:var(--pri-b);background:#fdfbff}
@@ -737,6 +740,21 @@
     });
   }
 
+  function copyText(text, cb){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ cb(true); }, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta); cb(ok);
+      } catch(err){ cb(false); }
+    }
+  }
+
   function renderQ(){
     var items = filtered();
     var weakN = Object.keys(weak).length;
@@ -758,7 +776,7 @@
       return '<div class="q' + (isOpen ? " open" : "") + (isWeak ? " is-weak" : "") + '" id="q-' + q.__idx + '" data-id="' + encodeURIComponent(q.__id) + '">' +
         '<div class="q-h"><div class="q-no">' + String(i+1).padStart(2,'0') + '</div>' +
         '<div class="q-t"><span class="q-diff ' + dcls + '">' + q.d + '</span>' + q.q + '</div>' +
-        '<div style="display:flex;align-items:center;gap:2px"><span class="q-flag" title="标记为不熟">' + (isWeak ? "★" : "☆") + '</span><span class="q-x">+</span></div></div>' +
+        '<div style="display:flex;align-items:center;gap:2px"><span class="q-link" title="复制本题链接" role="button" tabindex="0">⧉</span><span class="q-flag" title="标记为不熟">' + (isWeak ? "★" : "☆") + '</span><span class="q-x">+</span></div></div>' +
         '<div class="q-b"><div class="q-in">' +
         '<div class="q-k">' + q.k + '　<span class="q-num">' + (CAT_NAME[q.cat] || q.cat) + '</span></div>' +
         '<div class="q-a">' + q.a + '</div>' + fup +
@@ -796,6 +814,18 @@
   qList.addEventListener("click", function(e){
     var card = e.target.closest(".q");
     if (!card) return;
+    if (e.target.closest(".q-link")){
+      e.stopPropagation();
+      var lid = "q-" + card.id.replace("q-", "");
+      var base = location.href.split("#")[0];
+      copyText(base + "#" + lid, function(ok){
+        var el = e.target.closest(".q-link");
+        var old = el.textContent;
+        el.textContent = ok ? "✓" : "✕";
+        setTimeout(function(){ el.textContent = old; }, 1200);
+      });
+      return;
+    }
     if (e.target.closest(".q-flag")){
       var id = decodeURIComponent(card.dataset.id);
       if (weak[id]) delete weak[id]; else weak[id] = 1;

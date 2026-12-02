@@ -13,7 +13,12 @@
 .fde-sr-c{font-family:var(--mono,monospace);font-size:9px;letter-spacing:.06em;color:#8d8898}
 .fde-sr-t{font-size:13px;line-height:1.6}
 .fde-sr-empty{padding:28px 16px;text-align:center;color:#a09aab;font-size:12.5px}
-.fde-sr-hint{padding:9px 16px;font-size:10.5px;color:#a09aab;border-top:1px solid #eeeae3;background:#fbfaf7;font-family:var(--mono,monospace)}
+.fde-sr-foot{display:flex;align-items:center;gap:10px;padding:9px 16px;border-top:1px solid #eeeae3;background:#fbfaf7}
+.fde-sr-hint{flex:1;font-size:10.5px;color:#a09aab;font-family:var(--mono,monospace)}
+.fde-sr-copy{font-size:10.5px;color:#6f4ea1;background:#f4effb;border:1px solid #e2d5f3;border-radius:5px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+.fde-sr-copy:hover{background:#ece2f8}
+.fde-sr-s{display:block;font-size:11px;color:#8d8898;line-height:1.6;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.fde-sr mark{background:#ffe9a8;color:inherit;padding:0 1px;border-radius:2px}
 .fde-sr-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:6px;white-space:nowrap;font-size:11.5px;font-family:inherit;cursor:pointer;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);color:#c9c4d2;margin-left:6px;flex-shrink:0}
 .fde-sr-btn:hover{background:rgba(255,255,255,.12);color:#fff}
 
