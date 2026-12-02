@@ -204,22 +204,80 @@ def run_learning_checks(page, runner):
 
     runner.check(f"{page_name} 点击第一张卡片 .q-h 后获得 open 类", toggle_open)
 
-    def flag_weak():
-        click_center(page, "#qList .q-flag")
-        classes = page.locator("#qList .q").first.get_attribute("class") or ""
-        assert "is-weak" in classes.split(), (
-            f"点击 .q-flag 后卡片类名: 期望包含 is-weak, 实际 class={classes!r}"
+    def state_cycle():
+        """三态循环：未学 → 不熟 → 已掌握 → 重置"""
+        page.evaluate("localStorage.removeItem('fde-q-state-v1')")
+        page.reload(wait_until="load")
+        page.wait_for_timeout(300)
+
+        click_center(page, "#q-0 .q-st")
+        cls = page.locator("#q-0").get_attribute("class") or ""
+        assert "is-weak" in cls.split(), f"第一次点击后期望 is-weak, 实际={cls!r}"
+        eq(page.locator("#q-0 .q-st").inner_text().strip(), "★", "不熟图标")
+        eq(page.locator("#stWeak").inner_text().strip(), "1", "不熟计数")
+
+        click_center(page, "#q-0 .q-st")
+        cls = page.locator("#q-0").get_attribute("class") or ""
+        assert "is-mastered" in cls.split(), f"第二次点击后期望 is-mastered, 实际={cls!r}"
+        eq(page.locator("#q-0 .q-st").inner_text().strip(), "✓", "已掌握图标")
+        eq(page.locator("#qProgNum").inner_text().strip(), f"1 / {NQ}", "掌握进度")
+
+        click_center(page, "#q-0 .q-st")
+        cls = (page.locator("#q-0").get_attribute("class") or "").strip()
+        eq(cls, "q", "重置后卡片类名")
+        eq(page.locator("#qProgNum").inner_text().strip(), f"0 / {NQ}", "重置后进度")
+
+    runner.check(f"{page_name} 掌握状态三态循环（未学→不熟→已掌握→重置）", state_cycle)
+
+    def status_filters():
+        click_center(page, "#q-0 .q-st")
+        click_center(page, "#q-0 .q-st")  # 已掌握
+        click_center(page, "#q-1 .q-st")  # 不熟
+        click_center(page, '#qStatusBar .fl[data-st="weak"]')
+        eq(page.locator("#qList .q").count(), 1, "不熟筛选结果数")
+        click_center(page, '#qStatusBar .fl[data-st="mastered"]')
+        eq(page.locator("#qList .q").count(), 1, "已掌握筛选结果数")
+        click_center(page, '#qStatusBar .fl[data-st="due"]')
+        assert page.locator("#qList .q").count() >= 1, "今日待复习应为空"
+        click_center(page, '#qStatusBar .fl[data-st="all"]')
+        eq(page.locator("#qList .q").count(), NQ, "恢复全部后的卡片数")
+
+    runner.check(f"{page_name} 状态筛选（不熟/已掌握/待复习/全部）", status_filters)
+
+    def progress_dashboard():
+        m = int(page.locator("#lgM").inner_text().strip())
+        w = int(page.locator("#lgW").inner_text().strip())
+        n = int(page.locator("#lgN").inner_text().strip())
+        eq(m + w + n, NQ, "看板四项之和应等于总题数")
+        pct = page.evaluate("() => document.getElementById('qProgFill').style.width")
+        expect = f"{round(m / NQ * 100)}%"
+        eq(pct, expect, "进度条宽度")
+
+    runner.check(f"{page_name} 进度看板数值自洽", progress_dashboard)
+
+    def state_persistence():
+        page.reload(wait_until="load")
+        page.wait_for_timeout(300)
+        eq(page.locator("#q-0 .q-st").inner_text().strip(), "✓", "刷新后已掌握状态")
+        eq(page.locator("#q-1 .q-st").inner_text().strip(), "★", "刷新后不熟状态")
+
+    runner.check(f"{page_name} 掌握状态刷新后保留", state_persistence)
+
+    def due_downgrade():
+        page.evaluate(
+            "() => localStorage.setItem('fde-q-state-v1', JSON.stringify("
+            "{'0': {s: 2, box: 2, due: '2026-01-01'}}))"
         )
+        page.reload(wait_until="load")
+        page.wait_for_timeout(400)
+        eq(page.locator("#q-0 .q-duechip").count(), 1, "到期徽标数量")
+        eq(page.locator("#stDue").inner_text().strip(), "1", "今日待复习计数")
+        click_center(page, "#q-0 .q-st")
+        eq(page.locator("#q-0 .q-st").inner_text().strip(), "★", "到期后点击应降为不熟")
+        eq(page.locator("#stMastered").inner_text().strip(), "0", "降级后已掌握计数")
+        page.evaluate("localStorage.removeItem('fde-q-state-v1')")
 
-    runner.check(f"{page_name} 点击 .q-flag 后卡片获得 is-weak 类", flag_weak)
-
-    def flag_stats():
-        text = page.locator("#qStats").inner_text()
-        assert "已标记不熟 1" in text, (
-            f"#qStats 文本: 期望包含 '已标记不熟 1', 实际={text!r}"
-        )
-
-    runner.check(f"{page_name} 标记不熟后 #qStats 显示「已标记不熟 1」", flag_stats)
+    runner.check(f"{page_name} 到期项点击降级为不熟", due_downgrade)
 
     def random_one():
         page.reload(wait_until="load")
