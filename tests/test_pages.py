@@ -172,9 +172,9 @@ def run_learning_checks(page, runner):
     page_name = "fde-learning.html"
 
     def q_cards():
-        eq(page.locator("#qList .q").count(), NQ, "#qList .q 卡片数量")
+        eq(page.locator("#qList .q").count(), 30, "#qList .q 首屏卡片数量（分批渲染）")
 
-    runner.check(f"{page_name} 题库卡片数量 == 88", q_cards)
+    runner.check(f"{page_name} 题库首屏卡片数量 == 30", q_cards)
 
     def cat_buttons():
         eq(page.locator("#qFilters .fl").count(), 11, "#qFilters .fl 分类按钮数量")
@@ -240,6 +240,13 @@ def run_learning_checks(page, runner):
         click_center(page, '#qStatusBar .fl[data-st="due"]')
         assert page.locator("#qList .q").count() >= 1, "今日待复习应为空"
         click_center(page, '#qStatusBar .fl[data-st="all"]')
+        # 分批渲染：先点「加载更多」直到全部显示
+        for _ in range(10):
+            more = page.locator("#qMore")
+            if not more.count() or not more.is_visible():
+                break
+            more.click()
+            page.wait_for_timeout(120)
         eq(page.locator("#qList .q").count(), NQ, "恢复全部后的卡片数")
 
     runner.check(f"{page_name} 状态筛选（不熟/已掌握/待复习/全部）", status_filters)
@@ -555,13 +562,25 @@ def run_learning_extra(page, runner):
     def card_ids_stable():
         page.goto(f"{BASE_URL}/fde-learning.html", wait_until="load", timeout=15000)
         page.wait_for_timeout(400)
+        for _ in range(10):
+            more = page.locator("#qMore")
+            if not more.count() or not more.is_visible():
+                break
+            more.click()
+            page.wait_for_timeout(120)
         eq(page.locator("#q-0").count(), 1, "首题 id=q-0 数量")
         eq(page.locator("#q-%d" % (NQ - 1)).count(), 1, "末题 id=q-%d 数量" % (NQ - 1))
 
     runner.check("fde-learning.html 题目 id 稳定（q-0..q-87）", card_ids_stable)
 
     def copy_link_buttons():
-        eq(page.locator(".q-link").count(), NQ, "复制题目链接按钮数量")
+        for _ in range(10):
+            more = page.locator("#qMore")
+            if not more.count() or not more.is_visible():
+                break
+            more.click()
+            page.wait_for_timeout(120)
+        eq(page.locator(".q-link").count(), NQ, "复制题目链接按钮数量（全部加载后）")
 
     runner.check("fde-learning.html 每道题都有复制链接按钮", copy_link_buttons)
 
@@ -661,14 +680,14 @@ def run_loop_checks(page, runner):
         page.wait_for_timeout(400)
         page.click("#mcqQuizBtn")
         page.wait_for_timeout(150)
-        eq(page.locator(".opt.clickable").count(), 40, "可点击选项数（10 题 × 4）")
+        eq(page.locator("#mcqList .opt.clickable").count(), 40, "可点击选项数（10 题 × 4）")
         page.evaluate("() => document.querySelectorAll('.opt.clickable[data-j=\"0\"]').forEach(o => o.click())")
-        eq(page.locator(".opt.picked").count(), 10, "已选选项数")
+        eq(page.locator("#mcqList .opt.picked").count(), 10, "已选选项数")
         page.click("#mcqQuizBtn")
         page.wait_for_timeout(200)
         msg = page.locator("#mcqMsg").inner_text()
         assert "得分" in msg and "/ 10" in msg, f"判分文本异常: {msg!r}"
-        eq(page.locator(".opt.right").count(), 10, "正确选项高亮数")
+        eq(page.locator("#mcqList .opt.right").count(), 10, "正确选项高亮数")
 
     runner.check("fde-learning.html 选择题速测判分", mcq_quiz)
 
@@ -688,6 +707,24 @@ def run_loop_checks(page, runner):
         assert "顺序" in page.locator("#orderList .order-check").first.inner_text(), "检查按钮文案未更新"
 
     runner.check("fde-learning.html 排序题可调整并判定", ordering_quiz)
+
+    def paging_load_more():
+        page.reload(wait_until="load")
+        page.wait_for_timeout(400)
+        eq(page.locator("#qList .q").count(), 30, "首屏应渲染 30 题")
+        page.click("#qMore")
+        page.wait_for_timeout(200)
+        eq(page.locator("#qList .q").count(), 60, "点击后 60 题")
+        for _ in range(6):
+            more = page.locator("#qMore")
+            if not more.count() or not more.is_visible():
+                break
+            more.click()
+            page.wait_for_timeout(120)
+        eq(page.locator("#qList .q").count(), NQ, "全部加载后等于 NQ")
+        assert page.locator("#qMore").count() == 0, "全部加载后不应再有加载按钮"
+
+    runner.check("fde-learning.html 题库分批渲染（30 起步 + 加载更多）", paging_load_more)
 
 
 def run_toc_checks(page, runner):

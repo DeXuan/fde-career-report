@@ -485,18 +485,24 @@
     </div>
 
     <div class="card cp rv" style="margin-top:16px">
-      <div style="font-size:13px;font-weight:700;margin-bottom:14px;color:var(--pri)">二、简答题（5 题）</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:14px;color:var(--pri)">二、多项选择题（5 题）</div>
+      <div class="ex" id="mcqMultiList"></div>
+      <p style="font-size:11px;color:var(--muted2);margin-top:10px">多选：选中全部正确选项且不选任何干扰项才算对。</p>
+    </div>
+
+    <div class="card cp rv" style="margin-top:16px">
+      <div style="font-size:13px;font-weight:700;margin-bottom:14px;color:var(--pri)">三、简答题（5 题）</div>
       <div class="ex" id="shortList"></div>
     </div>
 
     <div class="card cp rv" style="margin-top:16px">
-      <div style="font-size:13px;font-weight:700;margin-bottom:6px;color:var(--pri)">三、排序题（3 题）</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px;color:var(--pri)">四、排序题（3 题）</div>
       <p style="font-size:11.5px;color:var(--muted2);margin-bottom:14px">用 ↑ / ↓ 调整顺序，点「检查顺序」对照正确答案。考的是流程判断，不是记忆。</p>
       <div class="ex" id="orderList"></div>
     </div>
 
     <div class="card cp rv" style="margin-top:16px">
-      <div style="font-size:13px;font-weight:700;margin-bottom:14px;color:var(--pri)">四、系统设计题（3 题）</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:14px;color:var(--pri)">五、系统设计题（3 题）</div>
       <div class="ex" id="designList"></div>
     </div>
   </div>
@@ -858,7 +864,8 @@
     saveState();
   }
 
-  var state = { cat: "all", kw: "", st: "all" };
+  var PAGE_SIZE = 30;
+  var state = { cat: "all", kw: "", st: "all", limit: 30 };
   var openSet = {};
 
   var CAT_NAME = { basics: "基础原理", rag: "RAG 工程", agent: "Agent / MCP", infra: "推理部署", deliver: "私有化交付", code: "编码与数据", behavior: "行为与项目", incident: "故障排查", scenario: "场景判断", codereview: "代码审查" };
@@ -926,7 +933,9 @@
       return;
     }
 
-    qList.innerHTML = items.map(function(q, i){
+    var shown = items.slice(0, state.limit);
+    var more = items.length > state.limit;
+    qList.innerHTML = shown.map(function(q, i){
       var dcls = DIFF_CLS[q.d] || "d-mid";
       var ss = stOf(q.__idx);
       var due = dueOf(q.__idx);
@@ -951,10 +960,21 @@
         '<div class="q-a">' + q.a + '</div>' + fup +
         '</div></div></div>';
     }).join("");
+
+    if (more){
+      qList.innerHTML += '<div style="text-align:center;padding:16px"><button id="qMore" class="qact" style="padding:8px 22px">加载更多（剩余 ' + (items.length - state.limit) + ' 题）</button></div>';
+    }
   }
 
   renderQ();
   paintStats();
+
+  qList.addEventListener("click", function(e){
+    if (e.target.closest("#qMore")){
+      state.limit += PAGE_SIZE;
+      renderQ();
+    }
+  });
 
   /* ---------- 进度导出 / 导入 / 复习清单 ---------- */
   var qActMsg = document.getElementById("qActMsg");
@@ -1341,6 +1361,7 @@
       x.classList.toggle("on", x.dataset.st === "all");
     });
     openSet[q.__id] = 1;
+    state.limit = DATA.questions.length;
     renderQ();
     var el = qList.querySelector("#q-" + idx);
     if (el){
@@ -1398,6 +1419,7 @@
       document.querySelectorAll("#qFilters .fl").forEach(function(x){ x.classList.remove("on"); });
       b.classList.add("on");
       state.cat = b.dataset.cat;
+      state.limit = 30;
       renderQ();
     });
   });
@@ -1407,12 +1429,14 @@
       document.querySelectorAll("#qStatusBar .fl").forEach(function(x){ x.classList.remove("on"); });
       b.classList.add("on");
       state.st = b.dataset.st;
+      state.limit = 30;
       renderQ();
     });
   });
 
   qSearch.addEventListener("input", function(){
     state.kw = qSearch.value;
+    state.limit = 30;
     renderQ();
   });
 
@@ -1421,6 +1445,7 @@
     if (!items.length) return;
     var q = items[Math.floor(Math.random() * items.length)];
     openSet[q.__id] = 1;
+    state.limit = DATA.questions.length;
     renderQ();
     var el = qList.querySelector('[data-id="' + encodeURIComponent(q.__id) + '"]');
     if (el){
@@ -1522,6 +1547,52 @@
     mcqMsg.style.color = right === answered && answered === DATA.mcq.length ? "var(--ok)" : "var(--warn)";
     mcqMsg.textContent = "得分 " + right + " / " + DATA.mcq.length + "（已答 " + answered + "）";
     mcq.querySelectorAll(".reveal").forEach(function(r){ r.textContent = "收起答案 ←"; });
+  });
+
+  /* ---------- 多选题 ---------- */
+  var mcqMulti = document.getElementById("mcqMultiList");
+  var multiPicks = {};
+
+  function renderMulti(){
+    mcqMulti.innerHTML = DATA.mcqMulti.map(function(m, i){
+      var opts = m.o.map(function(t, j){
+        var cls = "opt clickable" + (multiPicks[i] === j ? " picked" : "");
+        return '<div class="' + cls + '" data-mi="' + i + '" data-j="' + j + '">' + "ABCD"[j] + '. ' + t + '</div>';
+      }).join("");
+      return '<div class="ex-item"><div class="ex-q"><span>M' + (i+1) + '</span>' + m.q + ' <span style="color:var(--pri);font-size:10px">（多选）</span></div>' +
+        '<div class="opts">' + opts + '</div>' +
+        '<button class="qact multi-check" data-mi="' + i + '">提交本题</button>' +
+        '<div class="ans" id="mans-' + i + '" style="display:none"><b>正确答案：' + m.r.map(function(r){ return "ABCD"[r]; }).join("") + '</b>　' + m.a + '</div></div>';
+    }).join("");
+  }
+  renderMulti();
+
+  mcqMulti.addEventListener("click", function(e){
+    var opt = e.target.closest(".opt.clickable");
+    if (!opt) return;
+    var mi = Number(opt.dataset.mi), j = Number(opt.dataset.j);
+    multiPicks[mi] = j;
+    mcqMulti.querySelectorAll('.opt[data-mi="' + mi + '"]').forEach(function(x){
+      x.classList.toggle("picked", Number(x.dataset.j) === j);
+    });
+  });
+
+  mcqMulti.addEventListener("click", function(e){
+    var btn = e.target.closest(".multi-check");
+    if (!btn) return;
+    var mi = Number(btn.dataset.mi);
+    var m = DATA.mcqMulti[mi];
+    var picked = multiPicks[mi];
+    var ok = picked !== undefined && picked === m.r;
+    var box = document.getElementById("mans-" + mi);
+    if (box) box.style.display = "block";
+    btn.textContent = ok ? "正确 ✓" : "有误 ✗";
+    btn.style.color = ok ? "var(--ok)" : "var(--bad)";
+    mcqMulti.querySelectorAll('.opt[data-mi="' + mi + '"]').forEach(function(x){
+      var j = Number(x.dataset.j);
+      x.classList.toggle("right", j === m.r);
+      x.classList.toggle("wrong", picked !== undefined && j === picked && j !== m.r);
+    });
   });
 
   /* 排序题 */
